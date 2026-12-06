@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
 import android.view.LayoutInflater
+import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -24,6 +25,7 @@ class SponsorActivity : BaseActivity() {
     }
 
     private lateinit var body: LinearLayout
+    private lateinit var contentCard: View
     private lateinit var tabWechat: Button
     private lateinit var tabAlipay: Button
     private lateinit var tabIntl: Button
@@ -32,10 +34,14 @@ class SponsorActivity : BaseActivity() {
     private fun hasIntl() = PAYPAL_URL.isNotEmpty() || KOFI_URL.isNotEmpty()
 
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
-        if (ev.action == android.view.MotionEvent.ACTION_DOWN) {
-            // 弹窗占底部 72%，其上方区域为外部遮罩，点击即关闭
-            val contentTop = (resources.displayMetrics.heightPixels * 0.28f).toInt()
-            if (ev.y < contentTop) {
+        if (ev.action == android.view.MotionEvent.ACTION_DOWN && ::contentCard.isInitialized) {
+            val loc = IntArray(2)
+            contentCard.getLocationOnScreen(loc)
+            val rect = android.graphics.Rect(
+                loc[0], loc[1], loc[0] + contentCard.width, loc[1] + contentCard.height
+            )
+            // 按下点落在底部内容卡之外（遮罩区域）才关闭；卡片内的按钮点击正常透传
+            if (!rect.contains(ev.rawX.toInt(), ev.rawY.toInt())) {
                 finish()
                 return true
             }
@@ -53,11 +59,11 @@ class SponsorActivity : BaseActivity() {
             setDimAmount(0.45f)
             val lp = attributes
             lp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT
-            lp.height = (resources.displayMetrics.heightPixels * 0.72f).toInt()
-            lp.gravity = android.view.Gravity.BOTTOM
+            lp.height = android.view.WindowManager.LayoutParams.MATCH_PARENT
             attributes = lp
         }
 
+        contentCard = findViewById(R.id.sp_content)
         findViewById<android.widget.ImageButton>(R.id.btn_back).setOnClickListener { finish() }
 
         body = findViewById(R.id.sp_body)

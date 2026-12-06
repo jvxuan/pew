@@ -81,8 +81,8 @@
 
     <androidx.appcompat.widget.AppCompatCheckBox
         android:id="@+id/chk_done"
-        android:layout_width="18dp"
-        android:layout_height="18dp"
+        android:layout_width="21dp"
+        android:layout_height="21dp"
         android:layout_marginStart="2dp"
         android:minWidth="0dp"
         android:minHeight="0dp"

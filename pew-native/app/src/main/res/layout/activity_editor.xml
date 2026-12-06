@@ -120,8 +120,8 @@
 
                 <androidx.appcompat.widget.AppCompatCheckBox
                     android:id="@+id/check_pinned"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="21dp"
+                    android:layout_height="21dp"
                     android:layout_marginStart="10dp"
                     android:button="@drawable/pin_button"
                     android:buttonTint="@null"

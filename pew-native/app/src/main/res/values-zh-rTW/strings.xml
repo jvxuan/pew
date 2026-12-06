@@ -65,7 +65,7 @@
     <string name="about_desc">一款個人記事助理\n記錄支付 / 執行 / 工作的待辦事項\n突出首要</string>
     <string name="about_note">（資料保存在本機，離線可用）</string>
     <string name="about_meta">開源倉庫：github.com/jvxuan/pew</string>
-    <string name="about_version">版本</string>
+    <string name="about_version">Version</string>
     <string name="backup_export_all">匯出全部資料（JSON）</string>
     <string name="backup_import_all">匯入備份（JSON）</string>
     <string name="backup_export">匯出</string>
