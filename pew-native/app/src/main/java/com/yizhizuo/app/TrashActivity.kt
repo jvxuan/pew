@@ -66,7 +66,7 @@ class TrashActivity : BaseActivity() {
                 textSize = 14f
                 gravity = android.view.Gravity.CENTER
                 val padH = (14 * resources.displayMetrics.density).toInt()
-                val padV = (11 * resources.displayMetrics.density).toInt()
+                val padV = (8 * resources.displayMetrics.density).toInt()
                 setPadding(padH, padV, padH, padV)
                 setOnClickListener {
                     currentKind = kind
