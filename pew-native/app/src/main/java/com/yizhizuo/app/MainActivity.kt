@@ -288,15 +288,16 @@ class MainActivity : BaseActivity() {
             glp.topMargin = dp(10)
             layoutParams = glp
         }
+        // 语言选项标签固定写死，不随界面语言翻译，避免错配
         val opts = listOf(
-            LangPrefs.KEY_ZH to R.string.lang_zh_s,
-            LangPrefs.KEY_ZH_TW to R.string.lang_tw_s,
-            LangPrefs.KEY_EN to R.string.lang_en
+            LangPrefs.KEY_ZH to "Simplified",
+            LangPrefs.KEY_ZH_TW to "Traditional",
+            LangPrefs.KEY_EN to "English"
         )
-        opts.forEachIndexed { i, (key, res) ->
+        opts.forEachIndexed { i, (key, label) ->
             val active = LangPrefs.current == key
             val b = TextView(this).apply {
-                text = getString(res)
+                text = label
                 textSize = 13f
                 gravity = android.view.Gravity.CENTER
                 setTextColor(if (active) getColor(R.color.panel) else getColor(R.color.muted))
