@@ -66,7 +66,7 @@
     <string name="about_note">（資料保存在本機，離線可用）</string>
     <string name="about_meta">開源倉庫：github.com/jvxuan/pew</string>
     <string name="about_author">作者：jv</string>
-    <string name="about_author_bio">一個\n有點完美主義、有點偏執狂\n重視細節、重視審美、重視交互與體驗\n的全端開發者</string>
+    <string name="about_author_bio">一個\n有點完美主義\n有點偏執狂\n重視細節\n重視審美\n重視交互與體驗\n的全端開發者</string>
     <string name="about_version">Version</string>
     <string name="backup_export_all">匯出全部資料（JSON）</string>
     <string name="backup_import_all">匯入備份（JSON）</string>

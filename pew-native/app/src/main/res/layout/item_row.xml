@@ -83,12 +83,10 @@
     <LinearLayout
         android:id="@+id/check_zone"
         android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:gravity="center_vertical"
+        android:layout_height="24dp"
+        android:gravity="center"
         android:paddingStart="12dp"
-        android:paddingEnd="4dp"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp">
+        android:paddingEnd="4dp">
 
         <ImageView
             android:id="@+id/chk_done"
