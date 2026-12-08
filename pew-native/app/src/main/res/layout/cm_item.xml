@@ -21,8 +21,8 @@
 
     <ImageButton
         android:id="@+id/cm_up"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
         android:background="@android:color/transparent"
         android:tint="@color/muted"
         android:src="@drawable/ic_arrow_up"
@@ -30,8 +30,8 @@
 
     <ImageButton
         android:id="@+id/cm_down"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
         android:layout_marginStart="3dp"
         android:background="@android:color/transparent"
         android:tint="@color/muted"
@@ -47,8 +47,8 @@
 
     <ImageButton
         android:id="@+id/cm_rename"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
         android:background="@android:color/transparent"
         android:tint="@color/muted"
         android:src="@drawable/ic_edit"
@@ -63,8 +63,8 @@
 
     <ImageButton
         android:id="@+id/cm_del"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
         android:background="@android:color/transparent"
         android:tint="@color/danger"
         android:src="@drawable/ic_trash"
