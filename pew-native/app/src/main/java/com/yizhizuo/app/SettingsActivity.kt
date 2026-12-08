@@ -49,9 +49,10 @@ class SettingsActivity : BaseActivity() {
             getString(R.string.lang_system), getString(R.string.lang_zh),
             getString(R.string.lang_zh_tw), getString(R.string.lang_en)
         )
+        val checked = keys.indexOf(LangPrefs.current).coerceAtLeast(0)
         AlertDialog.Builder(this)
             .setTitle(R.string.setting_language)
-            .setItems(labels.toTypedArray()) { _, which ->
+            .setSingleChoiceItems(labels.toTypedArray(), checked) { _, which ->
                 val chosen = keys[which]
                 lifecycleScope.launch {
                     PrefsStore.saveLang(this@SettingsActivity, chosen)

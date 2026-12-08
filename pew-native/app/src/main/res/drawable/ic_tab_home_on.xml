@@ -8,12 +8,12 @@
         android:strokeColor="#0d0d0d"
         android:strokeWidth="1.2"
         android:strokeLineJoin="round"
-        android:pathData="M5 5h14v14H5z" />
+        android:pathData="M4 6h16v12H4z" />
     <path
         android:strokeColor="#0d0d0d"
         android:strokeWidth="1.2"
         android:strokeLineCap="round"
-        android:pathData="M5 9.5h14" />
+        android:pathData="M4 9.5h16" />
     <path
         android:fillColor="#0d0d0d"
         android:pathData="M16 13.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z" />
