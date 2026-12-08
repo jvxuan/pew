@@ -160,6 +160,6 @@
         app:labelVisibilityMode="labeled"
         app:itemTextAppearanceInactive="@style/NavLabel"
         app:itemTextAppearanceActive="@style/NavLabel"
-        app:itemIconPadding="2dp"
+        app:itemIconPadding="0dp"
         app:menu="@menu/bottom_menu" />
 </LinearLayout>

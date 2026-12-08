@@ -86,7 +86,7 @@ class TrashActivity : BaseActivity() {
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
-            lp.marginEnd = 10
+            lp.marginEnd = 8
             bar.addView(tv, lp)
         }
     }

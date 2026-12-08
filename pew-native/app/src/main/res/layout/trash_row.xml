@@ -39,10 +39,10 @@
             android:background="@drawable/sp_tab_normal"
             android:textColor="@color/text"
             android:textSize="13sp"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:paddingTop="9dp"
-            android:paddingBottom="9dp"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
             android:text="@string/trash_restore" />
 
         <androidx.appcompat.widget.AppCompatButton
@@ -55,11 +55,11 @@
             android:background="@drawable/btn_danger_outline"
             android:textColor="@color/danger"
             android:textSize="13sp"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:paddingTop="9dp"
-            android:paddingBottom="9dp"
-            android:layout_marginStart="12dp"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:layout_marginStart="6dp"
             android:text="@string/trash_forever" />
     </LinearLayout>
 </LinearLayout>
