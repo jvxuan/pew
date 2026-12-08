@@ -436,6 +436,7 @@ class MainActivity : BaseActivity() {
                 launch {
                     catPool = repository.orderedCatPool(currentKind)
                     renderCatBar()
+                    renderList()
                 }
             }
         }
