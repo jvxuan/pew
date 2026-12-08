@@ -21,7 +21,7 @@ class AboutActivity : BaseActivity() {
         val lastBreak = desc.lastIndexOf('\n')
         if (lastBreak >= 0) {
             descSp.setSpan(
-                ForegroundColorSpan(getColor(R.color.text)),
+                ForegroundColorSpan(getColor(R.color.brand)),
                 lastBreak + 1, desc.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
             )
         }

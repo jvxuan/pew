@@ -163,6 +163,6 @@
         app:itemIconPadding="0dp"
         app:itemIconSize="24dp"
         app:itemPaddingTop="6dp"
-        app:itemPaddingBottom="6dp"
+        app:itemPaddingBottom="12dp"
         app:menu="@menu/bottom_menu" />
 </LinearLayout>

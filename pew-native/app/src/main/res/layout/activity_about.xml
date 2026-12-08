@@ -110,7 +110,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:textSize="13sp"
-                android:textColor="@color/text" />
+                android:textColor="@color/brand" />
 
             <TextView
                 android:id="@+id/about_author_bio"
