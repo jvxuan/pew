@@ -161,5 +161,6 @@
         app:itemTextAppearanceInactive="@style/NavLabel"
         app:itemTextAppearanceActive="@style/NavLabel"
         app:itemIconPadding="0dp"
+        app:itemIconSize="24dp"
         app:menu="@menu/bottom_menu" />
 </LinearLayout>
