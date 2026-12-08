@@ -77,7 +77,7 @@ class TrashActivity : BaseActivity() {
                     setTextColor(getColor(R.color.panel))
                     setTypeface(android.graphics.Typeface.DEFAULT_BOLD)
                 } else {
-                    setBackgroundResource(R.drawable.sp_tab_normal)
+                    setBackgroundResource(R.drawable.chip_normal_white)
                     setTextColor(getColor(R.color.muted))
                     setTypeface(android.graphics.Typeface.DEFAULT)
                 }
@@ -86,7 +86,7 @@ class TrashActivity : BaseActivity() {
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
-            lp.marginEnd = 8
+            lp.marginEnd = 24
             bar.addView(tv, lp)
         }
     }
