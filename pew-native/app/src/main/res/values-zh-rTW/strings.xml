@@ -65,6 +65,8 @@
     <string name="about_desc">一款個人記事助理\n記錄支付 / 執行 / 工作的待辦事項\n突出首要</string>
     <string name="about_note">（資料保存在本機，離線可用）</string>
     <string name="about_meta">開源倉庫：github.com/jvxuan/pew</string>
+    <string name="about_author">作者：jv</string>
+    <string name="about_author_bio">一個有點完美主義、有點偏執狂，\n重視細節、重視審美、重視交互與體驗\n的全端開發者</string>
     <string name="about_version">Version</string>
     <string name="backup_export_all">匯出全部資料（JSON）</string>
     <string name="backup_import_all">匯入備份（JSON）</string>
@@ -93,6 +95,8 @@
     <string name="analytics_toast_on">已開啟資訊收集</string>
     <string name="analytics_toast_off">已關閉資訊收集</string>
     <string name="analytics_desc">開啟後僅上傳匿名裝置與版本資訊（系統、瀏覽器、螢幕、語言、應用版本），不記錄頁面存取與項目數量，也不含任何項目文字；關閉則不上報任何使用資料。</string>
+    <string name="analytics_on_desc">僅上傳匿名裝置與版本資訊：系統、螢幕、語言、應用版本；不記錄頁面存取與項目數量，也不含任何項目文字。</string>
+    <string name="analytics_off_desc">不上報任何使用資料，所有資訊僅保存在本機。</string>
     <string name="setting_analytics">資訊收集</string>
     <string name="sponsor_thanks_main">感謝你使用 PEW，若覺得有幫助，</string>
     <string name="sponsor_thanks_cta">歡迎請作者喝杯咖啡 ☕</string>

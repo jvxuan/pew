@@ -15,6 +15,8 @@ class AboutActivity : BaseActivity() {
         findViewById<TextView>(R.id.about_desc).text = getString(R.string.about_desc)
         findViewById<TextView>(R.id.about_note).text = getString(R.string.about_note)
         findViewById<TextView>(R.id.about_meta).text = getString(R.string.about_meta)
+        findViewById<TextView>(R.id.about_author).text = getString(R.string.about_author)
+        findViewById<TextView>(R.id.about_author_bio).text = getString(R.string.about_author_bio)
 
         val version = try {
             packageManager.getPackageInfo(packageName, 0).versionName ?: ""

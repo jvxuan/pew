@@ -65,6 +65,8 @@
     <string name="about_desc">A personal note assistant\nTrack pay / notes / work todos\nwith priorities highlighted</string>
     <string name="about_note">(Data stays on your device and works offline)</string>
     <string name="about_meta">Open source: github.com/jvxuan/pew</string>
+    <string name="about_author">Author: jv</string>
+    <string name="about_author_bio">A little perfectionist, a little paranoid,\nvalues details, aesthetics, interaction and experience\nfull-stack developer</string>
     <string name="about_version">Version</string>
     <string name="backup_export_all">Export all data (JSON)</string>
     <string name="backup_import_all">Import backup (JSON)</string>
@@ -93,6 +95,8 @@
     <string name="analytics_toast_on">Data collection enabled</string>
     <string name="analytics_toast_off">Data collection disabled</string>
     <string name="analytics_desc">When on, only anonymous device and version info (OS, browser, screen, language, app version) is sent; no page visits or item counts are recorded, and no note or todo text is included. When off, no usage data is uploaded.</string>
+    <string name="analytics_on_desc">Only anonymous device and version info (OS, screen, language, app version) is sent; no visits or counts are recorded, and no note text is included.</string>
+    <string name="analytics_off_desc">No usage data is uploaded; everything stays on this device.</string>
     <string name="setting_analytics">Data collection</string>
     <string name="sponsor_thanks_main">Thanks for using PEW. If it helps, </string>
     <string name="sponsor_thanks_cta">buy me a coffee ☕</string>

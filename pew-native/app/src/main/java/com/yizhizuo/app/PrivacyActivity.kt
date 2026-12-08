@@ -2,13 +2,16 @@ package com.yizhizuo.app
 
 import android.os.Bundle
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Toast
-import androidx.appcompat.widget.SwitchCompat
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 
 class PrivacyActivity : BaseActivity() {
+
+    private lateinit var radioOn: ImageView
+    private lateinit var radioOff: ImageView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,19 +23,32 @@ class PrivacyActivity : BaseActivity() {
             startActivity(android.content.Intent(this, PolicyActivity::class.java))
         }
 
-        val switch = findViewById<SwitchCompat>(R.id.analytics_switch)
+        radioOn = findViewById(R.id.radio_on)
+        radioOff = findViewById(R.id.radio_off)
+
+        findViewById<LinearLayout>(R.id.opt_on).setOnClickListener { select(on = true) }
+        findViewById<LinearLayout>(R.id.opt_off).setOnClickListener { select(on = false) }
+
+        refresh()
+    }
+
+    private fun refresh() {
         lifecycleScope.launch {
-            switch.isChecked = !PrefsStore.analyticsOptedOut(this@PrivacyActivity)
+            val on = !PrefsStore.analyticsOptedOut(this@PrivacyActivity)
+            radioOn.background = getDrawable(if (on) R.drawable.radio_on else R.drawable.radio_off)
+            radioOff.background = getDrawable(if (!on) R.drawable.radio_on else R.drawable.radio_off)
         }
-        switch.setOnCheckedChangeListener { _, checked ->
-            lifecycleScope.launch {
-                PrefsStore.setAnalyticsOptedOut(this@PrivacyActivity, !checked)
-                Toast.makeText(
-                    this@PrivacyActivity,
-                    if (checked) R.string.analytics_toast_on else R.string.analytics_toast_off,
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
+    }
+
+    private fun select(on: Boolean) {
+        lifecycleScope.launch {
+            PrefsStore.setAnalyticsOptedOut(this@PrivacyActivity, !on)
+            Toast.makeText(
+                this@PrivacyActivity,
+                if (on) R.string.analytics_toast_on else R.string.analytics_toast_off,
+                Toast.LENGTH_SHORT
+            ).show()
+            refresh()
         }
     }
 }
