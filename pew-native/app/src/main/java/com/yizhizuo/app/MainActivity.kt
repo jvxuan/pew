@@ -688,7 +688,7 @@ class MainActivity : BaseActivity() {
                 highlightKey = null
                 highlightRow?.setBackgroundResource(R.drawable.cm_item_bg)
                 highlightRow = null
-            }, 1000)
+            }, 0)
         }
 
         fun renderList() {
