@@ -12,8 +12,8 @@ android {
         applicationId "com.yizhizuo.app"
         minSdk 21
         targetSdk 34
-        versionCode 349
-        versionName "3.49"
+        versionCode 351
+        versionName "3.51"
     }
 
     buildTypes {

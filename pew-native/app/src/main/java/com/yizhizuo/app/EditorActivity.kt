@@ -22,10 +22,16 @@ class EditorActivity : BaseActivity() {
     private var selectedCat: String? = null
     private var pinned = false
     private lateinit var catName: TextView
-    private lateinit var pinnedView: ImageView
+    private lateinit var pinnedTrack: View
+    private lateinit var pinnedThumb: View
 
     private fun renderPinned() {
-        pinnedView.setImageResource(if (pinned) R.drawable.pin_on else R.drawable.pin_off)
+        pinnedTrack.setBackgroundResource(if (pinned) R.drawable.pin_track_on else R.drawable.pin_track_off)
+        val travelPx = (16 * resources.displayMetrics.density).toInt()
+        pinnedThumb.animate()
+            .translationX(if (pinned) travelPx.toFloat() else 0f)
+            .setDuration(150)
+            .start()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,8 +45,10 @@ class EditorActivity : BaseActivity() {
             val bodyInput = findViewById<EditText>(R.id.input_body)
             val picker = findViewById<LinearLayout>(R.id.cat_picker)
             catName = findViewById(R.id.cat_picker_name)
-            pinnedView = findViewById(R.id.check_pinned)
-            pinnedView.setOnClickListener { pinned = !pinned; renderPinned() }
+            pinnedTrack = findViewById(R.id.pin_track)
+            pinnedThumb = findViewById(R.id.pin_thumb)
+            findViewById<android.widget.FrameLayout>(R.id.check_pinned)
+                .setOnClickListener { pinned = !pinned; renderPinned() }
             renderPinned()
             val kind = intent.getStringExtra(EXTRA_KIND) ?: MainActivity.KIND_TODO
 
