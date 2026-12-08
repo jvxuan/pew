@@ -9,7 +9,7 @@
     android:paddingEnd="12dp"
     android:paddingTop="9dp"
     android:paddingBottom="9dp"
-    android:layout_marginBottom="8dp">
+    android:layout_marginBottom="5dp">
 
     <TextView
         android:id="@+id/cm_name"
@@ -32,15 +32,15 @@
         android:id="@+id/cm_down"
         android:layout_width="24dp"
         android:layout_height="24dp"
-        android:layout_marginStart="5dp"
+        android:layout_marginStart="3dp"
         android:background="@android:color/transparent"
         android:tint="@color/muted"
         android:src="@drawable/ic_arrow_down"
         android:contentDescription="@string/sort_adjust" />
 
     <View
-        android:layout_width="1dp"
-        android:layout_height="16dp"
+        android:layout_width="0.5dp"
+        android:layout_height="12dp"
         android:layout_marginStart="5dp"
         android:layout_marginEnd="5dp"
         android:background="@android:color/white" />
@@ -55,8 +55,8 @@
         android:contentDescription="@string/action_rename" />
 
     <View
-        android:layout_width="1dp"
-        android:layout_height="16dp"
+        android:layout_width="0.5dp"
+        android:layout_height="12dp"
         android:layout_marginStart="5dp"
         android:layout_marginEnd="5dp"
         android:background="@android:color/white" />
