@@ -94,6 +94,7 @@ class MainActivity : BaseActivity() {
             val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
             nav.itemIconTintList = null
             nav.elevation = 0f
+            applyNavLabel(nav)
             nav.setOnItemSelectedListener { item ->
                 if (item.itemId == R.id.nav_settings) {
                     isSettings = true
@@ -175,6 +176,22 @@ class MainActivity : BaseActivity() {
             addBtn.visibility = View.VISIBLE
             manageBtn.visibility = View.VISIBLE
         }
+    }
+
+    private fun applyNavLabel(nav: BottomNavigationView) {
+        fun walk(v: View) {
+            if (v is TextView) {
+                v.setTypeface(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.NORMAL)
+                val lp = v.layoutParams
+                if (lp is android.view.ViewGroup.MarginLayoutParams) {
+                    lp.topMargin = 0
+                    v.layoutParams = lp
+                }
+            } else if (v is android.view.ViewGroup) {
+                for (i in 0 until v.childCount) walk(v.getChildAt(i))
+            }
+        }
+        walk(nav)
     }
 
     private fun applyTitle() {

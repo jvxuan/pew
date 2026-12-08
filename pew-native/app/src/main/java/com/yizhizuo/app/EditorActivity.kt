@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
-import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.ImageView
@@ -21,7 +20,13 @@ class EditorActivity : BaseActivity() {
     private lateinit var repository: ItemRepository
     private var existing: ItemEntity? = null
     private var selectedCat: String? = null
+    private var pinned = false
     private lateinit var catName: TextView
+    private lateinit var pinnedView: ImageView
+
+    private fun renderPinned() {
+        pinnedView.setImageResource(if (pinned) R.drawable.pin_on else R.drawable.pin_off)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,7 +39,9 @@ class EditorActivity : BaseActivity() {
             val bodyInput = findViewById<EditText>(R.id.input_body)
             val picker = findViewById<LinearLayout>(R.id.cat_picker)
             catName = findViewById(R.id.cat_picker_name)
-            val pinnedSwitch = findViewById<CheckBox>(R.id.check_pinned)
+            pinnedView = findViewById(R.id.check_pinned)
+            pinnedView.setOnClickListener { pinned = !pinned; renderPinned() }
+            renderPinned()
             val kind = intent.getStringExtra(EXTRA_KIND) ?: MainActivity.KIND_TODO
 
             if (kind == MainActivity.KIND_TODO) {
@@ -59,7 +66,8 @@ class EditorActivity : BaseActivity() {
                         bodyInput.setText(it.body)
                         selectedCat = it.category
                         refreshCatLabel()
-                        pinnedSwitch.isChecked = it.pinned
+                        pinned = it.pinned
+                        renderPinned()
                     }
                 }
             } else if (!presetCategory.isNullOrBlank() && presetCategory != MainActivity.ALL_CAT) {
@@ -87,7 +95,7 @@ class EditorActivity : BaseActivity() {
                         title = title,
                         body = body,
                         category = selectedCat ?: ItemRepository.presetCats(kind).firstOrNull() ?: "",
-                        pinned = pinnedSwitch.isChecked
+                        pinned = pinned
                     )
                     Toast.makeText(this@EditorActivity, R.string.toast_saved, Toast.LENGTH_SHORT).show()
                     finish()
