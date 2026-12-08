@@ -24,12 +24,12 @@ python3 -m http.server 8011
 
 ## 下载 Android APK
 
-调试签名包（minSdk 21 / targetSdk 34，应用名 PEW v2.66）：
+正式签名包（minSdk 21 / targetSdk 34，包名 `com.yizhizuo.app`，版本 v3.65）：
 
-- [Release 页面](https://github.com/jvxuan/pew/releases/tag/v2.66)
-- [直接下载 PEW-debug-v2.66.apk](https://github.com/jvxuan/pew/releases/download/v2.66/PEW-debug-v2.66.apk)
+- [Release 页面](https://github.com/jvxuan/pew/releases/tag/v3.65)
+- [直接下载 PEW-release-v3.65.apk](https://github.com/jvxuan/pew/releases/download/v3.65/PEW-release-v3.65.apk)
 
-> 离线壳 WebView 直接加载打进 APK 的 `assets/index.html`，无平台浮窗、断网可用；调试签名安装时可能需允许「未知来源」。
+> 原生安卓安装包，数据默认保存在本机；首次安装若提示「未知来源」，按系统提示允许即可。
 
 ## 赞助支持
 
