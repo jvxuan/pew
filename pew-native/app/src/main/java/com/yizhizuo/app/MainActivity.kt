@@ -246,10 +246,10 @@ class MainActivity : BaseActivity() {
         settingsList.addView(row)
     }
 
-    /** 语言行：内嵌三语直选按钮，选中黑底白字。 */
+    /** 语言行：标题与三语直选按钮同一行；按钮标签固定母语名，不随界面语言翻译。 */
     private fun addLangRow() {
         val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
+            orientation = LinearLayout.HORIZONTAL
             gravity = android.view.Gravity.CENTER_VERTICAL
             background = getDrawable(R.drawable.input_box)
             val hPad = dp(16)
@@ -261,10 +261,6 @@ class MainActivity : BaseActivity() {
             lp.bottomMargin = dp(10)
             layoutParams = lp
         }
-        val top = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = android.view.Gravity.CENTER_VERTICAL
-        }
         val icon = ImageView(this).apply {
             setImageResource(R.drawable.ic_set_language)
             layoutParams = LinearLayout.LayoutParams(dp(20), dp(20)).apply { marginEnd = dp(8) }
@@ -275,38 +271,29 @@ class MainActivity : BaseActivity() {
             setTextColor(getColor(R.color.text))
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         }
-        top.addView(icon)
-        top.addView(label)
 
         val group = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = android.view.Gravity.CENTER_VERTICAL
-            val glp = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-            glp.topMargin = dp(10)
-            layoutParams = glp
         }
-        // 语言选项标签固定写死，不随界面语言翻译，避免错配
+        // 母语名固定写死：简体 / 繁體 / English，任何界面语言下都显示自身语言
         val opts = listOf(
-            LangPrefs.KEY_ZH to "Simplified",
-            LangPrefs.KEY_ZH_TW to "Traditional",
+            LangPrefs.KEY_ZH to "简体",
+            LangPrefs.KEY_ZH_TW to "繁體",
             LangPrefs.KEY_EN to "English"
         )
-        opts.forEachIndexed { i, (key, label) ->
+        opts.forEachIndexed { i, (key, langLabel) ->
             val active = LangPrefs.current == key
             val b = TextView(this).apply {
-                text = label
+                text = langLabel
                 textSize = 13f
                 gravity = android.view.Gravity.CENTER
                 setTextColor(if (active) getColor(R.color.panel) else getColor(R.color.muted))
                 background = getDrawable(if (active) R.drawable.lang_opt_active else R.drawable.lang_opt_inactive)
                 setPadding(dp(10), dp(5), dp(10), dp(5))
                 layoutParams = LinearLayout.LayoutParams(
-                    0,
                     LinearLayout.LayoutParams.WRAP_CONTENT,
-                    1f
+                    LinearLayout.LayoutParams.WRAP_CONTENT
                 ).apply { if (i > 0) marginStart = dp(6) }
                 setOnClickListener {
                     lifecycleScope.launch {
@@ -318,7 +305,8 @@ class MainActivity : BaseActivity() {
             }
             group.addView(b)
         }
-        root.addView(top)
+        root.addView(icon)
+        root.addView(label)
         root.addView(group)
         settingsList.addView(root)
     }

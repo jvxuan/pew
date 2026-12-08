@@ -10,8 +10,8 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface ItemDao {
 
-    /** 未删除列表，排序：完成沉底 -> 置顶优先 -> 手动序号 -> 更新时间倒序。 */
-    @Query("SELECT * FROM items WHERE deleted = 0 AND kind = :kind ORDER BY done ASC, pinned DESC, sortOrder ASC, updatedAt DESC")
+    /** 未删除列表，排序：完成沉底 -> 置顶优先 -> 手动序号 -> 更新时间正序（同序号旧在前，对齐 H5）。 */
+    @Query("SELECT * FROM items WHERE deleted = 0 AND kind = :kind ORDER BY done ASC, pinned DESC, sortOrder ASC, updatedAt ASC")
     fun observeActive(kind: String): Flow<List<ItemEntity>>
 
     /** 回收站（已软删除），按更新时间倒序。 */

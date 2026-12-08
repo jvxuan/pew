@@ -64,6 +64,11 @@ class SponsorActivity : BaseActivity() {
         }
 
         contentCard = findViewById(R.id.sp_content)
+        // 固定弹窗高度：按屏高约 72%，切换收款方式时内容区在 ScrollView 内滚动，卡片不再随内容伸缩
+        val dm = resources.displayMetrics
+        contentCard.layoutParams = contentCard.layoutParams.apply {
+            height = (dm.heightPixels * 0.72f).toInt()
+        }
         findViewById<android.widget.ImageButton>(R.id.btn_back).setOnClickListener { finish() }
 
         body = findViewById(R.id.sp_body)

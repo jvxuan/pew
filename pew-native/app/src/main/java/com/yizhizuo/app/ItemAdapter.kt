@@ -34,6 +34,7 @@ class ItemAdapter(
         val body: TextView = view.findViewById(R.id.item_body)
         val category: TextView = view.findViewById(R.id.item_category)
         val check: CheckBox = view.findViewById(R.id.chk_done)
+        val checkZone: View = view.findViewById(R.id.check_zone)
         val moveCtrl: View = view.findViewById(R.id.move_ctrl)
         val moveUp: ImageButton = view.findViewById(R.id.move_up)
         val moveDown: ImageButton = view.findViewById(R.id.move_down)
@@ -112,6 +113,8 @@ class ItemAdapter(
         holder.check.setOnCheckedChangeListener { _, checked ->
             onToggleDone(item, checked)
         }
+        holder.checkZone.visibility = holder.check.visibility
+        holder.checkZone.setOnClickListener { holder.check.toggle() }
         holder.itemView.setOnClickListener { onClick(item) }
     }
 

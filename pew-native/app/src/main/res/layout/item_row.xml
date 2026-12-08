@@ -79,13 +79,23 @@
             android:contentDescription="@string/sort_adjust" />
     </LinearLayout>
 
-    <androidx.appcompat.widget.AppCompatCheckBox
-        android:id="@+id/chk_done"
-        android:layout_width="21dp"
-        android:layout_height="21dp"
-        android:layout_marginStart="2dp"
-        android:minWidth="0dp"
-        android:minHeight="0dp"
-        android:padding="0dp"
-        android:button="@drawable/chk_button" />
+    <LinearLayout
+        android:id="@+id/check_zone"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="4dp"
+        android:paddingTop="13dp"
+        android:paddingBottom="13dp">
+
+        <androidx.appcompat.widget.AppCompatCheckBox
+            android:id="@+id/chk_done"
+            android:layout_width="21dp"
+            android:layout_height="21dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="0dp"
+            android:button="@drawable/chk_button" />
+    </LinearLayout>
 </LinearLayout>
