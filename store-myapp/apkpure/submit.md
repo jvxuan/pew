@@ -1,7 +1,7 @@
-# APKPure 上架提交单 · PEW v3.21
+# APKPure 上架提交单 · PEW v3.65
 
 > 你负责在 APKPure 控制台点上传与提交，这份单子把每个字段该填什么、传哪个文件、审核注意点全部列好，照着抄即可。
-> 生成时间：2026-12-02 ｜ 版本：3.21（versionCode 321）
+> 生成时间：2026-12-09 ｜ 版本：3.65（versionCode 365）
 
 ## 0. 先确认两件事
 
@@ -12,19 +12,19 @@
 
 | 项 | 值 |
 | --- | --- |
-| 文件 | `PEW-release-v3.21.apk`（项目根目录） |
-| 大小 | 107,442 字节 |
-| SHA-256 | `51b769d0530af136fc73fc2d559f7cd3daaa78ffcf5c8719945aaac4b101d61b` |
-| versionCode | 321 |
-| versionName | 3.21 |
+| 文件 | `PEW-release-v3.65.apk`（项目根目录） |
+| 大小 | 5,530,136 字节 |
+| SHA-256 | `231beae0f7029ec4c3d61fd9b67a257dfedcf767c9f556882e3ff0c3d8199b16` |
+| versionCode | 365 |
+| versionName | 3.65 |
 | 包名 | `com.yizhizuo.app` |
 | 签名 | release，CN=PEW，v1+v2 方案 |
 | 证书 SHA-256 | `cf36628edbb7dd7c22d21b24a7a07520aa7e63793fa0e9d78d081d3a7704e74e` |
 | minSdk / targetSdk | 21（Android 5.0）/ 34 |
 | 权限 | 仅 `android.permission.INTERNET` |
-| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.21 |
+| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.65 |
 
-APKPure 拒绝 debug 签名包；这一版是 release 签名，且证书与 v2.71/v2.72/v2.73 完全一致，后续升级不会出现签名冲突。
+APKPure 拒绝 debug 签名包；这一版是 release 签名，证书与历史版本完全一致，后续升级不会出现签名冲突。
 
 ## 2. 应用信息字段
 
@@ -52,9 +52,13 @@ Lightweight to-do and notes helper for daily tasks, work follow-ups and personal
 
 PEW is a lightweight to-do and notes tool for personal organization. It keeps three separate sections so you can sort everyday items, work follow-ups and personal payments without mixing them up.
 
-**What's new（3.21）**
-- The sort button line height is set to 24px.
-- The "Primary" option frame in the editor hugs its content instead of stretching across the row.
+**What's new（3.65）**
+- Category reorder: the moved item highlights in brand yellow and fades back to the original background over 1 second.
+- Bottom navigation icons: fixed 24dp container, unified 1.2 stroke weight for selected and unselected states.
+- Category manager icons kept at 24dp with dedicated refined vector assets.
+- Trash filter: unselected chips use a white background; chip spacing widened.
+- Language picker shows the current selection; navigation order list aligned with the category manager.
+- Editor primary item uses a slide switch; launcher icon dot spacing refined.
 
 ## 4. 图像素材
 
@@ -67,17 +71,19 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 | 截图 4 | `.../04-categories.png` | 1080×1920 |
 | 截图 5 | `.../05-settings.png` | 1080×1920 |
 
+> ⚠️ 现有截图取自旧版界面（v2.75/2.76 渲染），与 v3.65 的卡片边框、分类位置、设置行图标、配色已有差异；提审前建议用 v3.65 真机/模拟器重拍中英各 5 张，再按下面顺序上传。
+
 中文截图同结构在 `store-myapp/screenshots/`，若控制台支持按语言上传截图，中文条目用这套。
 
 截图顺序建议：支付列表 → 执行列表 → 工作列表 → 分类管理 → 设置。前两张展示核心列表，第三张证明板块独立，第四张展示分类与排序卖点。
 
 ## 5. 权限与合规声明（审核问到时照抄）
 
-- 只申请 INTERNET，用于加载应用自身页面内容（离线壳内置页面，不联网也可用）。
+- 只申请 INTERNET：用于匿名使用统计上报（可在设置中退出）与赞助页外链跳转。
 - 不读取通讯录、相册、文件、位置、麦克风、设备标识；无定位/相机/存储/推送权限。
-- 无统计、推送、崩溃上报、广告 SDK。
+- 无推送、崩溃上报、广告 SDK；匿名统计不含条目文字、页面访问或条目数量，可关闭。
 - 赞助页含 PayPal.me、Ko-fi 外链，跳转后由第三方页面及其隐私政策约束。
-- 数据只存本机 localStorage，卸载即清除；用户可自行导出/导入 JSON 备份。
+- 数据保存在本机数据库，卸载即清除；用户可自行导出/导入 JSON 备份。
 
 ## 6. 提交后
 

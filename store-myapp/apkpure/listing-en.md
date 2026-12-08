@@ -41,24 +41,28 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 - It contains no statistics, push, crash-reporting or advertising SDK.
 - The sponsor page includes external links to third-party services (PayPal, Ko-fi); those pages are governed by their own privacy policies.
 
-## What's new (current version 3.21 / versionCode 321)
+## What's new (current version 3.65 / versionCode 365)
 
-- The sort button line height is set to 24px.
-- The "Primary" option frame in the editor hugs its content instead of stretching across the row.
+- Category reorder: the moved item highlights in brand yellow and fades back to the original background over 1 second.
+- Bottom navigation icons: fixed 24dp container, unified 1.2 stroke weight for selected and unselected states.
+- Category manager icons kept at 24dp with dedicated refined vector assets.
+- Trash filter: unselected chips use a white background; chip spacing widened.
+- Language picker shows the current selection; navigation order list aligned with the category manager.
+- Editor primary item uses a slide switch; launcher icon dot spacing refined.
 
 ## Store links
 
 | Field | Value |
 | --- | --- |
 | Privacy policy URL | https://jvxuan.github.io/pew/privacy-en.html |
-| Source / release page | https://github.com/jvxuan/pew/releases/tag/v3.21 |
-| APK to upload | `../../PEW-release-v3.21.apk` (versionCode 321, release-signed, CN=PEW) |
+| Source / release page | https://github.com/jvxuan/pew/releases/tag/v3.65 |
+| APK to upload | `../../PEW-release-v3.65.apk` (versionCode 365, release-signed, CN=PEW) |
 
 ## Permissions declaration (for the console)
 
 | Permission | Purpose |
 | --- | --- |
-| Internet (`INTERNET`) | Load the app's own page content |
+| Internet (`INTERNET`) | Anonymous usage analytics (opt-out in settings) and external sponsor links |
 
 No location, camera, storage/photo read, contacts, microphone, sensor, or push permissions are requested.
 
