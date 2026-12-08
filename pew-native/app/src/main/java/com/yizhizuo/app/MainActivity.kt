@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
@@ -670,15 +671,23 @@ class MainActivity : BaseActivity() {
 
         val pool = (catPool.ifEmpty { catPool() }).toMutableList()
         var redraw: () -> Unit = {}
+        var highlightKey: String? = null
 
         fun moveCat(idx: Int, dir: Int) {
             val j = idx + dir
             if (j < 0 || j >= pool.size) return
+            val moved = pool[idx]
             val t = pool[idx]; pool[idx] = pool[j]; pool[j] = t
+            highlightKey = moved
             redraw()
             lifecycleScope.launch {
                 repository.persistCatOrder(currentKind, pool.toList())
                 refresh()
+            }
+            lifecycleScope.launch {
+                delay(1000)
+                highlightKey = null
+                if (dialog.isShowing) renderList()
             }
         }
 
@@ -687,6 +696,8 @@ class MainActivity : BaseActivity() {
             pool.forEachIndexed { idx, c ->
                 val row = LayoutInflater.from(this)
                     .inflate(R.layout.cm_item, list, false)
+                if (c == highlightKey) row.setBackgroundResource(R.drawable.cm_item_highlight)
+                else row.setBackgroundResource(R.drawable.cm_item_bg)
                 row.findViewById<TextView>(R.id.cm_name).text = CatLabels.label(this, c)
                 val up = row.findViewById<ImageButton>(R.id.cm_up)
                 val down = row.findViewById<ImageButton>(R.id.cm_down)
