@@ -3,6 +3,9 @@ package com.yizhizuo.app
 import android.content.Intent
 import android.app.Dialog
 import android.os.Bundle
+import android.animation.ArgbEvaluator
+import android.animation.ValueAnimator
+import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
@@ -14,6 +17,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -684,11 +688,26 @@ class MainActivity : BaseActivity() {
                 repository.persistCatOrder(currentKind, pool.toList())
                 refresh()
             }
-            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-                highlightKey = null
-                highlightRow?.setBackgroundResource(R.drawable.cm_item_bg)
-                highlightRow = null
-            }, 0)
+            val row = highlightRow
+            highlightKey = null
+            highlightRow = null
+            if (row != null) {
+                val start = ContextCompat.getColor(this, R.color.brand)
+                val end = ContextCompat.getColor(this, R.color.bg)
+                val gd = GradientDrawable()
+                gd.cornerRadius = 10f * resources.displayMetrics.density
+                gd.setColor(start)
+                row.background = gd
+                val anim = ValueAnimator.ofObject(ArgbEvaluator(), start, end)
+                anim.duration = 1000
+                anim.addUpdateListener { va -> gd.setColor(va.animatedValue as Int) }
+                anim.addListener(object : android.animation.AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(a: android.animation.Animator) {
+                        row.setBackgroundResource(R.drawable.cm_item_bg)
+                    }
+                })
+                anim.start()
+            }
         }
 
         fun renderList() {
