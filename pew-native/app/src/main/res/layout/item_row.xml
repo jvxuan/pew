@@ -22,6 +22,7 @@
         android:textColor="@color/muted" />
 
     <LinearLayout
+        android:id="@+id/item_text_zone"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"

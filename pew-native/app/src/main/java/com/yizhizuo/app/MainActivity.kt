@@ -487,14 +487,19 @@ class MainActivity : BaseActivity() {
         catBar.addView(view)
     }
 
-    /** 总览：每分类取排序后首条（且该分类存在未完成）；具体分类：展示该分类全部。 */
+    /** 总览：按侧栏分类池顺序，每分类取排序后首条（且该分类存在未完成）；具体分类：展示该分类全部。 */
     private fun visibleRows(): List<ItemEntity> {
         if (currentFilter != ALL_CAT) {
             return active.filter { it.category == currentFilter }
         }
         val byCat = active.groupBy { it.category.ifBlank { getString(R.string.cat_uncat) } }
         val rows = mutableListOf<ItemEntity>()
-        byCat.forEach { (_, arr) ->
+        val ordered = LinkedHashSet<String>().apply {
+            addAll(catPool)
+            addAll(byCat.keys)
+        }
+        ordered.forEach { c ->
+            val arr = byCat[c] ?: return@forEach
             val sorted = arr.sortedWith(Comparator { a, b -> sortCmp(a, b) })
             if (arr.any { !it.done }) rows.add(sorted.first())
         }

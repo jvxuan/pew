@@ -35,6 +35,7 @@ class ItemAdapter(
         val category: TextView = view.findViewById(R.id.item_category)
         val check: CheckBox = view.findViewById(R.id.chk_done)
         val checkZone: View = view.findViewById(R.id.check_zone)
+        val textZone: View = view.findViewById(R.id.item_text_zone)
         val moveCtrl: View = view.findViewById(R.id.move_ctrl)
         val moveUp: ImageButton = view.findViewById(R.id.move_up)
         val moveDown: ImageButton = view.findViewById(R.id.move_down)
@@ -115,7 +116,8 @@ class ItemAdapter(
         }
         holder.checkZone.visibility = holder.check.visibility
         holder.checkZone.setOnClickListener { holder.check.toggle() }
-        holder.itemView.setOnClickListener { onClick(item) }
+        // 仅点击左侧文字区进入编辑；右侧勾选/排序操作区不触发进编辑
+        holder.textZone.setOnClickListener { onClick(item) }
     }
 
     override fun getItemCount(): Int = items.size
