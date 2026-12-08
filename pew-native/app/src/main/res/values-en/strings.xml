@@ -86,7 +86,7 @@
     <string name="lang_en">English</string>
     <string name="lang_zh_s">Simplified</string>
     <string name="lang_tw_s">Traditional</string>
-    <string name="privacy_summary">PEW is a local todo and notes tool that does not require an account. What you enter stays on this device; after you agree, only anonymous usage statistics (no note or todo text) are sent. Please review and agree to the privacy policy to continue.</string>
+    <string name="privacy_summary">PEW is a local todo and notes tool that does not require an account. What you enter stays on this device; after you agree, only anonymous device and version info (OS version, language, app version, etc.) is sent, with no item text, page visits, or item counts. Please review and agree to the privacy policy to continue.</string>
     <string name="consent_agree">Agree and continue</string>
     <string name="consent_decline">Decline</string>
     <string name="consent_decline_notice">You must agree to the privacy policy to use this app</string>
@@ -95,8 +95,8 @@
     <string name="analytics_toast_on">Data collection enabled</string>
     <string name="analytics_toast_off">Data collection disabled</string>
     <string name="analytics_desc">When on, only anonymous device and version info (OS, browser, screen, language, app version) is sent; no page visits or item counts are recorded, and no note or todo text is included. When off, no usage data is uploaded.</string>
-    <string name="analytics_on_desc">Only anonymous device and version info (OS, screen, language, app version) is sent; no visits or counts are recorded, and no note text is included.</string>
-    <string name="analytics_off_desc">No usage data is uploaded; everything stays on this device.</string>
+    <string name="analytics_on_desc">Only anonymous device and version info (OS version, language, app version, etc.) is uploaded; no user behavior or information, page visits, or item counts are recorded, and no item text is included.</string>
+    <string name="analytics_off_desc">No data is uploaded; everything stays on this device.</string>
     <string name="setting_analytics">Data collection</string>
     <string name="sponsor_thanks_main">Thanks for using PEW. If it helps, </string>
     <string name="sponsor_thanks_cta">buy me a coffee ☕</string>

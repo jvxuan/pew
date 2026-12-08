@@ -1,6 +1,7 @@
 package com.yizhizuo.app
 
 import android.content.Context
+import android.os.Build
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -11,7 +12,7 @@ import java.net.URL
 import java.util.Locale
 import java.util.UUID
 
-/** 匿名使用统计：仅上报 did/event/app_version/os/browser/screen/lang，不含任何条目文字。 */
+/** 匿名统计：仅上报匿名设备与版本信息（did/event/os/os_version/lang/app_version），不含条目文字、页面访问或条目数量。 */
 object Analytics {
 
     private const val STATS_URL = "https://shldimmblqotgiluyhex.supabase.co"
@@ -24,9 +25,7 @@ object Analytics {
                 val did = PrefsStore.analyticsDid(context)
                 val env = JSONObject().apply {
                     put("os", "Android")
-                    put("browser", "native")
-                    val dm = context.resources.displayMetrics
-                    put("screen", "${dm.widthPixels}x${dm.heightPixels}")
+                    put("os_version", Build.VERSION.RELEASE ?: "")
                     put("lang", Locale.getDefault().language)
                 }
                 val row = JSONObject().apply {
@@ -34,8 +33,7 @@ object Analytics {
                     put("event", event)
                     put("app_version", App.versionName(context))
                     put("os", env.getString("os"))
-                    put("browser", env.getString("browser"))
-                    put("screen", env.getString("screen"))
+                    put("os_version", env.getString("os_version"))
                     put("lang", env.getString("lang"))
                 }
                 post(row)
