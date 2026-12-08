@@ -3,9 +3,7 @@ package com.yizhizuo.app
 import android.content.Intent
 import android.app.Dialog
 import android.os.Bundle
-import android.animation.ArgbEvaluator
-import android.animation.ValueAnimator
-import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.TransitionDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
@@ -692,21 +690,18 @@ class MainActivity : BaseActivity() {
             highlightKey = null
             highlightRow = null
             if (row != null) {
-                val start = ContextCompat.getColor(this, R.color.brand)
-                val end = ContextCompat.getColor(this, R.color.bg)
-                val gd = GradientDrawable()
-                gd.cornerRadius = 10f * resources.displayMetrics.density
-                gd.setColor(start)
-                row.background = gd
-                val anim = ValueAnimator.ofObject(ArgbEvaluator(), start, end)
-                anim.duration = 1000
-                anim.addUpdateListener { va -> gd.setColor(va.animatedValue as Int) }
-                anim.addListener(object : android.animation.AnimatorListenerAdapter() {
-                    override fun onAnimationEnd(a: android.animation.Animator) {
-                        row.setBackgroundResource(R.drawable.cm_item_bg)
-                    }
-                })
-                anim.start()
+                val hl = ContextCompat.getDrawable(this, R.drawable.cm_item_highlight)
+                    ?.constantState?.newDrawable()
+                val bg = ContextCompat.getDrawable(this, R.drawable.cm_item_bg)
+                    ?.constantState?.newDrawable()
+                if (hl != null && bg != null) {
+                    val td = TransitionDrawable(arrayOf(hl, bg))
+                    row.background = td
+                    td.startTransition(1000)
+                    row.postDelayed({ row.setBackgroundResource(R.drawable.cm_item_bg) }, 1000)
+                } else {
+                    row.setBackgroundResource(R.drawable.cm_item_bg)
+                }
             }
         }
 
