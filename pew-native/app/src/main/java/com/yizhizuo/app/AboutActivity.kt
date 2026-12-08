@@ -1,6 +1,9 @@
 package com.yizhizuo.app
 
 import android.os.Bundle
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.widget.ImageButton
 import android.widget.TextView
 
@@ -12,7 +15,17 @@ class AboutActivity : BaseActivity() {
 
         findViewById<ImageButton>(R.id.btn_back).setOnClickListener { finish() }
 
-        findViewById<TextView>(R.id.about_desc).text = getString(R.string.about_desc)
+        val descTv = findViewById<TextView>(R.id.about_desc)
+        val desc = getString(R.string.about_desc)
+        val descSp = SpannableString(desc)
+        val lastBreak = desc.lastIndexOf('\n')
+        if (lastBreak >= 0) {
+            descSp.setSpan(
+                ForegroundColorSpan(getColor(R.color.text)),
+                lastBreak + 1, desc.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+        }
+        descTv.text = descSp
         findViewById<TextView>(R.id.about_note).text = getString(R.string.about_note)
         findViewById<TextView>(R.id.about_meta).text = getString(R.string.about_meta)
         findViewById<TextView>(R.id.about_author).text = getString(R.string.about_author)

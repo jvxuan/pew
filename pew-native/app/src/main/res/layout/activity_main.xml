@@ -159,8 +159,10 @@
         app:itemTextColor="@color/nav_tint"
         app:labelVisibilityMode="labeled"
         app:itemTextAppearanceInactive="@style/NavLabel"
-        app:itemTextAppearanceActive="@style/NavLabel"
+        app:itemTextAppearanceActive="@style/NavLabelActive"
         app:itemIconPadding="0dp"
         app:itemIconSize="24dp"
+        app:itemPaddingTop="6dp"
+        app:itemPaddingBottom="6dp"
         app:menu="@menu/bottom_menu" />
 </LinearLayout>
