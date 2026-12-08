@@ -73,11 +73,13 @@ class TrashActivity : BaseActivity() {
                     renderChips(); refresh()
                 }
                 if (kind == currentKind) {
-                    setBackgroundResource(R.drawable.chip_selected)
+                    setBackgroundResource(R.drawable.btn_primary)
                     setTextColor(getColor(R.color.panel))
+                    setTypeface(android.graphics.Typeface.DEFAULT_BOLD)
                 } else {
-                    setBackgroundResource(R.drawable.chip_normal)
+                    setBackgroundResource(R.drawable.sp_tab_normal)
                     setTextColor(getColor(R.color.muted))
+                    setTypeface(android.graphics.Typeface.DEFAULT)
                 }
             }
             val lp = LinearLayout.LayoutParams(

@@ -90,13 +90,11 @@
         android:paddingTop="13dp"
         android:paddingBottom="13dp">
 
-        <androidx.appcompat.widget.AppCompatCheckBox
+        <ImageView
             android:id="@+id/chk_done"
             android:layout_width="21dp"
             android:layout_height="21dp"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:padding="0dp"
-            android:button="@drawable/chk_button" />
+            android:scaleType="centerInside"
+            android:contentDescription="@string/sort_adjust" />
     </LinearLayout>
 </LinearLayout>

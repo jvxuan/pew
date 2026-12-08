@@ -66,7 +66,7 @@
     <string name="about_note">(Data stays on your device and works offline)</string>
     <string name="about_meta">Open source: github.com/jvxuan/pew</string>
     <string name="about_author">Author: jv</string>
-    <string name="about_author_bio">A little perfectionist, a little paranoid,\nvalues details, aesthetics, interaction and experience\nfull-stack developer</string>
+    <string name="about_author_bio">A little perfectionist, a little paranoid\nvalues details, aesthetics, interaction and experience\nfull-stack developer</string>
     <string name="about_version">Version</string>
     <string name="backup_export_all">Export all data (JSON)</string>
     <string name="backup_import_all">Import backup (JSON)</string>

@@ -4,8 +4,8 @@ import android.graphics.Paint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.CheckBox
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
@@ -33,7 +33,7 @@ class ItemAdapter(
         val title: TextView = view.findViewById(R.id.item_title)
         val body: TextView = view.findViewById(R.id.item_body)
         val category: TextView = view.findViewById(R.id.item_category)
-        val check: CheckBox = view.findViewById(R.id.chk_done)
+        val check: ImageView = view.findViewById(R.id.chk_done)
         val checkZone: View = view.findViewById(R.id.check_zone)
         val textZone: View = view.findViewById(R.id.item_text_zone)
         val moveCtrl: View = view.findViewById(R.id.move_ctrl)
@@ -62,8 +62,7 @@ class ItemAdapter(
             else -> true
         }
         holder.check.visibility = if (showCheck) View.VISIBLE else View.GONE
-        holder.check.setOnCheckedChangeListener(null)
-        holder.check.isChecked = item.done
+        holder.check.background = ctx.getDrawable(if (item.done) R.drawable.chk_on else R.drawable.chk_off)
 
         val titleText = item.title.ifBlank { item.body }
         holder.title.text = titleText.ifBlank { ctx.getString(R.string.card_untitled) }
@@ -111,11 +110,8 @@ class ItemAdapter(
             holder.itemView.background = ctx.getDrawable(bg)
         }
 
-        holder.check.setOnCheckedChangeListener { _, checked ->
-            onToggleDone(item, checked)
-        }
         holder.checkZone.visibility = holder.check.visibility
-        holder.checkZone.setOnClickListener { holder.check.toggle() }
+        holder.checkZone.setOnClickListener { onToggleDone(item, !item.done) }
         // 仅点击左侧文字区进入编辑；右侧勾选/排序操作区不触发进编辑
         holder.textZone.setOnClickListener { onClick(item) }
     }
