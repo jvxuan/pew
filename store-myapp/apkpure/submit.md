@@ -1,7 +1,7 @@
-# APKPure 上架提交单 · PEW v3.67
+# APKPure 上架提交单 · PEW v3.68
 
 > 你负责在 APKPure 控制台点上传与提交，这份单子把每个字段该填什么、传哪个文件、审核注意点全部列好，照着抄即可。
-> 生成时间：2026-12-09 ｜ 版本：3.67（versionCode 367）
+> 生成时间：2026-12-09 ｜ 版本：3.68（versionCode 368）
 
 ## 0. 先确认两件事
 
@@ -12,17 +12,17 @@
 
 | 项 | 值 |
 | --- | --- |
-| 文件 | `PEW-release-v3.67.apk`（项目根目录） |
+| 文件 | `PEW-release-v3.68.apk`（项目根目录） |
 | 大小 | 5,534,232 字节 |
-| SHA-256 | `d1d81b824408e94832ad62712cfc5b2fdfa4c1b6be96df4af099aff8cc2d6119` |
-| versionCode | 367 |
-| versionName | 3.67 |
+| SHA-256 | `6f101c3eca2cde7fdb78c4d11c687f03a82a868c9e00a1bad722782039123c1a` |
+| versionCode | 368 |
+| versionName | 3.68 |
 | 包名 | `com.yizhizuo.app` |
 | 签名 | release，CN=PEW，v1+v2 方案 |
 | 证书 SHA-256 | `cf36628edbb7dd7c22d21b24a7a07520aa7e63793fa0e9d78d081d3a7704e74e` |
 | minSdk / targetSdk | 21（Android 5.0）/ 34 |
 | 权限 | 仅 `android.permission.INTERNET` |
-| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.67 |
+| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.68 |
 
 APKPure 拒绝 debug 签名包；这一版是 release 签名，证书与历史版本完全一致，后续升级不会出现签名冲突。
 
@@ -52,10 +52,9 @@ Lightweight to-do and notes helper for daily tasks, work follow-ups and personal
 
 PEW is a lightweight to-do and notes tool for personal organization. It keeps three separate sections so you can sort everyday items, work follow-ups and personal payments without mixing them up.
 
-**What's new（3.67）**
-- Language picker now highlights the current language correctly when opened.
-- Navigation order: after moving an item up or down, the target row highlights in brand yellow and fades back to the original background over about 1 second, matching the category manager animation.
-- Earlier: category reorder yellow highlight fade; bottom navigation icons unified to a 24dp container and 1.2 stroke; trash filter chips and spacing refined.
+**What's new（3.68）**
+- About page adds a "Check for updates" entry that opens the GitHub Releases page for the latest version and release notes.
+- Earlier: language picker highlights the current selection; navigation order move animation matches the category manager; category reorder yellow highlight fade; refined bottom navigation icons and trash filter chips.
 
 ## 4. 图像素材
 
@@ -68,7 +67,7 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 | 截图 4 | `.../04-categories.png` | 1080×1920 |
 | 截图 5 | `.../05-settings.png` | 1080×1920 |
 
-> ⚠️ 现有截图取自旧版界面（v2.75/2.76 渲染），与 v3.67 的卡片边框、分类位置、设置行图标、配色已有差异；提审前建议用 v3.67 真机/模拟器重拍中英各 5 张，再按下面顺序上传。
+> ⚠️ 现有截图取自旧版界面（v2.75/2.76 渲染），与 v3.68 的卡片边框、分类位置、设置行图标、配色已有差异；提审前建议用 v3.68 真机/模拟器重拍中英各 5 张，再按下面顺序上传。
 
 中文截图同结构在 `store-myapp/screenshots/`，若控制台支持按语言上传截图，中文条目用这套。
 

@@ -41,19 +41,18 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 - It contains no statistics, push, crash-reporting or advertising SDK.
 - The sponsor page includes external links to third-party services (PayPal, Ko-fi); those pages are governed by their own privacy policies.
 
-## What's new (current version 3.67 / versionCode 367)
+## What's new (current version 3.68 / versionCode 368)
 
-- Language picker now highlights the current language correctly when opened.
-- Navigation order: after moving an item up or down, the target row highlights in brand yellow and fades back to the original background over about 1 second, matching the category manager animation.
-- Earlier: category reorder yellow highlight fade; bottom navigation icons unified to a 24dp container and 1.2 stroke; trash filter chips and spacing refined.
+- About page adds a "Check for updates" entry that opens the GitHub Releases page for the latest version and release notes.
+- Earlier: language picker highlights the current selection; navigation order move animation matches the category manager; category reorder yellow highlight fade; refined bottom navigation icons and trash filter chips.
 
 ## Store links
 
 | Field | Value |
 | --- | --- |
 | Privacy policy URL | https://jvxuan.github.io/pew/privacy-en.html |
-| Source / release page | https://github.com/jvxuan/pew/releases/tag/v3.67 |
-| APK to upload | `../../PEW-release-v3.67.apk` (versionCode 367, release-signed, CN=PEW) |
+| Source / release page | https://github.com/jvxuan/pew/releases/tag/v3.68 |
+| APK to upload | `../../PEW-release-v3.68.apk` (versionCode 368, release-signed, CN=PEW) |
 
 ## Permissions declaration (for the console)
 
