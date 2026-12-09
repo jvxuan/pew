@@ -13,8 +13,8 @@
 | 项 | 值 |
 | --- | --- |
 | 文件 | `PEW-release-v3.68.apk`（项目根目录） |
-| 大小 | 5,538,328 字节 |
-| SHA-256 | `44c0d6062ccbd4be5ed30492803e0b47659134bf206f8e796813d36d9f2755a5` |
+| 大小 | 5,653,073 字节 |
+| SHA-256 | `745fd4c9e2fc01f4fe70205ce768ba989f99e60a38a8b532b92500526406920c` |
 | versionCode | 368 |
 | versionName | 3.68 |
 | 包名 | `com.yizhizuo.app` |
@@ -53,8 +53,9 @@ Lightweight to-do and notes helper for daily tasks, work follow-ups and personal
 PEW is a lightweight to-do and notes tool for personal organization. It keeps three separate sections so you can sort everyday items, work follow-ups and personal payments without mixing them up.
 
 **What's new（3.68）**
-- About page adds a "Check for updates" entry that opens the GitHub Releases page for the latest version and release notes.
-- The version label shows whether the current install is up to date or a newer version is available, compared against the latest GitHub release.
+- About page: tap the "Check for updates" button to compare against the latest GitHub release; up to date shows a gray note, a newer version shows the clickable release link.
+- Empty-category placeholder text aligned to the top instead of centered vertically.
+- About page adds the author avatar and a contact email (tap to open mail).
 - Earlier: language picker highlights the current selection; navigation order move animation matches the category manager; category reorder yellow highlight fade; refined bottom navigation icons and trash filter chips.
 
 ## 4. 图像素材
