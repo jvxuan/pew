@@ -3,6 +3,7 @@ package com.yizhizuo.app
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.View
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ImageView
@@ -10,7 +11,9 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import android.graphics.drawable.TransitionDrawable
 import kotlinx.coroutines.launch
 
 class SettingsActivity : BaseActivity() {
@@ -79,7 +82,63 @@ class SettingsActivity : BaseActivity() {
             dialog.setContentView(R.layout.nav_order_dialog)
             val list = dialog.findViewById<LinearLayout>(R.id.no_list)
 
-            renderNavOrderRows(list, keys)
+            var highlightKey: String? = null
+            var highlightRow: View? = null
+            var redraw: () -> Unit = {}
+
+            fun moveNavItem(idx: Int, dir: Int) {
+                val j = idx + dir
+                if (j < 0 || j >= keys.size) return
+                val moved = keys[idx]
+                val t = keys[idx]; keys[idx] = keys[j]; keys[j] = t
+                highlightKey = moved
+                redraw()
+                val row = highlightRow
+                highlightKey = null
+                highlightRow = null
+                if (row != null) {
+                    val hl = ContextCompat.getDrawable(this@SettingsActivity, R.drawable.cm_item_highlight)
+                        ?.constantState?.newDrawable()
+                    val bg = ContextCompat.getDrawable(this@SettingsActivity, R.drawable.cm_item_bg)
+                        ?.constantState?.newDrawable()
+                    if (hl != null && bg != null) {
+                        val td = TransitionDrawable(arrayOf(hl, bg))
+                        row.background = td
+                        td.startTransition(1000)
+                        row.postDelayed({ row.setBackgroundResource(R.drawable.cm_item_bg) }, 1000)
+                    } else {
+                        row.setBackgroundResource(R.drawable.cm_item_bg)
+                    }
+                }
+            }
+
+            fun renderRows() {
+                list.removeAllViews()
+                highlightRow = null
+                keys.forEachIndexed { idx, key ->
+                    val row = LayoutInflater.from(this@SettingsActivity)
+                        .inflate(R.layout.nav_order_item, list, false)
+                    if (key == highlightKey) {
+                        row.setBackgroundResource(R.drawable.cm_item_highlight)
+                        highlightRow = row
+                    } else {
+                        row.setBackgroundResource(R.drawable.cm_item_bg)
+                    }
+                    row.findViewById<TextView>(R.id.no_name).text = navLabel(key)
+                    val up = row.findViewById<ImageButton>(R.id.no_up)
+                    val down = row.findViewById<ImageButton>(R.id.no_down)
+                    up.isEnabled = idx > 0
+                    down.isEnabled = idx < keys.size - 1
+                    up.alpha = if (idx > 0) 1f else 0.35f
+                    down.alpha = if (idx < keys.size - 1) 1f else 0.35f
+                    up.setOnClickListener { moveNavItem(idx, -1) }
+                    down.setOnClickListener { moveNavItem(idx, 1) }
+                    list.addView(row)
+                }
+            }
+            redraw = { renderRows() }
+
+            redraw()
 
             dialog.findViewById<Button>(R.id.no_done).setOnClickListener {
                 lifecycleScope.launch {
@@ -89,30 +148,6 @@ class SettingsActivity : BaseActivity() {
             }
             dialog.show()
         }
-    }
-
-    private fun renderNavOrderRows(list: LinearLayout, keys: MutableList<String>) {
-        list.removeAllViews()
-        keys.forEachIndexed { idx, key ->
-            val row = LayoutInflater.from(this).inflate(R.layout.nav_order_item, list, false)
-            row.findViewById<TextView>(R.id.no_name).text = navLabel(key)
-            val up = row.findViewById<ImageButton>(R.id.no_up)
-            val down = row.findViewById<ImageButton>(R.id.no_down)
-            up.isEnabled = idx > 0
-            down.isEnabled = idx < keys.size - 1
-            up.alpha = if (idx > 0) 1f else 0.35f
-            down.alpha = if (idx < keys.size - 1) 1f else 0.35f
-            up.setOnClickListener { moveNavItem(keys, list, idx, -1) }
-            down.setOnClickListener { moveNavItem(keys, list, idx, 1) }
-            list.addView(row)
-        }
-    }
-
-    private fun moveNavItem(keys: MutableList<String>, list: LinearLayout, idx: Int, dir: Int) {
-        val j = idx + dir
-        if (j < 0 || j >= keys.size) return
-        val t = keys[idx]; keys[idx] = keys[j]; keys[j] = t
-        renderNavOrderRows(list, keys)
     }
 
     private fun addRow(iconRes: Int, labelRes: Int, action: () -> Unit) {
