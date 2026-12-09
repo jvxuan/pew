@@ -44,6 +44,7 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 ## What's new (current version 3.68 / versionCode 368)
 
 - About page adds a "Check for updates" entry that opens the GitHub Releases page for the latest version and release notes.
+- The version label shows whether the current install is up to date or a newer version is available, compared against the latest GitHub release.
 - Earlier: language picker highlights the current selection; navigation order move animation matches the category manager; category reorder yellow highlight fade; refined bottom navigation icons and trash filter chips.
 
 ## Store links
