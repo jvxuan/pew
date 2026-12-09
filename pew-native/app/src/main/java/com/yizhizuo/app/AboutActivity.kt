@@ -48,17 +48,20 @@ class AboutActivity : BaseActivity() {
         val version = try {
             packageManager.getPackageInfo(packageName, 0).versionName ?: ""
         } catch (_: Exception) { "" }
-        val versionTv = findViewById<TextView>(R.id.about_version)
-        versionTv.text = "${getString(R.string.about_version)}: $version"
-        checkLatest(versionTv, version)
+        findViewById<TextView>(R.id.about_version).text =
+            "${getString(R.string.about_version)}: $version"
+        checkLatest()
 
         findViewById<android.view.View>(R.id.about_update).setOnClickListener {
             runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES_URL))) }
         }
     }
 
-    /** 后台拉取 GitHub 最新 Release 版本号，与本地版本比较；最新/有新版本在版本号后追加标注，网络失败则不标注。 */
-    private fun checkLatest(versionTv: TextView, localVersion: String) {
+    /** 后台拉取 GitHub 最新 Release 版本号，与本地版本比较；结果标注到按钮右侧状态文字，网络失败则留空。 */
+    private fun checkLatest() {
+        val localVersion = try {
+            packageManager.getPackageInfo(packageName, 0).versionName ?: ""
+        } catch (_: Exception) { "" }
         if (localVersion.isBlank()) return
         lifecycleScope.launch {
             val remote = withContext(Dispatchers.IO) {
@@ -76,12 +79,20 @@ class AboutActivity : BaseActivity() {
                 }.getOrNull()
             }
             if (remote.isNullOrBlank()) return@launch
-            val suffix = if (compareVersion(localVersion, remote) >= 0) {
-                getString(R.string.about_up_to_date)
+            val status = findViewById<TextView>(R.id.about_update_status)
+            if (compareVersion(localVersion, remote) >= 0) {
+                // 已是最新：仅显示状态文字，不可点
+                status.text = getString(R.string.about_up_to_date)
+                status.setTextColor(getColor(R.color.muted))
+                status.setOnClickListener(null)
             } else {
-                getString(R.string.about_new_available)
+                // 有新版本：显示远程版本号，点击跳 Releases
+                status.text = remote
+                status.setTextColor(getColor(R.color.brand))
+                status.setOnClickListener {
+                    runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES_URL))) }
+                }
             }
-            versionTv.text = "${getString(R.string.about_version)}: $localVersion $suffix"
         }
     }
 
