@@ -8,11 +8,19 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.widget.ImageButton
 import android.widget.TextView
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
 
 class AboutActivity : BaseActivity() {
 
     private companion object {
         const val RELEASES_URL = "https://github.com/jvxuan/pew/releases"
+        const val LATEST_API = "https://api.github.com/repos/jvxuan/pew/releases/latest"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,11 +48,53 @@ class AboutActivity : BaseActivity() {
         val version = try {
             packageManager.getPackageInfo(packageName, 0).versionName ?: ""
         } catch (_: Exception) { "" }
-        findViewById<TextView>(R.id.about_version).text =
-            "${getString(R.string.about_version)}: $version"
+        val versionTv = findViewById<TextView>(R.id.about_version)
+        versionTv.text = "${getString(R.string.about_version)}: $version"
+        checkLatest(versionTv, version)
 
         findViewById<android.view.View>(R.id.about_update).setOnClickListener {
             runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES_URL))) }
         }
+    }
+
+    /** 后台拉取 GitHub 最新 Release 版本号，与本地版本比较；最新/有新版本在版本号后追加标注，网络失败则不标注。 */
+    private fun checkLatest(versionTv: TextView, localVersion: String) {
+        if (localVersion.isBlank()) return
+        lifecycleScope.launch {
+            val remote = withContext(Dispatchers.IO) {
+                runCatching {
+                    val conn = (URL(LATEST_API).openConnection() as HttpURLConnection).apply {
+                        requestMethod = "GET"
+                        connectTimeout = 8000
+                        readTimeout = 8000
+                        setRequestProperty("Accept", "application/vnd.github+json")
+                    }
+                    val body = conn.inputStream.bufferedReader().readText()
+                    conn.disconnect()
+                    JSONObject(body).optString("tag_name")
+                        .removePrefix("v").removePrefix("V").trim()
+                }.getOrNull()
+            }
+            if (remote.isNullOrBlank()) return@launch
+            val suffix = if (compareVersion(localVersion, remote) >= 0) {
+                getString(R.string.about_up_to_date)
+            } else {
+                getString(R.string.about_new_available)
+            }
+            versionTv.text = "${getString(R.string.about_version)}: $localVersion $suffix"
+        }
+    }
+
+    /** 按数字段比较版本号：a>b 返回正，a<b 返回负，相等返回 0。 */
+    private fun compareVersion(a: String, b: String): Int {
+        val pa = a.split(".").map { it.filter(Char::isDigit).toIntOrNull() ?: 0 }
+        val pb = b.split(".").map { it.filter(Char::isDigit).toIntOrNull() ?: 0 }
+        val n = maxOf(pa.size, pb.size)
+        for (i in 0 until n) {
+            val x = pa.getOrElse(i) { 0 }
+            val y = pb.getOrElse(i) { 0 }
+            if (x != y) return x.compareTo(y)
+        }
+        return 0
     }
 }

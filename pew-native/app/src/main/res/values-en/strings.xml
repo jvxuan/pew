@@ -69,6 +69,8 @@
     <string name="about_author_bio">A\na little perfectionist, a little paranoid\nvalues details, aesthetics\ninteraction and experience\nfull-stack developer</string>
     <string name="about_version">Version</string>
     <string name="about_check_update">Check for updates</string>
+    <string name="about_up_to_date">(Up to date)</string>
+    <string name="about_new_available">(New version available)</string>
     <string name="backup_export_all">Export all data (JSON)</string>
     <string name="backup_import_all">Import backup (JSON)</string>
     <string name="backup_export">Export</string>
