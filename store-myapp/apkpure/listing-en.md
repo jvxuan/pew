@@ -28,17 +28,17 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 
 **What you can do**
 - **Three sections**: Execute notes, Work records, and Pay todos, each with its own list.
-- **Categories**: Group records by Personal, Family, Company, Finance, or your own custom categories; rename and reorder them.
+- **Categories**: Group records by Life, Personal, Family, Company, Finance, Work, or your own custom categories; rename and reorder them.
 - **Trash bin**: Deleted records are kept in the trash and can be restored or removed permanently.
 - **Local-first**: No account required. Your records stay on your device by default and are not uploaded to a server.
-- **Backup & restore**: Export everything to a JSON file, import a backup to restore, or send the backup file to your own email.
+- **Backup & restore**: Export everything to a JSON file in your downloads, or import a backup to restore.
 - **Three languages**: Switch between English, Simplified Chinese and Traditional Chinese inside the app.
 - **Clean layout**: Simple card-based interface focused on browsing, checking off items and quick notes.
 
 **Permissions & privacy**
-- The app only requests network access to load its own page content.
-- It does not read your contacts, photos, location, microphone or device identifiers.
-- It contains no statistics, push, crash-reporting or advertising SDK.
+- The app only requests network access to send anonymous usage statistics (opt-out in Settings) and to open external sponsor links.
+- It does not read your contacts, photos, files, location, microphone or device identifiers.
+- It includes anonymous usage statistics that you can turn off in Settings, and no push, crash-reporting or advertising SDK.
 - The sponsor page includes external links to third-party services (PayPal, Ko-fi); those pages are governed by their own privacy policies.
 
 ## What's new (current version 3.68 / versionCode 368)

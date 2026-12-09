@@ -41,7 +41,7 @@ APKPure 拒绝 debug 签名包；这一版是 release 签名，证书与历史�
 | Website / source | https://github.com/jvxuan/pew |
 | Contains ads | No |
 | In-app purchases | No（赞助页是外部链接，不产生应用内交易） |
-| Data collected | None（数据仅存本机，详见隐私政策） |
+| Data collected | Anonymous usage statistics only (opt-out in Settings); no item text, page visits, or item counts; records stay on device |
 
 ## 3. 文案（英文站用这份）
 
