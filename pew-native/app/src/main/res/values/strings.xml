@@ -67,6 +67,7 @@
     <string name="about_meta">开源仓库：github.com/jvxuan/pew</string>
     <string name="about_author">作者: JV</string>
     <string name="about_author_bio">一个\n有点完美主义、有点偏执狂\n重视细节、重视审美\n重视交互与体验\n的\n全栈开发者</string>
+    <string name="about_email">jvxuan@gmail.com</string>
     <string name="about_version">Version</string>
     <string name="about_check_update">检查更新</string>
     <string name="about_up_to_date">（已是最新版本）</string>

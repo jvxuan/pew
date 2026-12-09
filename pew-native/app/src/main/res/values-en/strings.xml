@@ -67,6 +67,7 @@
     <string name="about_meta">Open source: github.com/jvxuan/pew</string>
     <string name="about_author">Author: JV</string>
     <string name="about_author_bio">A\na little perfectionist, a little paranoid\nvalues details, aesthetics\ninteraction and experience\nfull-stack developer</string>
+    <string name="about_email">jvxuan@gmail.com</string>
     <string name="about_version">Version</string>
     <string name="about_check_update">Check for updates</string>
     <string name="about_up_to_date">(Up to date)</string>

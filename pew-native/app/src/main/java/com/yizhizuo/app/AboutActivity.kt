@@ -50,19 +50,27 @@ class AboutActivity : BaseActivity() {
         } catch (_: Exception) { "" }
         findViewById<TextView>(R.id.about_version).text =
             "${getString(R.string.about_version)}: $version"
-        checkLatest()
 
-        findViewById<android.view.View>(R.id.about_update).setOnClickListener {
-            runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES_URL))) }
+        val updateBtn = findViewById<android.view.View>(R.id.about_update)
+        val status = findViewById<TextView>(R.id.about_update_status)
+        updateBtn.setOnClickListener { checkLatest(updateBtn, status) }
+
+        findViewById<TextView>(R.id.about_email).setOnClickListener {
+            runCatching {
+                startActivity(
+                    Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${getString(R.string.about_email)}"))
+                )
+            }
         }
     }
 
-    /** 后台拉取 GitHub 最新 Release 版本号，与本地版本比较；结果标注到按钮右侧状态文字，网络失败则留空。 */
-    private fun checkLatest() {
+    /** 点击「检查更新」后才拉取 GitHub 最新 Release 并比较；成功后把按钮替换为状态文字（最新灰字 / 有新版可点版本号），网络失败则保留按钮可重试。 */
+    private fun checkLatest(btn: android.view.View, status: TextView) {
         val localVersion = try {
             packageManager.getPackageInfo(packageName, 0).versionName ?: ""
         } catch (_: Exception) { "" }
         if (localVersion.isBlank()) return
+        btn.isEnabled = false
         lifecycleScope.launch {
             val remote = withContext(Dispatchers.IO) {
                 runCatching {
@@ -78,8 +86,8 @@ class AboutActivity : BaseActivity() {
                         .removePrefix("v").removePrefix("V").trim()
                 }.getOrNull()
             }
-            if (remote.isNullOrBlank()) return@launch
-            val status = findViewById<TextView>(R.id.about_update_status)
+            if (remote.isNullOrBlank()) { btn.isEnabled = true; return@launch }
+            btn.visibility = android.view.View.GONE
             if (compareVersion(localVersion, remote) >= 0) {
                 // 已是最新：仅显示状态文字，不可点
                 status.text = getString(R.string.about_up_to_date)

@@ -151,6 +151,24 @@
                 android:lineSpacingExtra="5dp"
                 android:gravity="center"
                 android:textColor="@color/muted" />
+
+            <ImageView
+                android:id="@+id/about_avatar"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_marginTop="18dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/about_avatar"
+                android:contentDescription="avatar" />
+
+            <TextView
+                android:id="@+id/about_email"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="12sp"
+                android:textColor="@color/muted"
+                android:text="@string/about_email" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
