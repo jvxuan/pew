@@ -24,10 +24,10 @@ python3 -m http.server 8011
 
 ## 下载 Android APK
 
-正式签名包（minSdk 21 / targetSdk 34，包名 `com.yizhizuo.app`，版本 v3.66）：
+正式签名包（minSdk 21 / targetSdk 34，包名 `com.yizhizuo.app`，版本 v3.67）：
 
-- [Release 页面](https://github.com/jvxuan/pew/releases/tag/v3.66)
-- [直接下载 PEW-release-v3.66.apk](https://github.com/jvxuan/pew/releases/download/v3.66/PEW-release-v3.66.apk)
+- [Release 页面](https://github.com/jvxuan/pew/releases/tag/v3.67)
+- [直接下载 PEW-release-v3.67.apk](https://github.com/jvxuan/pew/releases/download/v3.67/PEW-release-v3.67.apk)
 
 > 原生安卓安装包，数据默认保存在本机；首次安装若提示「未知来源」，按系统提示允许即可。
 
