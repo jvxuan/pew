@@ -104,6 +104,37 @@
                 android:gravity="center"
                 android:textColor="@color/muted" />
 
+            <LinearLayout
+                android:id="@+id/about_update"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/input_box"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:layout_marginTop="14dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="14sp"
+                    android:textColor="@color/text"
+                    android:text="@string/about_check_update" />
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_arrow_down"
+                    android:rotation="-90"
+                    android:tint="#b8b8b8" />
+            </LinearLayout>
+
             <TextView
                 android:id="@+id/about_author"
                 android:layout_width="wrap_content"
@@ -111,7 +142,6 @@
                 android:layout_marginTop="18dp"
                 android:textSize="13sp"
                 android:textColor="@color/brand" />
-
             <TextView
                 android:id="@+id/about_author_bio"
                 android:layout_width="match_parent"

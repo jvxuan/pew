@@ -1,5 +1,7 @@
 package com.yizhizuo.app
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.text.SpannableString
 import android.text.Spanned
@@ -8,6 +10,10 @@ import android.widget.ImageButton
 import android.widget.TextView
 
 class AboutActivity : BaseActivity() {
+
+    private companion object {
+        const val RELEASES_URL = "https://github.com/jvxuan/pew/releases"
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,5 +42,9 @@ class AboutActivity : BaseActivity() {
         } catch (_: Exception) { "" }
         findViewById<TextView>(R.id.about_version).text =
             "${getString(R.string.about_version)}: $version"
+
+        findViewById<android.view.View>(R.id.about_update).setOnClickListener {
+            runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES_URL))) }
+        }
     }
 }
