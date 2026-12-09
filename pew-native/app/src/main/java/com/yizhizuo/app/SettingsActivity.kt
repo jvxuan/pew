@@ -44,23 +44,26 @@ class SettingsActivity : BaseActivity() {
     }
 
     private fun showLangPicker() {
-        val keys = listOf(LangPrefs.KEY_SYSTEM, LangPrefs.KEY_ZH, LangPrefs.KEY_ZH_TW, LangPrefs.KEY_EN)
-        val labels = listOf(
-            getString(R.string.lang_system), getString(R.string.lang_zh),
-            getString(R.string.lang_zh_tw), getString(R.string.lang_en)
-        )
-        val checked = keys.indexOf(LangPrefs.current).coerceAtLeast(0)
-        AlertDialog.Builder(this)
-            .setTitle(R.string.setting_language)
-            .setSingleChoiceItems(labels.toTypedArray(), checked) { _, which ->
-                val chosen = keys[which]
-                lifecycleScope.launch {
-                    PrefsStore.saveLang(this@SettingsActivity, chosen)
-                    LangPrefs.current = chosen
-                    recreate()
+        lifecycleScope.launch {
+            LangPrefs.current = PrefsStore.loadLang(this@SettingsActivity)
+            val keys = listOf(LangPrefs.KEY_SYSTEM, LangPrefs.KEY_ZH, LangPrefs.KEY_ZH_TW, LangPrefs.KEY_EN)
+            val labels = listOf(
+                getString(R.string.lang_system), getString(R.string.lang_zh),
+                getString(R.string.lang_zh_tw), getString(R.string.lang_en)
+            )
+            val checked = keys.indexOf(LangPrefs.current).coerceAtLeast(0)
+            AlertDialog.Builder(this@SettingsActivity)
+                .setTitle(R.string.setting_language)
+                .setSingleChoiceItems(labels.toTypedArray(), checked) { _, which ->
+                    val chosen = keys[which]
+                    lifecycleScope.launch {
+                        PrefsStore.saveLang(this@SettingsActivity, chosen)
+                        LangPrefs.current = chosen
+                        recreate()
+                    }
                 }
-            }
-            .show()
+                .show()
+        }
     }
 
     private fun navLabel(key: String): String = when (key) {
@@ -91,12 +94,16 @@ class SettingsActivity : BaseActivity() {
     private fun renderNavOrderRows(list: LinearLayout, keys: MutableList<String>) {
         list.removeAllViews()
         keys.forEachIndexed { idx, key ->
-            val row = LayoutInflater.from(this).inflate(R.layout.cm_item, list, false)
-            row.findViewById<TextView>(R.id.cm_name).text = navLabel(key)
-            row.findViewById<ImageButton>(R.id.cm_up).isEnabled = idx > 0
-            row.findViewById<ImageButton>(R.id.cm_down).isEnabled = idx < keys.size - 1
-            row.findViewById<ImageButton>(R.id.cm_up).setOnClickListener { moveNavItem(keys, list, idx, -1) }
-            row.findViewById<ImageButton>(R.id.cm_down).setOnClickListener { moveNavItem(keys, list, idx, 1) }
+            val row = LayoutInflater.from(this).inflate(R.layout.nav_order_item, list, false)
+            row.findViewById<TextView>(R.id.no_name).text = navLabel(key)
+            val up = row.findViewById<ImageButton>(R.id.no_up)
+            val down = row.findViewById<ImageButton>(R.id.no_down)
+            up.isEnabled = idx > 0
+            down.isEnabled = idx < keys.size - 1
+            up.alpha = if (idx > 0) 1f else 0.35f
+            down.alpha = if (idx < keys.size - 1) 1f else 0.35f
+            up.setOnClickListener { moveNavItem(keys, list, idx, -1) }
+            down.setOnClickListener { moveNavItem(keys, list, idx, 1) }
             list.addView(row)
         }
     }
