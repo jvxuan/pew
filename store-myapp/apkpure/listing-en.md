@@ -43,8 +43,8 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 
 ## What's new (current version 3.68 / versionCode 368)
 
-- About page: tap the "Check for updates" button to compare against the latest GitHub release; up to date shows a gray note, a newer version shows the clickable release link.
-- Empty-category placeholder text aligned to the top instead of centered vertically.
+- About page: tap the "Check for updates" button to compare against the latest GitHub release; up to date shows a gray centered note, a newer version shows the clickable release link.
+- Empty-category placeholder now shows a light outline icon above the text; placeholder text and the update status note are horizontally centered.
 - About page adds the author avatar and a contact email (tap to open mail).
 - Earlier: language picker highlights the current selection; navigation order move animation matches the category manager; category reorder yellow highlight fade; refined bottom navigation icons and trash filter chips.
 
