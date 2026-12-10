@@ -88,6 +88,7 @@ class AboutActivity : BaseActivity() {
             }
             if (remote.isNullOrBlank()) { btn.isEnabled = true; return@launch }
             btn.visibility = android.view.View.GONE
+            status.visibility = android.view.View.VISIBLE
             if (compareVersion(localVersion, remote) >= 0) {
                 // 已是最新：仅显示状态文字，不可点
                 status.text = getString(R.string.about_up_to_date)
