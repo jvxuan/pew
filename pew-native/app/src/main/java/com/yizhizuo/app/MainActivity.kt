@@ -56,6 +56,9 @@ class MainActivity : BaseActivity() {
 
         /** recreate（切语言）后恢复到设置面板，避免重建后跳回列表。 */
         var restoreSettings = false
+
+        /** 各板块上次选中的分类，切走再切回时恢复，不再回到首要。 */
+        val lastFilter = mutableMapOf(KIND_TODO to ALL_CAT, KIND_NOTE to ALL_CAT, KIND_WORK to ALL_CAT)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -118,7 +121,7 @@ class MainActivity : BaseActivity() {
                     R.id.nav_work -> KIND_WORK
                     else -> KIND_TODO
                 }
-                currentFilter = ALL_CAT
+                currentFilter = lastFilter[currentKind] ?: ALL_CAT
                 applyTitle()
                 refresh()
                 switchPane()
@@ -127,6 +130,7 @@ class MainActivity : BaseActivity() {
 
             applyTitle()
             applyNavOrder(nav)
+            currentFilter = lastFilter[currentKind] ?: ALL_CAT
             refresh()
             isSettings = restoreSettings
             switchPane()
@@ -539,6 +543,7 @@ class MainActivity : BaseActivity() {
         view.setOnClickListener {
             resetSort()
             currentFilter = key
+            lastFilter[currentKind] = key
             renderCatBar(); renderList()
         }
         catBar.addView(view)
@@ -824,6 +829,7 @@ class MainActivity : BaseActivity() {
                 repository.renameCategory(currentKind, from, to)
                 repository.renameCatMeta(currentKind, from, to)
                 if (currentFilter == from) currentFilter = to
+                lastFilter[currentKind] = currentFilter
                 toast(R.string.toast_renamed)
                 refresh()
             }
@@ -843,6 +849,7 @@ class MainActivity : BaseActivity() {
                     repository.deleteCategory(currentKind, cat, fallback)
                     repository.deleteCatMeta(currentKind, cat, ItemRepository.presetCats(currentKind))
                     if (currentFilter == cat) currentFilter = ALL_CAT
+                    lastFilter[currentKind] = currentFilter
                     toast(R.string.toast_cat_deleted)
                     refresh()
                 }

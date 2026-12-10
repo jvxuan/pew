@@ -13,8 +13,8 @@
 | 项 | 值 |
 | --- | --- |
 | 文件 | `PEW-release-v3.68.apk`（项目根目录） |
-| 大小 | 5,653,129 字节 |
-| SHA-256 | `17922a3eaf1e2d8c795b2d0d0b8af023e55557cb4196febefa04584ce3d37c3a` |
+| 大小 | 5,657,225 字节 |
+| SHA-256 | `ffafd9c5c74b4cfabfe8421f7ce7f9a5b12bb1320dffd07693635686c7a8314d` |
 | versionCode | 368 |
 | versionName | 3.68 |
 | 包名 | `com.yizhizuo.app` |
@@ -54,6 +54,7 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 
 **What's new（3.68）**
 - Language preference now persists through a synchronous local store: switching a chip refreshes the settings page in place and stays on the settings pane; cold start restores the saved interface language, and the selected chip and UI text stay in sync.
+- Each tab now remembers its last sidebar category; switching to another tab and back restores the same category instead of resetting to All.
 - About page: tap the "Check for updates" button to compare against the latest GitHub release; up to date shows a gray centered note, a newer version shows the clickable release link.
 - Empty-category placeholder now shows a light outline icon above the text; placeholder text and the update status note are horizontally centered.
 - About page adds the author avatar and a contact email (tap to open mail).
