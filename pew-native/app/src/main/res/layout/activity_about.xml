@@ -75,7 +75,7 @@
                 android:layout_height="28dp"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="0dp">
 
                 <TextView
                     android:id="@+id/about_update"
@@ -154,9 +154,9 @@
 
             <ImageView
                 android:id="@+id/about_avatar"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginTop="14dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginTop="12dp"
                 android:scaleType="centerCrop"
                 android:src="@drawable/about_avatar"
                 android:contentDescription="avatar" />
@@ -166,8 +166,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:textSize="11sp"
-                android:textColor="@color/faint"
+                android:textSize="10sp"
+                android:textColor="@color/dimmer"
                 android:text="@string/about_email" />
         </LinearLayout>
     </ScrollView>
