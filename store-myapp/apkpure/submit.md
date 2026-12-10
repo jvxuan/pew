@@ -14,7 +14,7 @@
 | --- | --- |
 | 文件 | `PEW-release-v3.68.apk`（项目根目录） |
 | 大小 | 5,653,073 字节 |
-| SHA-256 | `9d80f8a7328212e8a3ffff87bf38ebddb9d510bdea669583d14d48ab9f62ba0f` |
+| SHA-256 | `dbe373cb2a939db9b5c3adf1ae173c23f8e16974032e0a14f4c53e95e5ff1e1e` |
 | versionCode | 368 |
 | versionName | 3.68 |
 | 包名 | `com.yizhizuo.app` |
