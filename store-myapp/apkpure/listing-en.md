@@ -20,7 +20,7 @@
 
 ## Short description (tagline)
 
-Lightweight to-do and notes helper for daily tasks, work follow-ups and personal expenses.
+Simple offline to-do and notes for payments, tasks and work follow-ups.
 
 ## Full description
 
@@ -43,6 +43,7 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 
 ## What's new (current version 3.68 / versionCode 368)
 
+- Cold start now restores the saved interface language correctly; the language chip selection and the actual UI text stay in sync after restart.
 - About page: tap the "Check for updates" button to compare against the latest GitHub release; up to date shows a gray centered note, a newer version shows the clickable release link.
 - Empty-category placeholder now shows a light outline icon above the text; placeholder text and the update status note are horizontally centered.
 - About page adds the author avatar and a contact email (tap to open mail).

@@ -82,10 +82,16 @@ class MainActivity : BaseActivity() {
             settingsPane = findViewById(R.id.settings_pane)
             settingsList = findViewById(R.id.settings_list)
 
-            // 先从 DataStore 同步语言偏好到内存缓存，再构建设置行，保证语言胶囊正确回显当前选中项
+            // 先从 DataStore 同步语言偏好到内存缓存，再构建设置行；
+            // 若与当前上下文包装时使用的语言不一致，重建 Activity 让上下文按已保存语言重新包装。
             lifecycleScope.launch {
-                LangPrefs.current = PrefsStore.loadLang(this@MainActivity)
-                buildSettingsRows()
+                val savedLang = PrefsStore.loadLang(this@MainActivity)
+                if (LangPrefs.current != savedLang) {
+                    LangPrefs.current = savedLang
+                    recreate()
+                } else {
+                    buildSettingsRows()
+                }
             }
 
             findViewById<ImageButton>(R.id.btn_add).setOnClickListener {
