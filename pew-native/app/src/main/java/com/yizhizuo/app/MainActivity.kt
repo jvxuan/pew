@@ -53,6 +53,9 @@ class MainActivity : BaseActivity() {
         const val KIND_NOTE = "note"
         const val KIND_WORK = "work"
         const val ALL_CAT = "__all__"
+
+        /** recreate（切语言）后恢复到设置面板，避免重建后跳回列表。 */
+        var restoreSettings = false
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -82,17 +85,9 @@ class MainActivity : BaseActivity() {
             settingsPane = findViewById(R.id.settings_pane)
             settingsList = findViewById(R.id.settings_list)
 
-            // 先从 DataStore 同步语言偏好到内存缓存，再构建设置行；
-            // 若与当前上下文包装时使用的语言不一致，重建 Activity 让上下文按已保存语言重新包装。
-            lifecycleScope.launch {
-                val savedLang = PrefsStore.loadLang(this@MainActivity)
-                if (LangPrefs.current != savedLang) {
-                    LangPrefs.current = savedLang
-                    recreate()
-                } else {
-                    buildSettingsRows()
-                }
-            }
+            // 同步读取已保存语言后构建设置行；上下文在 attachBaseContext 已按同一偏好包装。
+            LangPrefs.current = loadLangSync(this)
+            buildSettingsRows()
 
             findViewById<ImageButton>(R.id.btn_add).setOnClickListener {
                 startActivity(
@@ -133,6 +128,7 @@ class MainActivity : BaseActivity() {
             applyTitle()
             applyNavOrder(nav)
             refresh()
+            isSettings = restoreSettings
             switchPane()
             checkConsent()
         } catch (t: Throwable) {
@@ -177,6 +173,7 @@ class MainActivity : BaseActivity() {
     }
 
     private fun switchPane() {
+        restoreSettings = isSettings
         homePane.visibility = if (isSettings) View.GONE else View.VISIBLE
         settingsPane.visibility = if (isSettings) View.VISIBLE else View.GONE
         val addBtn = findViewById<ImageButton>(R.id.btn_add)
@@ -327,11 +324,9 @@ class MainActivity : BaseActivity() {
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 ).apply { if (i > 0) marginStart = dp(6) }
                 setOnClickListener {
-                    lifecycleScope.launch {
-                        PrefsStore.saveLang(this@MainActivity, key)
-                        LangPrefs.current = key
-                        recreate()
-                    }
+                    saveLangSync(this@MainActivity, key)
+                    LangPrefs.current = key
+                    recreate()
                 }
             }
             group.addView(b)
@@ -352,11 +347,9 @@ class MainActivity : BaseActivity() {
             .setTitle(R.string.setting_language)
             .setItems(labels.toTypedArray()) { _, which ->
                 val chosen = keys[which]
-                lifecycleScope.launch {
-                    PrefsStore.saveLang(this@MainActivity, chosen)
-                    LangPrefs.current = chosen
-                    recreate()
-                }
+                saveLangSync(this@MainActivity, chosen)
+                LangPrefs.current = chosen
+                recreate()
             }
             .show()
     }

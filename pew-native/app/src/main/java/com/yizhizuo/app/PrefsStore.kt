@@ -8,24 +8,40 @@ import kotlinx.coroutines.flow.first
 import java.util.UUID
 
 private val Context.dataStore by preferencesDataStore("pew_prefs")
-private val LANG_KEY = stringPreferencesKey("app_lang")
+private val DS_LANG_KEY = stringPreferencesKey("app_lang")
 private val NAV_ORDER_KEY = stringPreferencesKey("nav_order")
 private val CONSENT_KEY = stringPreferencesKey("consent")
 private val ANALYTICS_KEY = stringPreferencesKey("analytics")
 private val DID_KEY = stringPreferencesKey("analytics_did")
 private val INSTALLED_KEY = stringPreferencesKey("installed")
 
+/** 语言偏好需在 attachBaseContext 同步读取，独立走 SharedPreferences，避免 DataStore 异步时序导致界面语言不生效。 */
+private const val LANG_SP = "pew_lang"
+private const val LANG_KEY = "app_lang"
+private val Context.langSp get() = getSharedPreferences(LANG_SP, Context.MODE_PRIVATE)
+
+fun loadLangSync(context: Context): String {
+    val saved = context.langSp.getString(LANG_KEY, null)
+    return if (saved == null || saved == LangPrefs.KEY_SYSTEM) LangPrefs.defaultBySystem() else saved
+}
+
+fun saveLangSync(context: Context, lang: String) {
+    context.langSp.edit().putString(LANG_KEY, lang).apply()
+}
+
 object PrefsStore {
 
     const val DEFAULT_NAV_ORDER = "todo,note,work"
 
-    suspend fun saveLang(context: Context, lang: String) {
-        context.dataStore.edit { it[LANG_KEY] = lang }
-    }
+    suspend fun saveLang(context: Context, lang: String) = saveLangSync(context, lang)
 
-    suspend fun loadLang(context: Context): String {
-        val prefs = context.dataStore.data.first()
-        return prefs[LANG_KEY] ?: LangPrefs.KEY_SYSTEM
+    suspend fun loadLang(context: Context): String = loadLangSync(context)
+
+    /** 首次升级：把旧 DataStore 里的语言偏好迁到 SP。 */
+    suspend fun migrateLangIfNeeded(context: Context) {
+        if (context.langSp.contains(LANG_KEY)) return
+        val dsLang = context.dataStore.data.first()[DS_LANG_KEY] ?: LangPrefs.KEY_SYSTEM
+        if (dsLang != LangPrefs.KEY_SYSTEM) saveLangSync(context, dsLang)
     }
 
     suspend fun saveNavOrder(context: Context, order: List<String>) {

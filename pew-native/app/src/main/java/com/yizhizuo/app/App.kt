@@ -13,7 +13,10 @@ class App : Application() {
         installCrashHandler()
         // 必须在任何 Activity attachBaseContext 之前同步读取已保存语言，
         // 否则冷启动时上下文先按系统语言包装，胶囊回显与界面语言会不一致。
-        runBlocking { LangPrefs.current = PrefsStore.loadLang(this@App) }
+        runBlocking {
+            PrefsStore.migrateLangIfNeeded(this@App)
+            LangPrefs.current = loadLangSync(this@App)
+        }
         MainScope().launch {
             if (PrefsStore.hasConsent(this@App)) {
                 val installed = PrefsStore.isInstalled(this@App)

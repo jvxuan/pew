@@ -47,26 +47,22 @@ class SettingsActivity : BaseActivity() {
     }
 
     private fun showLangPicker() {
-        lifecycleScope.launch {
-            LangPrefs.current = PrefsStore.loadLang(this@SettingsActivity)
-            val keys = listOf(LangPrefs.KEY_SYSTEM, LangPrefs.KEY_ZH, LangPrefs.KEY_ZH_TW, LangPrefs.KEY_EN)
-            val labels = listOf(
-                getString(R.string.lang_system), getString(R.string.lang_zh),
-                getString(R.string.lang_zh_tw), getString(R.string.lang_en)
-            )
-            val checked = keys.indexOf(LangPrefs.current).coerceAtLeast(0)
-            AlertDialog.Builder(this@SettingsActivity)
-                .setTitle(R.string.setting_language)
-                .setSingleChoiceItems(labels.toTypedArray(), checked) { _, which ->
-                    val chosen = keys[which]
-                    lifecycleScope.launch {
-                        PrefsStore.saveLang(this@SettingsActivity, chosen)
-                        LangPrefs.current = chosen
-                        recreate()
-                    }
-                }
-                .show()
-        }
+        LangPrefs.current = loadLangSync(this@SettingsActivity)
+        val keys = listOf(LangPrefs.KEY_SYSTEM, LangPrefs.KEY_ZH, LangPrefs.KEY_ZH_TW, LangPrefs.KEY_EN)
+        val labels = listOf(
+            getString(R.string.lang_system), getString(R.string.lang_zh),
+            getString(R.string.lang_zh_tw), getString(R.string.lang_en)
+        )
+        val checked = keys.indexOf(LangPrefs.current).coerceAtLeast(0)
+        AlertDialog.Builder(this@SettingsActivity)
+            .setTitle(R.string.setting_language)
+            .setSingleChoiceItems(labels.toTypedArray(), checked) { _, which ->
+                val chosen = keys[which]
+                saveLangSync(this@SettingsActivity, chosen)
+                LangPrefs.current = chosen
+                recreate()
+            }
+            .show()
     }
 
     private fun navLabel(key: String): String = when (key) {
