@@ -63,6 +63,7 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 | 用途 | 文件 | 规格 |
 | --- | --- | --- |
 | 应用图标 | `store-myapp/icon-512.png` | 512×512 PNG，与 APK 内 launcher 同一设计（黑底圆角方 + 左右两个白点 + 中间主色黄竖线） |
+| Banner | `store-myapp/apkpure/banner-1024x500.png` | 1024×500 PNG，黑底 + PEW 图标 + 主色黄下划线 + 繁体副标 |
 | 截图 1 | `store-myapp/apkpure/screenshots-en/01-pay-list.png` | 1080×1920 |
 | 截图 2 | `.../02-execute-list.png` | 1080×1920 |
 | 截图 3 | `.../03-work-list.png` | 1080×1920 |
