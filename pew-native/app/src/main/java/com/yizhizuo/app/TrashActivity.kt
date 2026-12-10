@@ -49,7 +49,7 @@ class TrashActivity : BaseActivity() {
             onForever = { item -> confirmForever(item) }
         )
         list.adapter = adapter
-        emptyView = findViewById(R.id.empty_view)
+        emptyView = findViewById(R.id.empty_container)
 
         findViewById<android.widget.ImageButton>(R.id.btn_back).setOnClickListener { finish() }
 

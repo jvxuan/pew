@@ -29,6 +29,7 @@ class MainActivity : BaseActivity() {
     private lateinit var repository: ItemRepository
     private lateinit var adapter: ItemAdapter
     private lateinit var emptyView: TextView
+    private lateinit var emptyContainer: View
     private lateinit var topTitle: TextView
     private lateinit var catBar: LinearLayout
 
@@ -73,6 +74,7 @@ class MainActivity : BaseActivity() {
             list.adapter = adapter
 
             emptyView = findViewById(R.id.empty_view)
+            emptyContainer = findViewById(R.id.empty_container)
             topTitle = findViewById(R.id.top_title)
             catBar = findViewById(R.id.cat_bar)
             sortBar = findViewById(R.id.sort_bar)
@@ -566,7 +568,7 @@ class MainActivity : BaseActivity() {
         val rows = visibleRows()
         adapter.submit(rows, currentFilter == ALL_CAT, sortMode)
         emptyView.text = if (currentFilter == ALL_CAT) getString(R.string.empty) else getString(R.string.empty_cat)
-        emptyView.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
+        emptyContainer.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
         renderSortBar(rows)
     }
 
