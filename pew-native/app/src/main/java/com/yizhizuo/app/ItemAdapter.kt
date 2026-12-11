@@ -136,8 +136,8 @@ class ItemAdapter(
 
         holder.checkZone.visibility = holder.check.visibility
         holder.checkZone.setOnClickListener { onToggleDone(item, !item.done) }
-        // 仅点击左侧文字区进入编辑；右侧勾选/排序操作区不触发进编辑
-        holder.textZone.setOnClickListener { onClick(item) }
+        // 总览卡片点文字不进编辑；仅分组头箭头进入分类。具体分类列表仍点文字进编辑。
+        holder.textZone.setOnClickListener { if (!overview) onClick(item) }
     }
 
     override fun getItemCount(): Int = items.size
