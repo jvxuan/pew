@@ -133,7 +133,8 @@
         android:id="@+id/item_cat_arrow"
         android:layout_width="24dp"
         android:layout_height="24dp"
-        android:gravity="center"
+        android:layout_gravity="center_vertical|end"
+        android:paddingEnd="4dp"
         android:scaleType="centerInside"
         android:visibility="gone"
         android:contentDescription="@string/setting_about" />
