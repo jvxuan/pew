@@ -59,8 +59,8 @@
                 android:background="@drawable/cat_badge_bg"
                 android:paddingStart="8dp"
                 android:paddingEnd="8dp"
-                android:paddingTop="3dp"
-                android:paddingBottom="3dp">
+                android:paddingTop="1dp"
+                android:paddingBottom="1dp">
 
                 <TextView
                     android:id="@+id/item_cat_count"
@@ -68,13 +68,6 @@
                     android:layout_height="wrap_content"
                     android:textSize="12sp"
                     android:textColor="@color/text" />
-
-                <ImageView
-                    android:id="@+id/item_cat_arrow"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:scaleType="centerInside"
-                    android:contentDescription="@string/setting_about" />
             </LinearLayout>
         </LinearLayout>
 
@@ -135,4 +128,13 @@
             android:scaleType="centerInside"
             android:contentDescription="@string/sort_adjust" />
     </LinearLayout>
+
+    <ImageView
+        android:id="@+id/item_cat_arrow"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:gravity="center"
+        android:scaleType="centerInside"
+        android:visibility="gone"
+        android:contentDescription="@string/setting_about" />
 </LinearLayout>
