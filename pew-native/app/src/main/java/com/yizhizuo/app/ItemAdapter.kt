@@ -86,9 +86,10 @@ class ItemAdapter(
         holder.catArrow.visibility = if (showCat) View.VISIBLE else View.GONE
         if (showCat) {
             holder.catCount.text = (counts[item.category] ?: 0).toString()
-            holder.catArrow.setImageResource(R.drawable.ic_chevron_right)
+            holder.catArrow.setImageResource(R.drawable.ic_arrow_down)
+            holder.catArrow.rotation = -90f
             holder.catArrow.imageTintList = android.content.res.ColorStateList.valueOf(
-                ContextCompat.getColor(ctx, R.color.dimmer)
+                ContextCompat.getColor(ctx, R.color.faint)
             )
             holder.catHeader.setOnClickListener { onEnterCategory(item.category) }
             holder.catArrow.setOnClickListener { onEnterCategory(item.category) }

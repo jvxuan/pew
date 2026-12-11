@@ -130,9 +130,10 @@
 
         <ImageView
             android:id="@+id/item_cat_arrow"
-            android:layout_width="16dp"
-            android:layout_height="16dp"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
             android:scaleType="centerInside"
+            android:rotation="-90"
             android:visibility="gone"
             android:contentDescription="@string/setting_about" />
     </LinearLayout>
