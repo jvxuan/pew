@@ -38,6 +38,7 @@ class ItemAdapter(
         val category: TextView = view.findViewById(R.id.item_category)
         val catCount: TextView = view.findViewById(R.id.item_cat_count)
         val catArrow: ImageView = view.findViewById(R.id.item_cat_arrow)
+        val catBadge: View = view.findViewById(R.id.cat_badge)
         val catHeader: View = view.findViewById(R.id.cat_header)
         val check: ImageView = view.findViewById(R.id.chk_done)
         val checkZone: View = view.findViewById(R.id.check_zone)
@@ -77,6 +78,7 @@ class ItemAdapter(
         holder.category.text = CatLabels.label(ctx, item.category)
         val showCat = overview
         holder.catHeader.visibility = if (showCat) View.VISIBLE else View.GONE
+        holder.catBadge.visibility = if (showCat) View.VISIBLE else View.GONE
         holder.category.visibility = if (showCat) View.VISIBLE else View.GONE
         holder.catCount.visibility = if (showCat) View.VISIBLE else View.GONE
         holder.catArrow.visibility = if (showCat) View.VISIBLE else View.GONE
@@ -84,7 +86,7 @@ class ItemAdapter(
             holder.catCount.text = (counts[item.category] ?: 0).toString()
             holder.catArrow.rotation = -90f
             holder.catArrow.imageTintList = android.content.res.ColorStateList.valueOf(
-                ContextCompat.getColor(ctx, R.color.faint)
+                ContextCompat.getColor(ctx, R.color.text)
             )
             holder.catHeader.setOnClickListener { onEnterCategory(item.category) }
         } else {
