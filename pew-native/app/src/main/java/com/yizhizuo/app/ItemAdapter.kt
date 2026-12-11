@@ -60,7 +60,9 @@ class ItemAdapter(
         val locked = sortMode && (item.pinned || item.done)
 
         holder.index.text = (position + 1).toString()
-        holder.index.visibility = if (item.done) View.GONE else View.VISIBLE
+        holder.index.visibility = if (overview || item.done) View.GONE else View.VISIBLE
+        val zoneLp = holder.textZone.layoutParams as ViewGroup.MarginLayoutParams
+        zoneLp.marginStart = if (overview) 0 else (10 * ctx.resources.displayMetrics.density).toInt()
 
         // 总览隐藏勾选；排序态下可排序条目隐藏勾选，锁定条目保留。
         val showCheck = when {
@@ -84,6 +86,7 @@ class ItemAdapter(
         holder.catArrow.visibility = if (showCat) View.VISIBLE else View.GONE
         if (showCat) {
             holder.catCount.text = (counts[item.category] ?: 0).toString()
+            holder.catArrow.setImageResource(R.drawable.ic_arrow_down)
             holder.catArrow.rotation = -90f
             holder.catArrow.imageTintList = android.content.res.ColorStateList.valueOf(
                 ContextCompat.getColor(ctx, R.color.text)
