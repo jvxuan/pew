@@ -23,6 +23,8 @@ class AboutActivity : BaseActivity() {
         const val LATEST_API = "https://api.github.com/repos/jvxuan/pew/releases/latest"
     }
 
+    private var checking = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_about)
@@ -69,8 +71,8 @@ class AboutActivity : BaseActivity() {
         val localVersion = try {
             packageManager.getPackageInfo(packageName, 0).versionName ?: ""
         } catch (_: Exception) { "" }
-        if (localVersion.isBlank()) return
-        btn.isEnabled = false
+        if (localVersion.isBlank() || checking) return
+        checking = true
         lifecycleScope.launch {
             val remote = withContext(Dispatchers.IO) {
                 runCatching {
@@ -86,7 +88,8 @@ class AboutActivity : BaseActivity() {
                         .removePrefix("v").removePrefix("V").trim()
                 }.getOrNull()
             }
-            if (remote.isNullOrBlank()) { btn.isEnabled = true; return@launch }
+            checking = false
+            if (remote.isNullOrBlank()) return@launch
             btn.visibility = android.view.View.GONE
             status.visibility = android.view.View.VISIBLE
             if (compareVersion(localVersion, remote) >= 0) {

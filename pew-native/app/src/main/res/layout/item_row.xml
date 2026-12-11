@@ -29,14 +29,42 @@
         android:layout_marginStart="10dp"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/item_category"
+        <LinearLayout
+            android:id="@+id/cat_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="13sp"
-            android:textColor="#b8b8b8"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
             android:paddingBottom="3dp"
-            android:background="@drawable/cat_label_line" />
+            android:background="@drawable/cat_label_line">
+
+            <TextView
+                android:id="@+id/item_category"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:textColor="#b8b8b8" />
+
+            <TextView
+                android:id="@+id/item_cat_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:textSize="12sp"
+                android:textColor="#b8b8b8" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <ImageView
+                android:id="@+id/item_cat_arrow"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:scaleType="centerInside"
+                android:contentDescription="@string/setting_about" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/item_title"

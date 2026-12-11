@@ -13,18 +13,21 @@ import androidx.recyclerview.widget.RecyclerView
 class ItemAdapter(
     private val onClick: (ItemEntity) -> Unit,
     private val onToggleDone: (ItemEntity, Boolean) -> Unit,
-    private val onMove: (String, Int) -> Unit
+    private val onMove: (String, Int) -> Unit,
+    private val onEnterCategory: (String) -> Unit
 ) : RecyclerView.Adapter<ItemAdapter.VH>() {
 
     private val items = mutableListOf<ItemEntity>()
     private var overview = false
     private var sortMode = false
+    private var counts: Map<String, Int> = emptyMap()
 
-    fun submit(list: List<ItemEntity>, overview: Boolean, sortMode: Boolean) {
+    fun submit(list: List<ItemEntity>, overview: Boolean, sortMode: Boolean, counts: Map<String, Int> = emptyMap()) {
         items.clear()
         items.addAll(list)
         this.overview = overview
         this.sortMode = sortMode
+        this.counts = counts
         notifyDataSetChanged()
     }
 
@@ -33,6 +36,9 @@ class ItemAdapter(
         val title: TextView = view.findViewById(R.id.item_title)
         val body: TextView = view.findViewById(R.id.item_body)
         val category: TextView = view.findViewById(R.id.item_category)
+        val catCount: TextView = view.findViewById(R.id.item_cat_count)
+        val catArrow: ImageView = view.findViewById(R.id.item_cat_arrow)
+        val catHeader: View = view.findViewById(R.id.cat_header)
         val check: ImageView = view.findViewById(R.id.chk_done)
         val checkZone: View = view.findViewById(R.id.check_zone)
         val textZone: View = view.findViewById(R.id.item_text_zone)
@@ -69,7 +75,21 @@ class ItemAdapter(
         holder.body.text = item.body
         holder.body.visibility = if (item.body.isBlank()) View.GONE else View.VISIBLE
         holder.category.text = CatLabels.label(ctx, item.category)
-        holder.category.visibility = if (overview) View.VISIBLE else View.GONE
+        val showCat = overview
+        holder.catHeader.visibility = if (showCat) View.VISIBLE else View.GONE
+        holder.category.visibility = if (showCat) View.VISIBLE else View.GONE
+        holder.catCount.visibility = if (showCat) View.VISIBLE else View.GONE
+        holder.catArrow.visibility = if (showCat) View.VISIBLE else View.GONE
+        if (showCat) {
+            holder.catCount.text = (counts[item.category] ?: 0).toString()
+            holder.catArrow.rotation = -90f
+            holder.catArrow.imageTintList = android.content.res.ColorStateList.valueOf(
+                ContextCompat.getColor(ctx, R.color.faint)
+            )
+            holder.catHeader.setOnClickListener { onEnterCategory(item.category) }
+        } else {
+            holder.catHeader.setOnClickListener(null)
+        }
 
         if (item.done) {
             holder.title.paintFlags = holder.title.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG

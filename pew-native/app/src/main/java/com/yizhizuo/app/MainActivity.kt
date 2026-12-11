@@ -75,7 +75,8 @@ class MainActivity : BaseActivity() {
                 onToggleDone = { item, checked ->
                     lifecycleScope.launch { repository.toggleDone(item, checked) }
                 },
-                onMove = { id, dir -> moveRow(id, dir) }
+                onMove = { id, dir -> moveRow(id, dir) },
+                onEnterCategory = { enterCategory(it) }
             )
             list.adapter = adapter
 
@@ -570,10 +571,20 @@ class MainActivity : BaseActivity() {
 
     private fun renderList() {
         val rows = visibleRows()
-        adapter.submit(rows, currentFilter == ALL_CAT, sortMode)
+        val counts = active.filter { !it.done }.groupingBy { it.category }.eachCount()
+        adapter.submit(rows, currentFilter == ALL_CAT, sortMode, counts)
         emptyView.text = if (currentFilter == ALL_CAT) getString(R.string.empty) else getString(R.string.empty_cat)
         emptyContainer.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
         renderSortBar(rows)
+    }
+
+    /** 总览卡片分组头点击：进入对应分类（与侧栏分类点击同一链路，写入板块筛选记忆）。 */
+    private fun enterCategory(key: String) {
+        resetSort()
+        currentFilter = key
+        lastFilter[currentKind] = key
+        renderCatBar()
+        renderList()
     }
 
     /** 排序栏：仅具体分类可排序；可排序记录多于一条才显示入口。 */
