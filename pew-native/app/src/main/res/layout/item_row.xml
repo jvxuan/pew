@@ -131,10 +131,8 @@
 
     <ImageView
         android:id="@+id/item_cat_arrow"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:layout_gravity="center_vertical|end"
-        android:paddingEnd="4dp"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
         android:scaleType="centerInside"
         android:visibility="gone"
         android:contentDescription="@string/setting_about" />
