@@ -136,8 +136,11 @@ class ItemAdapter(
             holder.itemView.background = ctx.getDrawable(bg)
         }
 
-        holder.checkZone.visibility = holder.check.visibility
-        holder.checkZone.setOnClickListener { onToggleDone(item, !item.done) }
+        // 总览保留右侧槽位（与勾选框同位），箭头居右；具体分类槽位跟随勾选显隐。
+        holder.checkZone.visibility = if (overview) View.VISIBLE else holder.check.visibility
+        holder.checkZone.setOnClickListener {
+            if (overview) onEnterCategory(item.category) else onToggleDone(item, !item.done)
+        }
         // 总览卡片点文字不进编辑；仅分组头箭头进入分类。具体分类列表仍点文字进编辑。
         holder.textZone.setOnClickListener { if (!overview) onClick(item) }
     }

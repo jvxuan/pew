@@ -117,7 +117,7 @@
         android:id="@+id/check_zone"
         android:layout_width="wrap_content"
         android:layout_height="24dp"
-        android:gravity="center"
+        android:gravity="center|end"
         android:paddingStart="12dp"
         android:paddingEnd="4dp">
 
@@ -127,13 +127,13 @@
             android:layout_height="21dp"
             android:scaleType="centerInside"
             android:contentDescription="@string/sort_adjust" />
-    </LinearLayout>
 
-    <ImageView
-        android:id="@+id/item_cat_arrow"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:scaleType="centerInside"
-        android:visibility="gone"
-        android:contentDescription="@string/setting_about" />
+        <ImageView
+            android:id="@+id/item_cat_arrow"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:scaleType="centerInside"
+            android:visibility="gone"
+            android:contentDescription="@string/setting_about" />
+    </LinearLayout>
 </LinearLayout>

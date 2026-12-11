@@ -660,8 +660,12 @@ class MainActivity : BaseActivity() {
 
     private fun enterSort() {
         sortSnapshot = active.associate { it.id to it.sortOrder }
+        val ordered = visibleRows()
         sortMode = true
-        renderList()
+        lifecycleScope.launch {
+            repository.assignOrder(ordered)
+            refresh()
+        }
     }
 
     private fun cancelSort() {

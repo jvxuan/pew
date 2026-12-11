@@ -215,6 +215,13 @@ class ItemRepository(private val dao: ItemDao, private val metaDao: CatMetaDao) 
         dao.upsert(b.copy(sortOrder = a.sortOrder))
     }
 
+    /** 进入排序模式：按当前可见次序把 sortOrder 赋成不重复权重，保证相邻交换能真正改变次序。 */
+    suspend fun assignOrder(ordered: List<ItemEntity>) {
+        ordered.forEachIndexed { idx, item ->
+            dao.upsert(item.copy(sortOrder = idx))
+        }
+    }
+
     /** 取消排序：按进入前的快照回滚次序。 */
     suspend fun restoreOrder(snapshot: Map<String, Int?>) {
         dao.allActive().forEach { e ->

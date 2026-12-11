@@ -14,7 +14,7 @@
 | --- | --- |
 | 文件 | `PEW-release-v3.68.apk`（项目根目录） |
 | 大小 | 5,657,337 字节 |
-| SHA-256 | `5cd62fc43e1e1624dc2448fceba04b9a648f5dbe4279f9437e803ffa19f93320` |
+| SHA-256 | `7adeb1abbdfa7306d8d749d59980a79094fa3b2aebe2c449bcd6daa9117c606e` |
 | versionCode | 368 |
 | versionName | 3.68 |
 | 包名 | `com.yizhizuo.app` |
@@ -54,6 +54,7 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 
 **What's new（3.68）**
 - Overview cards now show each category's unfinished-record count next to its name with a chevron; tapping the category header opens that category directly.
+- Fix: in sort mode, adjacent up/down moves now actually reorder the list (sort weights are assigned on entering sort); the overview chevron sits in the right-aligned control slot beside the count badge.
 - Fix: the "Check for updates" button no longer flashes to a white background when tapped; repeated taps during the check are guarded.
 - Language preference now persists through a synchronous local store: switching a chip refreshes the settings page in place and stays on the settings pane; cold start restores the saved interface language, and the selected chip and UI text stay in sync.
 - Each tab now remembers its last sidebar category; switching to another tab and back restores the same category instead of resetting to All.
