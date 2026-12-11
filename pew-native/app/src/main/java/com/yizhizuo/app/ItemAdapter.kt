@@ -88,11 +88,13 @@ class ItemAdapter(
             holder.catCount.text = (counts[item.category] ?: 0).toString()
             holder.catArrow.setImageResource(R.drawable.ic_chevron_right)
             holder.catArrow.imageTintList = android.content.res.ColorStateList.valueOf(
-                ContextCompat.getColor(ctx, R.color.panel)
+                ContextCompat.getColor(ctx, R.color.faint)
             )
             holder.catHeader.setOnClickListener { onEnterCategory(item.category) }
+            holder.catArrow.setOnClickListener { onEnterCategory(item.category) }
         } else {
             holder.catHeader.setOnClickListener(null)
+            holder.catArrow.setOnClickListener(null)
         }
 
         if (item.done) {
