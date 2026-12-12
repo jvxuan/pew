@@ -73,14 +73,7 @@ class MainActivity : BaseActivity() {
             adapter = ItemAdapter(
                 onClick = { openEditor(it.id) },
                 onToggleDone = { item, checked ->
-                    lifecycleScope.launch {
-                        // 首要置顶条目点勾选：只取消置顶，不标记完成；其余按完成/取消完成处理。
-                        if (item.pinned && !item.done) {
-                            repository.unpin(item)
-                        } else {
-                            repository.toggleDone(item, checked)
-                        }
-                    }
+                    lifecycleScope.launch { repository.toggleDone(item, checked) }
                 },
                 onMove = { id, dir -> moveRow(id, dir) },
                 onEnterCategory = { enterCategory(it) }
