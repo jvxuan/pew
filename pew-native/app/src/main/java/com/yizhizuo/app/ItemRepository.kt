@@ -100,6 +100,9 @@ class ItemRepository(private val dao: ItemDao, private val metaDao: CatMetaDao) 
         next?.let { dao.upsert(it.copy(pinned = true)) }
     }
 
+    /** 置顶条目点勾选：仅取消首要置顶并移交同分类下一条，不标记完成。 */
+    suspend fun unpin(item: ItemEntity) = handoffPin(item)
+
     /** 完成满 30 天的记录自动移入回收站。 */
     suspend fun pruneExpiredDone() {
         val now = System.currentTimeMillis()

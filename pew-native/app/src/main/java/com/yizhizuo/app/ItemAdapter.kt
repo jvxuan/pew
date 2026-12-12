@@ -139,8 +139,10 @@ class ItemAdapter(
         holder.checkZone.setOnClickListener {
             if (overview) onEnterCategory(item.category) else onToggleDone(item, !item.done)
         }
-        // 总览卡片点文字不进编辑；仅分组头箭头进入分类。具体分类列表仍点文字进编辑。
-        holder.textZone.setOnClickListener { if (!overview) onClick(item) }
+        // 总览卡片点整个记录容器即进入对应分类；具体分类列表点文字进编辑。
+        holder.textZone.setOnClickListener {
+            if (overview) onEnterCategory(item.category) else onClick(item)
+        }
     }
 
     override fun getItemCount(): Int = items.size
