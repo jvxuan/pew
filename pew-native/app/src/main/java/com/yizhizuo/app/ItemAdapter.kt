@@ -106,35 +106,32 @@ class ItemAdapter(
             holder.title.setTextColor(ContextCompat.getColor(ctx, R.color.text))
         }
 
-        // 排序态：非锁定显示上下箭头，黄边框；锁定保持默认。
+        // 排序态：仅可排序条目显示上下箭头与黄边框；首要/已勾选锁定行保持原背景与尺寸。
         if (sortMode && !overview) {
             holder.moveCtrl.visibility = if (locked) View.GONE else View.VISIBLE
-            holder.itemView.background = if (!locked) {
-                ctx.getDrawable(R.drawable.card_bg_sort)
-            } else {
-                ctx.getDrawable(R.drawable.card_bg)
-            }
-            if (!locked) {
-                val prev = items.getOrNull(position - 1)
-                val next = items.getOrNull(position + 1)
-                val upBlocked = prev == null || prev.pinned || prev.done
-                val downBlocked = next == null || next.pinned || next.done
-                holder.moveUp.isEnabled = !upBlocked
-                holder.moveDown.isEnabled = !downBlocked
-                holder.moveUp.alpha = if (upBlocked) 0.35f else 1f
-                holder.moveDown.alpha = if (downBlocked) 0.35f else 1f
-                holder.moveUp.setOnClickListener { onMove(item.id, -1) }
-                holder.moveDown.setOnClickListener { onMove(item.id, 1) }
-            }
         } else {
             holder.moveCtrl.visibility = View.GONE
-            val bg = when {
-                item.done -> R.drawable.card_bg_done
-                overview -> R.drawable.card_bg_overview
-                position == 0 -> R.drawable.card_bg_first
-                else -> R.drawable.card_bg
-            }
-            holder.itemView.background = ctx.getDrawable(bg)
+        }
+        val bgRes = when {
+            overview -> R.drawable.card_bg_overview
+            sortMode && !locked -> R.drawable.card_bg_sort
+            item.done -> R.drawable.card_bg_done
+            position == 0 -> R.drawable.card_bg_first
+            else -> R.drawable.card_bg
+        }
+        holder.itemView.background = ctx.getDrawable(bgRes)
+
+        if (sortMode && !locked) {
+            val prev = items.getOrNull(position - 1)
+            val next = items.getOrNull(position + 1)
+            val upBlocked = prev == null || prev.pinned || prev.done
+            val downBlocked = next == null || next.pinned || next.done
+            holder.moveUp.isEnabled = !upBlocked
+            holder.moveDown.isEnabled = !downBlocked
+            holder.moveUp.alpha = if (upBlocked) 0.35f else 1f
+            holder.moveDown.alpha = if (downBlocked) 0.35f else 1f
+            holder.moveUp.setOnClickListener { onMove(item.id, -1) }
+            holder.moveDown.setOnClickListener { onMove(item.id, 1) }
         }
 
         // 总览保留右侧槽位（与勾选框同位），箭头居右；具体分类槽位跟随勾选显隐。
