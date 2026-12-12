@@ -87,16 +87,17 @@ class ItemRepository(private val dao: ItemDao, private val metaDao: CatMetaDao) 
         if (checked) {
             val updated = item.copy(done = true, doneAt = now, updatedAt = now)
             dao.upsert(updated)
-            if (item.pinned) handoffPin(item)
+            if (item.pinned) handoffPin(updated)
         } else {
             dao.upsert(item.copy(done = false, doneAt = null, updatedAt = now))
         }
     }
 
-    private suspend fun handoffPin(item: ItemEntity) {
-        dao.upsert(item.copy(pinned = false))
+    private suspend fun handoffPin(pinnedRow: ItemEntity) {
+        // 保留当前完成态，仅撤销置顶，避免把刚写入的 done 覆盖回去。
+        dao.upsert(pinnedRow.copy(pinned = false))
         val next = dao.allActive()
-            .firstOrNull { it.kind == item.kind && it.category == item.category && !it.done && it.id != item.id }
+            .firstOrNull { it.kind == pinnedRow.kind && it.category == pinnedRow.category && !it.done && it.id != pinnedRow.id }
         next?.let { dao.upsert(it.copy(pinned = true)) }
     }
 
