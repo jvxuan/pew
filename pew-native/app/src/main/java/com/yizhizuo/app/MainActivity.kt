@@ -534,8 +534,8 @@ class MainActivity : BaseActivity() {
                 icon.imageTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.panel))
             } else {
                 view.background = getDrawable(R.drawable.cat_item_active)
-                name.setTextColor(getColor(R.color.brand))
-                icon.imageTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.brand))
+                name.setTextColor(getColor(R.color.text))
+                icon.imageTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.text))
             }
         } else {
             view.background = null
