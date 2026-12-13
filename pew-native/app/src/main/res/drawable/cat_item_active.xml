@@ -3,5 +3,5 @@
     <corners
         android:topRightRadius="22dp"
         android:bottomRightRadius="22dp" />
-    <solid android:color="#f0f0f1" />
+    <solid android:color="#e2e2e4" />
 </shape>
