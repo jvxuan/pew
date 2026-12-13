@@ -14,7 +14,7 @@
 | --- | --- |
 | 文件 | `PEW-release-v3.68.apk`（项目根目录） |
 | 大小 | 5,657,337 字节 |
-| SHA-256 | `dc1c928850aa15cb8d191550687f99e0f7908b35c547ee4aaa6ce186421acb9e` |
+| SHA-256 | `8d27f4689c07cd8eb6ad4459b88e7a141df7fc44e7d34f733992ffe8e5a8a509` |
 | versionCode | 368 |
 | versionName | 3.68 |
 | 包名 | `com.yizhizuo.app` |
@@ -53,7 +53,7 @@ Simple offline to-do and notes for payments, tasks and work follow-ups.
 PEW is a lightweight to-do and notes tool for personal organization. It keeps three separate sections so you can sort everyday items, work follow-ups and personal payments without mixing them up.
 
 **What's new（3.68）**
-- Sidebar category selected state: non-primary categories use a medium charcoal pill with white icon and label for a clear contrast; the primary/All category keeps its brand-yellow selection.
+- Sidebar category selected state: non-primary categories use a dark-gray pill with a light brand-yellow icon and label; the primary/All category keeps its brand-yellow selection.
 - Overview cards now show each category's unfinished-record count next to its name with a chevron; tapping anywhere on an overview card opens that category directly.
 - Fix: in sort mode, adjacent up/down moves now actually reorder the list (sort weights are assigned on entering sort); the overview chevron sits in the right-aligned control slot beside the count badge.
 - Fix: the "Check for updates" button no longer flashes to a white background when tapped; repeated taps during the check are guarded.
