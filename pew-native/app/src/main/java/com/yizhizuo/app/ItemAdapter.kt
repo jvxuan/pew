@@ -140,16 +140,32 @@ class ItemAdapter(
             holder.moveDown.setOnClickListener { onMove(item.id, 1) }
         }
 
-        // 总览：整行容器点击即进入对应分类；具体分类列表：文本区进编辑，勾选区切完成。
+        // 总览：整行容器（含文字、分类名、计数、箭头、右侧槽位）任意位置点击即进入分类；
+        // 具体分类列表：文本区进编辑，勾选区切完成。
         holder.checkZone.visibility = if (overview) View.VISIBLE else holder.check.visibility
+        val enter = View.OnClickListener { onEnterCategory(item.category) }
         if (overview) {
-            holder.itemView.setOnClickListener { onEnterCategory(item.category) }
-            holder.checkZone.setOnClickListener(null)
-            holder.textZone.setOnClickListener(null)
+            holder.itemView.setOnClickListener(enter)
+            holder.textZone.setOnClickListener(enter)
+            holder.catHeader.setOnClickListener(enter)
+            holder.category.setOnClickListener(enter)
+            holder.title.setOnClickListener(enter)
+            holder.body.setOnClickListener(enter)
+            holder.catCount.setOnClickListener(enter)
+            holder.catBadge.setOnClickListener(enter)
+            holder.catArrow.setOnClickListener(enter)
+            holder.checkZone.setOnClickListener(enter)
         } else {
             holder.itemView.setOnClickListener(null)
-            holder.checkZone.setOnClickListener { onToggleDone(item, !item.done) }
             holder.textZone.setOnClickListener { onClick(item) }
+            holder.checkZone.setOnClickListener { onToggleDone(item, !item.done) }
+            holder.catHeader.setOnClickListener(null)
+            holder.category.setOnClickListener(null)
+            holder.title.setOnClickListener(null)
+            holder.body.setOnClickListener(null)
+            holder.catCount.setOnClickListener(null)
+            holder.catBadge.setOnClickListener(null)
+            holder.catArrow.setOnClickListener(null)
         }
     }
 

@@ -1,7 +1,7 @@
-# APKPure 上架提交单 · PEW v3.70
+# APKPure 上架提交单 · PEW v3.71
 
 > 你负责在 APKPure 控制台点上传与提交，这份单子把每个字段该填什么、传哪个文件、审核注意点全部列好，照着抄即可。
-> 生成时间：2026-12-17 ｜ 版本：3.70（versionCode 370）
+> 生成时间：2026-12-17 ｜ 版本：3.71（versionCode 371）
 
 ## 0. 先确认两件事
 
@@ -12,17 +12,17 @@
 
 | 项 | 值 |
 | --- | --- |
-| 文件 | `PEW-release-v3.70.apk`（项目根目录） |
+| 文件 | `PEW-release-v3.71.apk`（项目根目录） |
 | 大小 | 5,661,489 字节 |
-| SHA-256 | `fad425df488f208eea8d9d04d39156102ea7a8a2fa9915e747c89e810d3eb4d2` |
-| versionCode | 370 |
-| versionName | 3.70 |
+| SHA-256 | `01b5c659fb7c79685199bd4c5718e58bc0f5bf97768a96bd7558655f96b27a4a` |
+| versionCode | 371 |
+| versionName | 3.71 |
 | 包名 | `com.yizhizuo.app` |
 | 签名 | release，CN=PEW，v1+v2 方案 |
 | 证书 SHA-256 | `cf36628edbb7dd7c22d21b24a7a07520aa7e63793fa0e9d78d081d3a7704e74e` |
 | minSdk / targetSdk | 21（Android 5.0）/ 34 |
 | 权限 | 仅 `android.permission.INTERNET` |
-| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.70 |
+| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.71 |
 
 APKPure 拒绝 debug 签名包；这一版是 release 签名，证书与历史版本完全一致，后续升级不会出现签名冲突。
 
@@ -52,11 +52,9 @@ Simple offline to-do and notes for payments, tasks and work follow-ups.
 
 PEW is a lightweight to-do and notes tool for personal organization. It keeps three separate sections so you can sort everyday items, work follow-ups and personal payments without mixing them up.
 
-**What's new（3.70）**
-- Overview (primary) cards: the category name is highlighted in brand yellow (the record title stays normal); tapping anywhere on the card opens that category.
-- All second-level pages restore the bottom divider line under the top app bar.
-- Trash page: tightened the spacing between the filter chips and the list.
-- Earlier: empty-state circle outline icon with a list glyph; completed records show title only; sort-mode arrows use the thin line icons from the category manager; all bottom-sheet dialogs show a centered drag handle; About author bio set in a smaller size; sidebar selected state dark-gray pill with light brand-yellow label; overview cards show unfinished count with a chevron; language preference persists synchronously; each tab remembers its last category; check-for-updates button.
+**What's new（3.71）**
+- Fix: tapping the text, category name, count badge, chevron, or right slot of an overview card now all opens that category; the whole row responds everywhere.
+- Earlier: overview category name highlighted in brand yellow; second-level pages restore the top-bar divider; trash spacing tightened; empty-state circle icon; completed records show title only; thin sort arrows; bottom-sheet drag handles; About author bio smaller; sidebar dark-gray selected pill; language preference persists; each tab remembers its last category; check-for-updates button.
 
 ## 4. 图像素材
 
@@ -70,7 +68,7 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 | 截图 4 | `.../04-categories.png` | 1080×1920 |
 | 截图 5 | `.../05-settings.png` | 1080×1920 |
 
-> ⚠️ 现有截图取自旧版界面（v2.75/2.76 渲染），与 v3.70 的卡片边框、分类位置、设置行图标、配色已有差异；提审前建议用 v3.70 真机/模拟器重拍中英各 5 张，再按下面顺序上传。
+> ⚠️ 现有截图取自旧版界面（v2.75/2.76 渲染），与 v3.71 的卡片边框、分类位置、设置行图标、配色已有差异；提审前建议用 v3.71 真机/模拟器重拍中英各 5 张，再按下面顺序上传。
 
 中文截图同结构在 `store-myapp/screenshots/`，若控制台支持按语言上传截图，中文条目用这套。
 
