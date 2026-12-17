@@ -41,6 +41,11 @@
             android:text="@string/trash_empty_bin" />
     </FrameLayout>
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/border" />
+
     <LinearLayout
         android:id="@+id/chip_bar"
         android:layout_width="match_parent"
@@ -49,7 +54,7 @@
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
         android:paddingTop="8dp"
-        android:paddingBottom="14dp" />
+        android:paddingBottom="8dp" />
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -62,7 +67,7 @@
             android:layout_height="match_parent"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
-            android:paddingTop="8dp"
+            android:paddingTop="0dp"
             android:paddingBottom="18dp" />
 
         <LinearLayout

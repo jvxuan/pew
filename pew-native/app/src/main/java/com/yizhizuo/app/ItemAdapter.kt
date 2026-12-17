@@ -91,18 +91,17 @@ class ItemAdapter(
             holder.catArrow.imageTintList = android.content.res.ColorStateList.valueOf(
                 ContextCompat.getColor(ctx, R.color.faint)
             )
-            holder.catHeader.setOnClickListener { onEnterCategory(item.category) }
-            holder.catArrow.setOnClickListener { onEnterCategory(item.category) }
+            holder.category.setTextColor(
+                ContextCompat.getColor(ctx, if (overview) R.color.brand else R.color.faint)
+            )
+            holder.catHeader.setOnClickListener(null)
+            holder.catArrow.setOnClickListener(null)
         } else {
             holder.catHeader.setOnClickListener(null)
             holder.catArrow.setOnClickListener(null)
         }
 
         when {
-            overview -> {
-                holder.title.paintFlags = holder.title.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
-                holder.title.setTextColor(ContextCompat.getColor(ctx, R.color.brand))
-            }
             item.done -> {
                 holder.title.paintFlags = holder.title.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
                 holder.title.setTextColor(ContextCompat.getColor(ctx, R.color.muted))
@@ -141,14 +140,16 @@ class ItemAdapter(
             holder.moveDown.setOnClickListener { onMove(item.id, 1) }
         }
 
-        // 总览保留右侧槽位（与勾选框同位），箭头居右；具体分类槽位跟随勾选显隐。
+        // 总览：整行容器点击即进入对应分类；具体分类列表：文本区进编辑，勾选区切完成。
         holder.checkZone.visibility = if (overview) View.VISIBLE else holder.check.visibility
-        holder.checkZone.setOnClickListener {
-            if (overview) onEnterCategory(item.category) else onToggleDone(item, !item.done)
-        }
-        // 总览卡片点整个记录容器即进入对应分类；具体分类列表点文字进编辑。
-        holder.textZone.setOnClickListener {
-            if (overview) onEnterCategory(item.category) else onClick(item)
+        if (overview) {
+            holder.itemView.setOnClickListener { onEnterCategory(item.category) }
+            holder.checkZone.setOnClickListener(null)
+            holder.textZone.setOnClickListener(null)
+        } else {
+            holder.itemView.setOnClickListener(null)
+            holder.checkZone.setOnClickListener { onToggleDone(item, !item.done) }
+            holder.textZone.setOnClickListener { onClick(item) }
         }
     }
 
