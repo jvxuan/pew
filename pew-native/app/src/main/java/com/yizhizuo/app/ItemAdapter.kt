@@ -76,7 +76,7 @@ class ItemAdapter(
         val titleText = item.title.ifBlank { item.body }
         holder.title.text = titleText.ifBlank { ctx.getString(R.string.card_untitled) }
         holder.body.text = item.body
-        holder.body.visibility = if (item.body.isBlank()) View.GONE else View.VISIBLE
+        holder.body.visibility = if (item.done || item.body.isBlank()) View.GONE else View.VISIBLE
         holder.category.text = CatLabels.label(ctx, item.category)
         val showCat = overview
         holder.catHeader.visibility = if (showCat) View.VISIBLE else View.GONE
@@ -98,12 +98,19 @@ class ItemAdapter(
             holder.catArrow.setOnClickListener(null)
         }
 
-        if (item.done) {
-            holder.title.paintFlags = holder.title.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
-            holder.title.setTextColor(ContextCompat.getColor(ctx, R.color.muted))
-        } else {
-            holder.title.paintFlags = holder.title.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
-            holder.title.setTextColor(ContextCompat.getColor(ctx, R.color.text))
+        when {
+            overview -> {
+                holder.title.paintFlags = holder.title.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
+                holder.title.setTextColor(ContextCompat.getColor(ctx, R.color.brand))
+            }
+            item.done -> {
+                holder.title.paintFlags = holder.title.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+                holder.title.setTextColor(ContextCompat.getColor(ctx, R.color.muted))
+            }
+            else -> {
+                holder.title.paintFlags = holder.title.paintFlags and Paint.STRIKE_THRU_TEXT_FLAG.inv()
+                holder.title.setTextColor(ContextCompat.getColor(ctx, R.color.text))
+            }
         }
 
         // 排序态：仅可排序条目显示上下箭头与黄边框；首要/已勾选锁定行保持原背景与尺寸。

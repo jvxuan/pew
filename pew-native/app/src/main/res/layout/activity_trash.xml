@@ -49,7 +49,7 @@
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
         android:paddingTop="8dp"
-        android:paddingBottom="6dp" />
+        android:paddingBottom="14dp" />
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -62,7 +62,7 @@
             android:layout_height="match_parent"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
-            android:paddingTop="0dp"
+            android:paddingTop="8dp"
             android:paddingBottom="18dp" />
 
         <LinearLayout

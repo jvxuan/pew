@@ -101,7 +101,7 @@
             android:layout_width="26dp"
             android:layout_height="26dp"
             android:background="@android:color/transparent"
-            android:src="@drawable/ic_arrow_up"
+            android:src="@drawable/cm_arrow_up"
             android:contentDescription="@string/sort_adjust" />
 
         <ImageButton
@@ -109,17 +109,17 @@
             android:layout_width="26dp"
             android:layout_height="26dp"
             android:background="@android:color/transparent"
-            android:src="@drawable/ic_arrow_down"
+            android:src="@drawable/cm_arrow_down"
             android:contentDescription="@string/sort_adjust" />
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/check_zone"
         android:layout_width="wrap_content"
-        android:layout_height="24dp"
+        android:layout_height="28dp"
         android:gravity="center|end"
         android:paddingStart="12dp"
-        android:paddingEnd="0dp">
+        android:paddingEnd="12dp">
 
         <ImageView
             android:id="@+id/chk_done"
@@ -130,8 +130,8 @@
 
         <ImageView
             android:id="@+id/item_cat_arrow"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
             android:scaleType="centerInside"
             android:rotation="-90"
             android:visibility="gone"

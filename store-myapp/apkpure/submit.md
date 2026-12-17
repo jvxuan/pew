@@ -1,7 +1,7 @@
-# APKPure 上架提交单 · PEW v3.68
+# APKPure 上架提交单 · PEW v3.69
 
 > 你负责在 APKPure 控制台点上传与提交，这份单子把每个字段该填什么、传哪个文件、审核注意点全部列好，照着抄即可。
-> 生成时间：2026-12-09 ｜ 版本：3.68（versionCode 368）
+> 生成时间：2026-12-17 ｜ 版本：3.69（versionCode 369）
 
 ## 0. 先确认两件事
 
@@ -12,17 +12,17 @@
 
 | 项 | 值 |
 | --- | --- |
-| 文件 | `PEW-release-v3.68.apk`（项目根目录） |
-| 大小 | 5,657,337 字节 |
-| SHA-256 | `8d27f4689c07cd8eb6ad4459b88e7a141df7fc44e7d34f733992ffe8e5a8a509` |
-| versionCode | 368 |
-| versionName | 3.68 |
+| 文件 | `PEW-release-v3.69.apk`（项目根目录） |
+| 大小 | 5,661,489 字节 |
+| SHA-256 | `386955dedf596ed763971ba587415886bce223bfbef1f8ee871d6e00a3272b6e` |
+| versionCode | 369 |
+| versionName | 3.69 |
 | 包名 | `com.yizhizuo.app` |
 | 签名 | release，CN=PEW，v1+v2 方案 |
 | 证书 SHA-256 | `cf36628edbb7dd7c22d21b24a7a07520aa7e63793fa0e9d78d081d3a7704e74e` |
 | minSdk / targetSdk | 21（Android 5.0）/ 34 |
 | 权限 | 仅 `android.permission.INTERNET` |
-| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.68 |
+| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.69 |
 
 APKPure 拒绝 debug 签名包；这一版是 release 签名，证书与历史版本完全一致，后续升级不会出现签名冲突。
 
@@ -52,17 +52,15 @@ Simple offline to-do and notes for payments, tasks and work follow-ups.
 
 PEW is a lightweight to-do and notes tool for personal organization. It keeps three separate sections so you can sort everyday items, work follow-ups and personal payments without mixing them up.
 
-**What's new（3.68）**
-- Sidebar category selected state: non-primary categories use a dark-gray pill with a light brand-yellow icon and label; the primary/All category keeps its brand-yellow selection.
-- Overview cards now show each category's unfinished-record count next to its name with a chevron; tapping anywhere on an overview card opens that category directly.
-- Fix: in sort mode, adjacent up/down moves now actually reorder the list (sort weights are assigned on entering sort); the overview chevron sits in the right-aligned control slot beside the count badge.
-- Fix: the "Check for updates" button no longer flashes to a white background when tapped; repeated taps during the check are guarded.
-- Language preference now persists through a synchronous local store: switching a chip refreshes the settings page in place and stays on the settings pane; cold start restores the saved interface language, and the selected chip and UI text stay in sync.
-- Each tab now remembers its last sidebar category; switching to another tab and back restores the same category instead of resetting to All.
-- About page: tap the "Check for updates" button to compare against the latest GitHub release; up to date shows a gray centered note, a newer version shows the clickable release link.
-- Empty-category placeholder now shows a light outline icon above the text; placeholder text and the update status note are horizontally centered.
-- About page adds the author avatar and a contact email (tap to open mail).
-- Earlier: language picker highlights the current selection; navigation order move animation matches the category manager; category reorder yellow highlight fade; refined bottom navigation icons and trash filter chips.
+**What's new（3.69）**
+- Overview (primary) list titles now use the brand yellow; the right chevron's tap target is enlarged for easier tapping.
+- Empty-state placeholder icon is now a circle outline with an internal list glyph.
+- Completed records show the title only; the body note is hidden.
+- In sort mode, the up/down move arrows use the thinner line icons from the category manager.
+- All bottom-sheet dialogs show a centered drag handle at the top.
+- About and Trash pages: increased spacing between the top menu/chips and the content below.
+- About page: the author bio text is set in a smaller size.
+- Earlier: sidebar selected state dark-gray pill with light brand-yellow label; overview cards show unfinished count with a chevron; language preference persists synchronously; each tab remembers its last category; check-for-updates button; category reorder highlight fade; refined bottom navigation and trash filter chips.
 
 ## 4. 图像素材
 
@@ -76,7 +74,7 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 | 截图 4 | `.../04-categories.png` | 1080×1920 |
 | 截图 5 | `.../05-settings.png` | 1080×1920 |
 
-> ⚠️ 现有截图取自旧版界面（v2.75/2.76 渲染），与 v3.68 的卡片边框、分类位置、设置行图标、配色已有差异；提审前建议用 v3.68 真机/模拟器重拍中英各 5 张，再按下面顺序上传。
+> ⚠️ 现有截图取自旧版界面（v2.75/2.76 渲染），与 v3.69 的卡片边框、分类位置、设置行图标、配色已有差异；提审前建议用 v3.69 真机/模拟器重拍中英各 5 张，再按下面顺序上传。
 
 中文截图同结构在 `store-myapp/screenshots/`，若控制台支持按语言上传截图，中文条目用这套。
 
