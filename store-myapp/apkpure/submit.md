@@ -43,12 +43,18 @@ APKPure 拒绝 debug 签名包；这一版是 release 签名，证书与历史�
 | In-app purchases | No（赞助页是外部链接，不产生应用内交易） |
 | Data collected | Anonymous usage statistics only (opt-out in Settings); no item text, page visits, or item counts; records stay on device |
 
-## 3. 文案（英文站用这份）
+## 3. 文案（中英通用）
+
+**先判断后台字段：**
+- 后台分别提供英文 / 中文语言位：英文填 `listing-en.md`，中文填 `../listing.md`。
+- 后台只有单一名称 / 描述 / 更新说明框：直接粘贴 `listing-bilingual.md` 合并稿（英文在上、中文在下）。
+- 应用内置三语由 APK 资源自动识别为 Languages，后台无需另填应用内翻译。
 
 **Short description**
-Simple offline to-do and notes for payments, tasks and work follow-ups.
+EN: Simple offline to-do and notes for payments, tasks and work follow-ups.
+中文: 轻量离线待办与记录，支付、执行、工作三板块独立管理。
 
-**Full description**（完整版见 `listing-en.md`，可直接复制整段）
+**Full description**（完整版见 `listing-en.md` / `listing-bilingual.md`，可直接复制整段）
 
 PEW is a lightweight to-do and notes tool for personal organization. It keeps three separate sections so you can sort everyday items, work follow-ups and personal payments without mixing them up.
 
