@@ -35,8 +35,8 @@ APKPure 拒绝 debug 签名包；这一版是 release 签名，证书与历史�
 | Category | Productivity（备选 Tools） |
 | Content rating | Everyone |
 | Supported languages | English, Simplified Chinese, Traditional Chinese |
-| Developer name | PEW（个人开发者，与隐私页主体一致） |
-| Contact / support | https://github.com/jvxuan/pew/issues |
+| Developer name | JV（独立开发者） |
+| Contact / support | jvxuan@gmail.com · https://github.com/jvxuan/pew/issues |
 | Privacy policy URL | https://jvxuan.github.io/pew/privacy-en.html |
 | Website / source | https://github.com/jvxuan/pew |
 | Contains ads | No |

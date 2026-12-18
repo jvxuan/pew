@@ -17,6 +17,14 @@
 | Screenshots | `screenshots-en/01-pay-list.png` … `05-settings.png` (1080×1920 PNG) |
 | Permissions | Internet access only |
 | Third-party SDKs | None (no analytics, push, crash, or ad SDK) |
+| Developer | JV (independent developer) |
+
+## Author / developer
+
+JV is an independent developer building native utility apps. He designs, builds and ships PEW, WCT and LTW on his own, all written in Kotlin with the View system, localized in three languages and held to one shared UI standard.
+
+- Email: jvxuan@gmail.com
+- GitHub: https://github.com/jvxuan
 
 ## Short description (tagline)
 
