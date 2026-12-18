@@ -49,20 +49,18 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 - It includes anonymous usage statistics that you can turn off in Settings, and no push, crash-reporting or advertising SDK.
 - The sponsor page includes external links to third-party services (PayPal, Ko-fi); those pages are governed by their own privacy policies.
 
-## What's new (current version 3.81 / versionCode 381)
+## What's new (current version 3.82 / versionCode 382)
 
-- Drag the center handle of a bottom sheet downward to dismiss it; the panel follows the drag, closes past the threshold, and springs back if released early.
-- Streamlined sheet headers: the handle sits on its own minimal row, title row shortened to 40dp, and the gap to the content tightened.
-- Header divider removed from the category picker, nav-order, and category-manager sheets.
-- Earlier: overview cards show each category's unfinished-record count with a chevron; tapping the category header opens it directly; category name in brand yellow; completed records show title only; language preference persists; each tab remembers its last sidebar category; About page can check for updates; empty-category placeholder outline icon; refined bottom navigation icons and trash filter chips.
+- Fixed: tapping a record inside a specific category now opens the editor; recycled rows no longer swallow body taps.
+- Earlier: drag the center handle of a bottom sheet downward to dismiss it; handle sits on its own minimal row, title row shortened to 40dp, gap to content tightened; header divider removed from category picker / nav-order / category-manager; overview cards show each category's unfinished-record count with a chevron; tapping the category header opens it directly; category name in brand yellow; completed records show title only; language preference persists; each tab remembers its last sidebar category; About page can check for updates; refined bottom navigation icons and trash filter chips.
 
 ## Store links
 
 | Field | Value |
 | --- | --- |
 | Privacy policy URL | https://jvxuan.github.io/pew/privacy-en.html |
-| Source / release page | https://github.com/jvxuan/pew/releases/tag/v3.81 |
-| APK to upload | `../../PEW-release-v3.81.apk` (versionCode 381, release-signed, CN=PEW) |
+| Source / release page | https://github.com/jvxuan/pew/releases/tag/v3.82 |
+| APK to upload | `../../PEW-release-v3.82.apk` (versionCode 382, release-signed, CN=PEW) |
 
 ## Permissions declaration (for the console)
 

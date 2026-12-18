@@ -41,25 +41,17 @@ PEW 是一款轻量的待办与记录工具，面向个人日常整理，内置�
 - **三语切换**：内置简体中文、繁体中文、英文。
 - **简洁卡片 UI**：列表浏览、勾选完成、快速记录为主。
 
-## 4. 更新说明 / What's new（v3.81）
+## 4. 更新说明 / What's new（v3.82）
 
 ### English
 
-- Drag the center handle of a bottom sheet downward to dismiss it; the panel follows the drag, closes past the threshold, and springs back if released early.
-- Streamlined the sheet headers: handle on its own minimal row, title row shortened, and the gap to the content tightened across all four sheets.
-- Header divider removed from the category picker, nav-order, and category-manager sheets.
-- Overview cards show each category's unfinished-record count; tapping a category header opens it directly.
-- Category names highlighted in brand yellow; completed records show title only; sidebar selected state darkens for clearer contrast.
-- Language preference persists after restart; each tab remembers its last category; About page can check for updates.
+- Fixed: tapping a record inside a specific category now opens the editor; recycled rows no longer swallow body taps.
+- Earlier: drag the center handle of a bottom sheet downward to dismiss it; streamlined sheet headers with handle on its own minimal row; header divider removed from category picker / nav-order / category-manager; overview cards show each category's unfinished count; tapping a category header opens it directly; category names in brand yellow; completed records show title only; language preference persists; each tab remembers its last category.
 
 ### 中文
 
-- 下拉抽屉中央拉柄即可关闭抽屉，面板跟随手势，松手过阈值关闭、否则回弹。
-- 四个底部抽屉标题行与下方间距收紧，拉柄独立成行。
-- 分类选择、导航排序、分类管理三个抽屉去掉头部分隔线。
-- 总览卡片显示各分类未完成数量，点分类标题直接进入对应分类。
-- 分类名主色高亮，已完成条目只显示标题；侧栏选中态加深对比。
-- 语言偏好重启保留；各标签页记住上次分类；关于页可检查更新。
+- 修复：进入具体分类后点击条目正文可正常打开编辑器，列表回收复用不再吞掉正文点击。
+- 此前：下拉抽屉中央拉柄即可关闭抽屉；四个抽屉标题行与下方间距收紧、拉柄独立成行；分类选择、导航排序、分类管理三个抽屉去掉头部分隔线；总览卡片显示各分类未完成数量，点分类标题直接进入；分类名主色高亮，已完成条目只显示标题；语言偏好重启保留，各标签页记住上次分类。
 
 ## 5. 开发者 / Author
 
