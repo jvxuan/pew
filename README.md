@@ -1,5 +1,4 @@
-# **PEW —**
-# **Lightweight to-do & notes app / 輕量待辦與記事應用**
+# **PEW —**<br>**Lightweight to-do & notes app / 輕量待辦與記事應用**
 
 PEW is a lightweight to-do and notes app: Pay, Execute and Work are kept in three separate sections.
 Data stays on the device by default and works offline, with Simplified Chinese, Traditional Chinese and English built in.
