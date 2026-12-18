@@ -1,7 +1,11 @@
-# PEW — 极简记事 / 待办 App
+# PEW — 輕量待辦與記事 App / Lightweight to-do & notes app
+
+**繁中**：PEW 是一款輕量待辦與記事工具，支付／執行／工作三個板塊獨立管理，數據預留本地、離線可用，支援簡體中文、繁體中文與英文。
+
+**English**: PEW is a lightweight to-do and notes app. Pay, execute and work follow-ups are kept in three separate sections; data stays on the device by default, offline-ready, with Simplified Chinese, Traditional Chinese and English built in.
 
 PEW 取自底部导航英文首字母：**P**ay（支付）/ **E**xecute（执行）/ **W**ork（工作）。
-一个移动端优先的纯前端单文件记事应用，原生 HTML / CSS / JavaScript，无框架、无构建步骤、无常驻后端。
+一个移动端优先的记事应用，原生 HTML / CSS / JavaScript 单文件方案与 Android 原生工程并存于本仓。
 
 ## 特性
 
