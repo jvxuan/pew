@@ -120,7 +120,7 @@
         android:layout_height="28dp"
         android:gravity="center|end"
         android:paddingStart="12dp"
-        android:paddingEnd="12dp">
+        android:paddingEnd="4dp">
 
         <ImageView
             android:id="@+id/chk_done"

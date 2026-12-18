@@ -9,23 +9,20 @@
     android:paddingBottom="24dp"
     android:background="@drawable/drawer_bg">
 
-    <View
-        android:layout_width="36dp"
-        android:layout_height="4dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="12dp"
-        android:background="@drawable/drag_handle" />
-
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:layout_height="48dp">
+
+        <View
+            android:layout_width="36dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center"
+            android:background="@drawable/drag_handle" />
 
         <TextView
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
+            android:layout_gravity="start|center_vertical"
             android:textSize="16sp"
             android:textColor="@color/text"
             android:text="@string/setting_navOrder" />
@@ -34,10 +31,17 @@
             android:id="@+id/no_close"
             android:layout_width="34dp"
             android:layout_height="34dp"
+            android:layout_gravity="end|center_vertical"
             android:background="@android:color/transparent"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/cancel" />
-    </LinearLayout>
+    </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="6dp"
+        android:background="@color/border" />
 
     <ScrollView
         android:layout_width="match_parent"

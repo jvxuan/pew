@@ -12,26 +12,22 @@
         android:orientation="vertical"
         android:background="@drawable/drawer_bg">
 
-    <View
-        android:layout_width="36dp"
-        android:layout_height="4dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="10dp"
-        android:background="@drawable/drag_handle" />
-
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
         android:paddingStart="18dp"
         android:paddingEnd="14dp">
 
+        <View
+            android:layout_width="36dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center"
+            android:background="@drawable/drag_handle" />
+
         <TextView
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
+            android:layout_gravity="start|center_vertical"
             android:textSize="16sp"
             android:textColor="@color/text"
             android:text="@string/setting_sponsor" />
@@ -40,10 +36,11 @@
             android:id="@+id/btn_back"
             android:layout_width="34dp"
             android:layout_height="34dp"
+            android:layout_gravity="end|center_vertical"
             android:background="@android:color/transparent"
             android:src="@drawable/ic_close"
             android:contentDescription="@string/cancel" />
-    </LinearLayout>
+    </FrameLayout>
 
     <View
         android:layout_width="match_parent"
