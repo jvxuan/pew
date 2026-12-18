@@ -4,73 +4,75 @@
 
 **English**: PEW is a lightweight to-do and notes app. Pay, execute and work follow-ups are kept in three separate sections; data stays on the device by default, offline-ready, with Simplified Chinese, Traditional Chinese and English built in.
 
-PEW 取自底部导航英文首字母：**P**ay（支付）/ **E**xecute（执行）/ **W**ork（工作）。
-一个移动端优先的记事应用，原生 HTML / CSS / JavaScript 单文件方案与 Android 原生工程并存于本仓。
+> Name: PEW = **P**ay / **E**xecute / **W**ork, the three bottom-nav sections.
 
-## 特性
+## Features
 
-- **三表独立**：执行（便签）、工作（工作表）、支付（待办）三套数据互不串扰，各自带独立分类体系。
-- **分类与总览**：侧栏分类筛选；总览按分类分组、每类只取首条，单分类下展示全部记录并高亮第一条。
-- **简 / 繁 / 英三语**：内置简体中文、繁体中文、英文切换，静态文案随语言回填。
-- **本地存储 + 备份**：数据存浏览器 `localStorage`；设置页支持导出 / 导入 JSON 备份（纯前端，无自动云同步）。
-- **极简中性 UI**：黑白灰配色，卡片式列表；导航图标为线性描边（未选中）+ 黑色实心主体配白色镂空细节（选中，微信式）双态切换。
-- **单文件自包含**：CSS / JS 全部内联在一个 HTML 文件内，到手即用。
+- **Three separate sections** — Pay todos, Execute notes, Work records; each keeps its own categories and list.
+- **Categories & overview** — filter from the sidebar; group by category, customize names and order.
+- **Trash bin** — deleted records are kept in the trash and can be restored or removed permanently.
+- **Local-first** — no account required; records stay on the device. Export / import a JSON backup in settings.
+- **Three languages** — Simplified Chinese, Traditional Chinese, English, switchable in-app.
+- **Clean card UI** — neutral black / gray palette, card-based lists, simple check-and-browse flow.
 
-## 快速开始
+## Android app
 
-直接用浏览器打开 `notes-app/index.html`，或起一个静态服务：
+- Native project: `pew-native/` — Kotlin + View system, Room local storage, Coroutines/Flow.
+- Package `com.yizhizuo.app`, minSdk 21 (Android 5.0), targetSdk 34.
+- Install the release build from the latest Release page:
+
+- [Latest release](https://github.com/jvxuan/pew/releases/latest)
+
+> On first install, allow installs from the chosen source if the system prompts you.
+
+## Web version
+
+A single-file web build lives in `notes-app/`; open `notes-app/index.html` directly, or serve it locally:
 
 ```bash
 cd notes-app
 python3 -m http.server 8011
-# 浏览器访问 http://127.0.0.1:8011/index.html
+# then open http://127.0.0.1:8011/index.html
 ```
 
-## 下载 Android APK
+## Repository structure
 
-安装包在 Releases 发布，版本号、签名与更新说明以最新 Release 页面为准：
+```
+.
+├── pew-native/        # Android native app (Kotlin + View + Room)
+├── notes-app/         # Single-file web version (HTML / CSS / JS inline)
+├── apk-shell/         # Legacy WebView shell, kept for reference
+├── docs/sponsor/      # Sponsor QR images
+├── store-myapp/       # Store listing materials (zh / en)
+└── analytics/         # Anonymous usage probe configuration
+```
 
-- [最新 Release 页面](https://github.com/jvxuan/pew/releases/latest)
+## Privacy & backup
 
-> 原生安卓安装包，数据默认保存在本机；首次安装若提示「未知来源」，按系统提示允许即可。
+- Data is stored locally; no account, no automatic cloud sync. Switching devices or clearing data does not migrate records — export a JSON backup first and import it on the other side.
+- The app only requests network access: opt-out anonymous usage stats and external sponsor links. It does not read contacts, photos, files, location, microphone or device identifiers, and ships no push, crash-reporting or ad SDK.
 
-## 赞助支持
+## Sponsor
 
-感谢你使用 PEW，若觉得有帮助，欢迎请作者喝杯咖啡 ☕。
+If PEW helps you out, a coffee is appreciated ☕.
 
-| 微信 | 支付宝 |
-| --- | --- |
-| <img src="docs/sponsor/wechat-qr.png" width="160" alt="微信收款码" /> | <img src="docs/sponsor/alipay-qr.png" width="160" alt="支付宝收款码" /> |
+**International**
 
-**国际渠道**（海外或不便扫码时可用，点击直达）：
-
-| 通道 | 链接 |
+| Channel | Link |
 | --- | --- |
 | PayPal | [paypal.me/jvxuan](https://paypal.me/jvxuan) |
 | Ko-fi | [ko-fi.com/jvxuan](https://ko-fi.com/jvxuan) |
 
-> 加密钱包通道暂未开放，App 内「国际」标签页会按配置自动显示可用的渠道。
+**WeChat / Alipay**
 
-## 目录结构
+| 微信 WeChat | 支付宝 Alipay |
+| --- | --- |
+| <img src="docs/sponsor/wechat-qr.png" width="160" alt="WeChat QR" /> | <img src="docs/sponsor/alipay-qr.png" width="160" alt="Alipay QR" /> |
 
-```
-.
-├── notes-app/
-│   ├── index.html          # 线上主产品：纯前端单文件（入口，所有样式与逻辑内联）
-│   ├── server.py             # 早期全栈原型（Python http.server + SQLite，参考保留，未上线）
-│   ├── static/               # 原型前端静态文件
-│   ├── data/                 # 原型 SQLite 数据库（运行时生成，已 gitignore）
-│   └── README.md             # 早期原型说明
-├── docs/sponsor/             # README 赞助展示用收款码图片
-└── apk-shell/                # Android 离线壳工程（MainActivity 加载 assets/index.html）
-```
+## 繁中說明
 
-## 技术说明
+PEW 是輕量待辦與記事工具，分支付、執行、工作三個板塊，各自帶分類；側欄可篩選分類，支援自訂分類名稱與排序；刪除的記錄進回收站，可還原或徹底清除。數據預設存在本機、免註冊，可在設定頁匯出 / 匯入 JSON 備份；內建簡中、繁中、英文三語切換。
 
-- 纯前端 `modern_html` 产物，数据仅保存在当前浏览器本地；更换设备或清理缓存不会自动迁移，需通过设置页导出备份再导入。
-- 早期 `server.py` 全栈原型仅作历史参考，与线上单文件版的数据结构、界面逻辑不一致。
-- `apk-shell/` 为离线壳工程，构建时把 `notes-app/index.html` 复制进 `assets/` 一并打进 APK；构建产物、签名密钥与 `.apk` 包均已排除出版本库。
-
-## 版本
-
-版本号集中在 `index.html` 内的 `APP_VERSION` 常量，关于页由 `APP_NAME` / `APP_VERSION` 渲染。
+- Android 原生工程：`pew-native/`（Kotlin + View + Room），安裝包見 Releases 最新版。
+- Web 單文件版本：`notes-app/`，瀏覽器打開 `index.html` 即可。
+- 僅申請網路權限（可退出的匿名統計與贊助外鏈），不讀取通訊錄、相簿、定位、麥克風或設備標識，無推送 / 崩潰 / 廣告 SDK。
