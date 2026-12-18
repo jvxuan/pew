@@ -1,6 +1,4 @@
-# **PEW：**
-# **Lightweight to-do & notes app**
-# **輕量待辦與記事應用**
+# PEW — Lightweight to-do & notes app / 輕量待辦與記事應用
 
 PEW is a lightweight to-do and notes app: Pay, Execute and Work are kept in three separate sections, data stays on the device by default and works offline, with Simplified Chinese, Traditional Chinese and English built in.
 PEW 是一款輕量待辦與記事工具，支付／執行／工作三個板塊獨立管理，數據預設保留在本機、離線可用，支援簡體中文、繁體中文與英文。
@@ -8,8 +6,7 @@ PEW 是一款輕量待辦與記事工具，支付／執行／工作三個板塊�
 > Name: PEW = **P**ay / **E**xecute / **W**ork, the three bottom-nav sections.
 > 名稱：PEW = **P**ay / **E**xecute / **W**ork，對應底部導航三個板塊。
 
-## Features
-## 功能
+## Features / 功能
 
 - **Three separate sections** — Pay todos, Execute notes, Work records; each keeps its own categories and list.
 - **三個獨立板塊** — 支付待辦、執行記事、工作記錄，各自擁有分類與列表。
@@ -29,8 +26,7 @@ PEW 是一款輕量待辦與記事工具，支付／執行／工作三個板塊�
 - **Clean card UI** — neutral black / gray palette, card-based lists, simple check-and-browse flow.
 - **簡潔卡片介面** — 中性黑灰配色，卡片式列表，勾選與瀏覽流程簡單。
 
-## Android app
-## Android 原生應用
+## Android app / Android 原生應用
 
 - Native project: `pew-native/` — Kotlin + View system, Room local storage, Coroutines/Flow.
 - 原生工程：`pew-native/` — Kotlin + View 體系，Room 本地存儲，Coroutines/Flow。
@@ -46,8 +42,7 @@ PEW 是一款輕量待辦與記事工具，支付／執行／工作三個板塊�
 > On first install, allow installs from the chosen source if the system prompts you.
 > 首次安裝時，若系統提示，請允許來自該來源的安裝。
 
-## Web version
-## 網頁版本
+## Web version / 網頁版本
 
 A single-file web build lives in `notes-app/`; open `notes-app/index.html` directly, or serve it locally:
 `notes-app/` 為單文件網頁版，可直接打開 `notes-app/index.html`，或在本地啟動服務：
@@ -59,8 +54,7 @@ python3 -m http.server 8011
 # 然後打開 http://127.0.0.1:8011/index.html
 ```
 
-## Repository structure
-## 倉庫結構
+## Repository structure / 倉庫結構
 
 ```
 .
@@ -75,11 +69,10 @@ python3 -m http.server 8011
 ├── store-myapp/       # Store listing materials (zh / en)
                        # 商店物料（中／英）
 └── analytics/         # Anonymous usage probe configuration
-                        # 匿名統計探針配置
+                       # 匿名統計探針配置
 ```
 
-## Privacy & backup
-## 隱私與備份
+## Privacy & backup / 隱私與備份
 
 - Data is stored locally; no account, no automatic cloud sync. Switching devices or clearing data does not migrate records — export a JSON backup first and import it on the other side.
 - 資料存在本機，無註冊、無自動雲同步；更換裝置或清除資料不會遷移記錄，請先匯出 JSON 備份，再在另一邊匯入。
@@ -87,22 +80,19 @@ python3 -m http.server 8011
 - The app only requests network access: opt-out anonymous usage stats and external sponsor links. It does not read contacts, photos, files, location, microphone or device identifiers, and ships no push, crash-reporting or ad SDK.
 - 僅申請網路權限，用於可退出的匿名統計與贊助外鏈；不讀取通訊錄、相簿、檔案、定位、麥克風或設備標識，不含推送、崩潰收集或廣告 SDK。
 
-## Sponsor
-## 贊助
+## Sponsor / 贊助
 
 If PEW helps you out, a coffee is appreciated ☕.
 如果 PEW 對你有幫助，歡迎請杯咖啡 ☕。
 
-**International**
-**國際**
+**International / 國際**
 
 | Channel | Link |
 | --- | --- |
 | PayPal | [paypal.me/jvxuan](https://paypal.me/jvxuan) |
 | Ko-fi | [ko-fi.com/jvxuan](https://ko-fi.com/jvxuan) |
 
-**WeChat / Alipay**
-**微信／支付寶**
+**WeChat / Alipay / 微信／支付寶**
 
 | WeChat<br>微信 | Alipay<br>支付宝 |
 | --- | --- |
