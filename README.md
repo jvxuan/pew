@@ -46,7 +46,7 @@ Install the release build from the latest Release page:<br>
 ## Web version / 網頁版本
 
 A single-file web build lives in `notes-app/`; open `notes-app/index.html` directly, or serve it locally:<br>
-為單文件網頁版，直接打開其中的 `index.html`，或在本地啟動服務，目錄為 `notes-app/`：
+單文件網頁版位於 `notes-app/`；可直接打開 `index.html`，或在本地啟動服務：
 
 ```bash
 cd notes-app
