@@ -156,16 +156,20 @@ class ItemAdapter(
             holder.catArrow.setOnClickListener(enter)
             holder.checkZone.setOnClickListener(enter)
         } else {
-            holder.itemView.setOnClickListener(null)
-            holder.textZone.setOnClickListener { onClick(item) }
+            val edit = View.OnClickListener { onClick(item) }
+            holder.itemView.setOnClickListener(edit)
+            holder.textZone.setOnClickListener(edit)
+            holder.title.setOnClickListener(edit)
+            holder.body.setOnClickListener(edit)
             holder.checkZone.setOnClickListener { onToggleDone(item, !item.done) }
             holder.catHeader.setOnClickListener(null)
             holder.category.setOnClickListener(null)
-            holder.title.setOnClickListener(null)
-            holder.body.setOnClickListener(null)
             holder.catCount.setOnClickListener(null)
             holder.catBadge.setOnClickListener(null)
             holder.catArrow.setOnClickListener(null)
+            // 回收复用：清掉总览态残留的 clickable 标记，避免空监听吞掉正文点击。
+            listOf(holder.catHeader, holder.category, holder.catCount, holder.catBadge, holder.catArrow)
+                .forEach { it.isClickable = false }
         }
     }
 
