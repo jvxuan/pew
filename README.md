@@ -84,7 +84,7 @@ The app only requests network access: opt-out anonymous usage stats and external
 ## Sponsor / 贊助
 
 If PEW helps you out, a coffee is appreciated ☕.<br>
-如果 PEW 對你有幫助，歡迎請杯咖啡 ☕。
+如果 PEW 對你有幫助，歡迎請杯咖啡。
 
 | PayPal | Ko-fi | 微信 WeChat | 支付宝 Alipay |
 | --- | --- | --- | --- |
