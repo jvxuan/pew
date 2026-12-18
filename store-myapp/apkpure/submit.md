@@ -1,7 +1,7 @@
-# APKPure 上架提交单 · PEW v3.78
+# APKPure 上架提交单 · PEW v3.79
 
 > 你负责在 APKPure 控制台点上传与提交，这份单子把每个字段该填什么、传哪个文件、审核注意点全部列好，照着抄即可。
-> 生成时间：2026-12-18 ｜ 版本：3.78（versionCode 378）
+> 生成时间：2026-12-18 ｜ 版本：3.79（versionCode 379）
 
 ## 0. 先确认两件事
 
@@ -12,17 +12,17 @@
 
 | 项 | 值 |
 | --- | --- |
-| 文件 | `PEW-release-v3.78.apk`（项目根目录） |
+| 文件 | `PEW-release-v3.79.apk`（项目根目录） |
 | 大小 | 5,661,489 字节 |
-| SHA-256 | `5873eb890bac99a09f97e9afac2bbcf476de80fc2e26718236738ab259e56033` |
-| versionCode | 378 |
-| versionName | 3.78 |
+| SHA-256 | `8c72bf7f05a6d2214f812a1a0dc343bb71ec5b021b6f9dc5ad07ef02bdc04947` |
+| versionCode | 379 |
+| versionName | 3.79 |
 | 包名 | `com.yizhizuo.app` |
 | 签名 | release，CN=PEW，v1+v2 方案 |
 | 证书 SHA-256 | `cf36628edbb7dd7c22d21b24a7a07520aa7e63793fa0e9d78d081d3a7704e74e` |
 | minSdk / targetSdk | 21（Android 5.0）/ 34 |
 | 权限 | 仅 `android.permission.INTERNET` |
-| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.78 |
+| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.79 |
 
 APKPure 拒绝 debug 签名包；这一版是 release 签名，证书与历史版本完全一致，后续升级不会出现签名冲突。
 
@@ -52,9 +52,9 @@ Simple offline to-do and notes for payments, tasks and work follow-ups.
 
 PEW is a lightweight to-do and notes tool for personal organization. It keeps three separate sections so you can sort everyday items, work follow-ups and personal payments without mixing them up.
 
-**What's new（3.78）**
-- All bottom drawers share the same header: standalone minimal-height drag handle row (no inner padding), 48dp title row with title and close button, 8dp top spacing, full-width edge-to-edge divider below.
-- Earlier: sheet drag handle own row; dividers full-width; overview right chevron flush to the card edge; count badge solid brand-yellow with white 11sp number; whole overview row taps open the category; category name in brand yellow; second-level top-bar divider; completed records show title only; thin sort arrows; empty-state circle icon; sidebar dark-gray selected pill; language preference persists; each tab remembers its last category.
+**What's new（3.79）**
+- Drag the center handle downward to dismiss a bottom sheet: the panel follows the drag, releases past the threshold to close, and springs back if released early.
+- Earlier: all sheets share the same header (standalone handle row, 48dp title row, 8dp top spacing, full-width divider); overview right chevron flush to the card edge; count badge solid brand-yellow; whole overview row taps open the category; category name in brand yellow; completed records show title only; thin sort arrows; sidebar dark-gray selected pill; language preference persists; each tab remembers its last category.
 
 ## 4. 图像素材
 
@@ -68,7 +68,7 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 | 截图 4 | `.../04-categories.png` | 1080×1920 |
 | 截图 5 | `.../05-settings.png` | 1080×1920 |
 
-> ⚠️ 现有截图取自旧版界面（v2.75/2.76 渲染），与 v3.78 的卡片边框、分类位置、设置行图标、配色已有差异；提审前建议用 v3.78 真机/模拟器重拍中英各 5 张，再按下面顺序上传。
+> ⚠️ 现有截图取自旧版界面（v2.75/2.76 渲染），与 v3.79 的卡片边框、分类位置、设置行图标、配色已有差异；提审前建议用 v3.79 真机/模拟器重拍中英各 5 张，再按下面顺序上传。
 
 中文截图同结构在 `store-myapp/screenshots/`，若控制台支持按语言上传截图，中文条目用这套。
 

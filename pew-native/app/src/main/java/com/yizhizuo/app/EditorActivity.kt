@@ -176,6 +176,10 @@ class EditorActivity : BaseActivity() {
                 attributes = lp
             }
             val list = dlg.findViewById<LinearLayout>(R.id.cp_list)
+            SheetDrag.attach(
+                dlg.findViewById(R.id.sheet_handle),
+                dlg.findViewById(R.id.sheet_root)
+            ) { dlg.dismiss() }
             candidates.forEach { c ->
                 val row = LayoutInflater.from(this@EditorActivity)
                     .inflate(R.layout.cp_item, list, false)

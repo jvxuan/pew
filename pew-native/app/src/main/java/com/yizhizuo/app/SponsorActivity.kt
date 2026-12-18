@@ -68,6 +68,7 @@ class SponsorActivity : BaseActivity() {
         contentCard.layoutParams = contentCard.layoutParams.apply {
             height = dp(430)
         }
+        SheetDrag.attach(findViewById(R.id.sheet_handle), contentCard) { finish() }
         findViewById<android.widget.ImageButton>(R.id.btn_back).setOnClickListener { finish() }
 
         body = findViewById(R.id.sp_body)

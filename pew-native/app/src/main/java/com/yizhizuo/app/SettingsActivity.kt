@@ -77,6 +77,10 @@ class SettingsActivity : BaseActivity() {
             val dialog = android.app.Dialog(this@SettingsActivity)
             dialog.setContentView(R.layout.nav_order_dialog)
             val list = dialog.findViewById<LinearLayout>(R.id.no_list)
+            SheetDrag.attach(
+                dialog.findViewById(R.id.sheet_handle),
+                dialog.findViewById(R.id.sheet_root)
+            ) { dialog.dismiss() }
 
             var highlightKey: String? = null
             var highlightRow: View? = null

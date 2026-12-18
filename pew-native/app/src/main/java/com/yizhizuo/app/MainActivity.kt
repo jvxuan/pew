@@ -381,6 +381,10 @@ class MainActivity : BaseActivity() {
                 attributes = lp
             }
             val list = dialog.findViewById<LinearLayout>(R.id.no_list)
+            SheetDrag.attach(
+                dialog.findViewById(R.id.sheet_handle),
+                dialog.findViewById(R.id.sheet_root)
+            ) { dialog.dismiss() }
 
             var highlightKey: String? = null
             var highlightRow: View? = null
@@ -723,6 +727,10 @@ class MainActivity : BaseActivity() {
         }
         val list = dialog.findViewById<LinearLayout>(R.id.cm_list)
         val input = dialog.findViewById<EditText>(R.id.cm_input)
+        SheetDrag.attach(
+            dialog.findViewById(R.id.sheet_handle),
+            dialog.findViewById(R.id.sheet_root)
+        ) { dialog.dismiss() }
 
         dialog.findViewById<ImageButton>(R.id.cm_close).setOnClickListener { dialog.dismiss() }
         dialog.findViewById<Button>(R.id.cm_done).setOnClickListener { dialog.dismiss() }
