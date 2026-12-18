@@ -1,7 +1,7 @@
-# APKPure 上架提交单 · PEW v3.72
+# APKPure 上架提交单 · PEW v3.73
 
 > 你负责在 APKPure 控制台点上传与提交，这份单子把每个字段该填什么、传哪个文件、审核注意点全部列好，照着抄即可。
-> 生成时间：2026-12-18 ｜ 版本：3.72（versionCode 372）
+> 生成时间：2026-12-18 ｜ 版本：3.73（versionCode 373）
 
 ## 0. 先确认两件事
 
@@ -12,17 +12,17 @@
 
 | 项 | 值 |
 | --- | --- |
-| 文件 | `PEW-release-v3.72.apk`（项目根目录） |
+| 文件 | `PEW-release-v3.73.apk`（项目根目录） |
 | 大小 | 5,661,489 字节 |
-| SHA-256 | `c2a8aeb6ba1009ac4542e0dd36c4f991129137a066ea145d81f2c9e05d46a075` |
-| versionCode | 372 |
-| versionName | 3.72 |
+| SHA-256 | `313425bce79a2bbe902f2bab9839caeb26f70bd60e409edf8702830c14b1289d` |
+| versionCode | 373 |
+| versionName | 3.73 |
 | 包名 | `com.yizhizuo.app` |
 | 签名 | release，CN=PEW，v1+v2 方案 |
 | 证书 SHA-256 | `cf36628edbb7dd7c22d21b24a7a07520aa7e63793fa0e9d78d081d3a7704e74e` |
 | minSdk / targetSdk | 21（Android 5.0）/ 34 |
 | 权限 | 仅 `android.permission.INTERNET` |
-| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.72 |
+| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.73 |
 
 APKPure 拒绝 debug 签名包；这一版是 release 签名，证书与历史版本完全一致，后续升级不会出现签名冲突。
 
@@ -52,8 +52,8 @@ Simple offline to-do and notes for payments, tasks and work follow-ups.
 
 PEW is a lightweight to-do and notes tool for personal organization. It keeps three separate sections so you can sort everyday items, work follow-ups and personal payments without mixing them up.
 
-**What's new（3.72）**
-- Overview card count badge next to the category name: number text is now white, smaller (11sp), regular weight.
+**What's new（3.73）**
+- Overview count badge background uses the solid brand yellow (no transparency); the number stays white, 11sp, regular weight.
 - Earlier: whole overview row taps open the category; category name in brand yellow; second-level top-bar divider; trash spacing tightened; empty-state circle icon; completed records show title only; thin sort arrows; bottom-sheet drag handles; About author bio smaller; sidebar dark-gray selected pill; language preference persists; each tab remembers its last category; check-for-updates button.
 
 ## 4. 图像素材
@@ -68,7 +68,7 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 | 截图 4 | `.../04-categories.png` | 1080×1920 |
 | 截图 5 | `.../05-settings.png` | 1080×1920 |
 
-> ⚠️ 现有截图取自旧版界面（v2.75/2.76 渲染），与 v3.72 的卡片边框、分类位置、设置行图标、配色已有差异；提审前建议用 v3.72 真机/模拟器重拍中英各 5 张，再按下面顺序上传。
+> ⚠️ 现有截图取自旧版界面（v2.75/2.76 渲染），与 v3.73 的卡片边框、分类位置、设置行图标、配色已有差异；提审前建议用 v3.73 真机/模拟器重拍中英各 5 张，再按下面顺序上传。
 
 中文截图同结构在 `store-myapp/screenshots/`，若控制台支持按语言上传截图，中文条目用这套。
 
