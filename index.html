@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#161616" />
+<title>PEW — 輕量待辦與記事 App</title>
+<meta name="description" content="PEW (Pay / Execute / Work) — 輕量待辦與記事 App：支付／執行／工作三板獨立，本地優先，簡／繁／英三語；附單文件網頁版 HTML/CSS/JS。" />
+<link rel="icon" type="image/png" href="assets/pew-icon.png" />
+<link rel="apple-touch-icon" href="assets/pew-icon.png" />
+<style>
+  :root{
+    --bg:#f7f7f8; --panel:#ffffff; --border:#e8e8e8; --text:#0d0d0d; --muted:#8e8e8e;
+    --brand:#F3D08B; --primary:#0d0d0d; --radius:14px; --soft:#f0f0f1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+  header.hero{background:#161616;color:#fff;padding:56px 0 44px}
+  .hero .wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .hero img{width:88px;height:88px;border-radius:22px;display:block}
+  .hero h1{font-size:32px;letter-spacing:.5px;font-weight:700}
+  .hero .tag{color:#cfcfcf;font-size:15px;margin-top:6px;max-width:560px}
+  .hero .name-acro{color:var(--brand)}
+  .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .badge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 13px;font-size:13px}
+  section{margin-top:34px}
+  h2{font-size:20px;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .card h3{font-size:15px;margin-bottom:6px}
+  .card p{font-size:14px;color:#3a3a3a}
+  .feature{font-size:14px;color:#3a3a3a}
+  .feature li{margin:6px 0 6px 18px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-block;text-decoration:none;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:600;border:1px solid var(--border)}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-ghost{background:var(--panel);color:var(--text)}
+  .btn-brand{background:var(--brand);color:#161616;border-color:var(--brand)}
+  code{background:var(--soft);border-radius:6px;padding:2px 6px;font-size:13px}
+  .note{color:var(--muted);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--border);padding:10px 12px;text-align:left}
+  th{background:var(--soft)}
+  footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{color:var(--text)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img src="assets/pew-icon.png" alt="PEW icon" />
+    <div>
+      <h1>PEW <span class="name-acro">· Pay / Execute / Work</span></h1>
+      <div class="tag">輕量待辦與記事 App：支付／執行／工作三個板塊獨立管理，數據預設保留在本機、離線可用，支援簡體中文、繁體中文與英文。</div>
+      <div class="badges">
+        <span class="badge">Local-first</span>
+        <span class="badge">zh / zh-TW / en</span>
+        <span class="badge">Kotlin + Room</span>
+        <span class="badge">Single-file web build (HTML / CSS / JS)</span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-brand" href="https://github.com/jvxuan/pew">GitHub 倉庫</a>
+        <a class="btn btn-primary" href="https://github.com/jvxuan/pew/releases/latest">下載最新 Release</a>
+        <a class="btn btn-ghost" href="app.html">試試網頁版</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2>功能 / Features</h2>
+    <ul class="feature">
+      <li><strong>三個獨立板塊</strong> — 支付待辦、執行記事、工作記錄，各自擁有分類與列表。</li>
+      <li><strong>分類與總覽</strong> — 側欄篩選分類，按分類分組，可自訂名稱與排序。</li>
+      <li><strong>回收站</strong> — 刪除的記錄進回收站，可還原或徹底清除。</li>
+      <li><strong>本地優先</strong> — 免註冊，記錄保留在本機；可在設定頁匯出／匯入 JSON 備份。</li>
+      <li><strong>三語切換</strong> — 內建簡體中文、繁體中文、英文。</li>
+      <li><strong>網頁版</strong> — 倉庫內附單文件 HTML／CSS／JS 構建，可直接打開或本地啟動服務。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>項目結構 / Repository</h2>
+    <div class="grid">
+      <div class="card">
+        <h3><code>pew-native/</code></h3>
+        <p>Android 原生應用：Kotlin 1.8.22 + View 體系 + Room 2.6.1 + Coroutines/Flow，minSdk 21 / targetSdk 34。</p>
+      </div>
+      <div class="card">
+        <h3><code>notes-app/</code></h3>
+        <p>單文件網頁版：原生 HTML、CSS 與 JavaScript，無框架依賴；<code>index.html</code> 可直接在瀏覽器開啟。</p>
+      </div>
+      <div class="card">
+        <h3><code>docs/</code></h3>
+        <p>隱私政策、開發規範與原生重寫計劃等文件。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>隱私與備份 / Privacy &amp; Backup</h2>
+    <p class="feature">資料存在本機，無註冊、無自動雲同步；更換裝置或清除資料不會遷移記錄，請先匯出 JSON 備份，再在另一邊匯入。</p>
+    <p class="feature">App 僅申請網路權限，用於可退出的匿名統計與贊助外鏈；不讀取通訊錄、相簿、檔案、定位、麥克風或設備標識，不含推送、崩潰收集或廣告 SDK。</p>
+  </section>
+
+  <section>
+    <h2>下載 / Download</h2>
+    <table>
+      <tr><th>平台</th><th>來源</th></tr>
+      <tr><td>Android APK</td><td><a href="https://github.com/jvxuan/pew/releases/latest">Latest GitHub Release</a></td></tr>
+      <tr><td>網頁版</td><td><a href="app.html">本頁面直連（單文件構建）</a></td></tr>
+    </table>
+    <p class="note" style="margin-top:10px">首次安裝時，若系統提示，請允許來自該來源的安裝。</p>
+  </section>
+
+  <footer>
+    <span>© PEW · <a href="https://github.com/jvxuan/pew">jvxuan/pew</a></span>
+    <span><a href="docs/privacy.html">隱私政策</a> · <a href="docs/privacy-en.html">Privacy</a></span>
+  </footer>
+</div>
+</body>
+</html>
