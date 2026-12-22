@@ -16,9 +16,9 @@ class PolicyActivity : BaseActivity() {
 
         val body = findViewById<TextView>(R.id.policy_body)
         val html = when (LangPrefs.current) {
-            LangPrefs.KEY_EN -> EN_HTML
             LangPrefs.KEY_ZH_TW -> ZH_TW_HTML
-            else -> ZH_HTML
+            LangPrefs.KEY_ZH -> ZH_HTML
+            else -> EN_HTML
         }
         @Suppress("DEPRECATION")
         body.text = Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY)

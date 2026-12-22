@@ -131,6 +131,8 @@ class EditorActivity : BaseActivity() {
                 val cancel = dlg.findViewById<Button>(R.id.modal_cancel)
                 val ok = dlg.findViewById<Button>(R.id.modal_ok)
                 val close = dlg.findViewById<ImageButton>(R.id.modal_close)
+                val handle = dlg.findViewById<View>(R.id.modal_handle)
+                handle.visibility = View.VISIBLE
                 title.setText(titleRes)
                 msg.visibility = android.view.View.VISIBLE
                 msg.setText(R.string.modal_del_confirm)

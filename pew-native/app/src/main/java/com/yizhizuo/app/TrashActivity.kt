@@ -1,11 +1,11 @@
 package com.yizhizuo.app
 
-import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -102,30 +102,53 @@ class TrashActivity : BaseActivity() {
     }
 
     private fun confirmForever(item: ItemEntity) {
-        AlertDialog.Builder(this)
-            .setTitle(R.string.trash_forever)
-            .setMessage(R.string.trash_forever_msg)
-            .setPositiveButton(R.string.trash_forever) { _, _ ->
-                lifecycleScope.launch {
-                    repository.hardDelete(item)
-                    Toast.makeText(this@TrashActivity, R.string.toast_deleted, Toast.LENGTH_SHORT).show()
-                }
+        showConfirm(R.string.trash_forever, R.string.trash_forever_msg, R.string.trash_forever) {
+            lifecycleScope.launch {
+                repository.hardDelete(item)
+                Toast.makeText(this@TrashActivity, R.string.toast_deleted, Toast.LENGTH_SHORT).show()
             }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+        }
     }
 
     private fun confirmEmptyTrash() {
-        AlertDialog.Builder(this)
-            .setTitle(R.string.trash_empty_bin)
-            .setMessage(R.string.trash_empty_msg)
-            .setPositiveButton(R.string.trash_empty_bin) { _, _ ->
-                lifecycleScope.launch {
-                    repository.emptyTrash(currentKind)
-                }
+        showConfirm(R.string.trash_empty_bin, R.string.trash_empty_msg, R.string.trash_empty_bin) {
+            lifecycleScope.launch {
+                repository.emptyTrash(currentKind)
             }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+        }
+    }
+
+    /** 与编辑器删除弹窗同一套 dialog_modal 样式：顶部居中拉手 + 标题/说明 + 右侧主按钮。 */
+    private fun showConfirm(titleRes: Int, msgRes: Int, okRes: Int, onOk: () -> Unit) {
+        val dlg = android.app.Dialog(this)
+        dlg.setContentView(R.layout.dialog_modal)
+        dlg.window?.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(0x00000000))
+        dlg.window?.setLayout(
+            android.view.WindowManager.LayoutParams.MATCH_PARENT,
+            android.view.WindowManager.LayoutParams.WRAP_CONTENT
+        )
+        dlg.window?.attributes?.horizontalMargin = 0.10f
+        val title = dlg.findViewById<TextView>(R.id.modal_title)
+        val msg = dlg.findViewById<TextView>(R.id.modal_msg)
+        val cancel = dlg.findViewById<Button>(R.id.modal_cancel)
+        val ok = dlg.findViewById<Button>(R.id.modal_ok)
+        val close = dlg.findViewById<ImageButton>(R.id.modal_close)
+        val handle = dlg.findViewById<View>(R.id.modal_handle)
+        handle.visibility = View.VISIBLE
+        title.setText(titleRes)
+        msg.visibility = View.VISIBLE
+        msg.setText(msgRes)
+        ok.setText(okRes)
+        ok.background = getDrawable(R.drawable.btn_danger)
+        ok.setTextColor(getColor(R.color.panel))
+        close.visibility = View.VISIBLE
+        close.setOnClickListener { dlg.dismiss() }
+        cancel.visibility = View.GONE
+        ok.setOnClickListener {
+            onOk()
+            dlg.dismiss()
+        }
+        dlg.show()
     }
 
     class TrashAdapter(

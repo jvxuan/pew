@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.HorizontalScrollView
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -309,11 +310,16 @@ class MainActivity : BaseActivity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = android.view.Gravity.CENTER_VERTICAL
         }
-        // 母语名固定写死：简体 / 繁體 / English，任何界面语言下都显示自身语言
+        // 母语名固定写死：简体 / 繁體 / English / 日本語 / 한국어 / Español / Français / Deutsch，任何界面语言下都显示自身语言
         val opts = listOf(
             LangPrefs.KEY_ZH to "简体",
             LangPrefs.KEY_ZH_TW to "繁體",
-            LangPrefs.KEY_EN to "English"
+            LangPrefs.KEY_EN to "English",
+            LangPrefs.KEY_JA to "日本語",
+            LangPrefs.KEY_KO to "한국어",
+            LangPrefs.KEY_ES to "Español",
+            LangPrefs.KEY_FR to "Français",
+            LangPrefs.KEY_DE to "Deutsch"
         )
         opts.forEachIndexed { i, (key, langLabel) ->
             val active = LangPrefs.current == key
@@ -336,17 +342,27 @@ class MainActivity : BaseActivity() {
             }
             group.addView(b)
         }
+        val scroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            overScrollMode = View.OVER_SCROLL_NEVER
+        }
+        scroll.addView(group)
         root.addView(icon)
         root.addView(label)
-        root.addView(group)
+        root.addView(scroll)
         settingsList.addView(root)
     }
 
     private fun showLangPicker() {
-        val keys = listOf(LangPrefs.KEY_SYSTEM, LangPrefs.KEY_ZH, LangPrefs.KEY_ZH_TW, LangPrefs.KEY_EN)
+        val keys = listOf(
+            LangPrefs.KEY_SYSTEM, LangPrefs.KEY_ZH, LangPrefs.KEY_ZH_TW, LangPrefs.KEY_EN,
+            LangPrefs.KEY_JA, LangPrefs.KEY_KO, LangPrefs.KEY_ES, LangPrefs.KEY_FR, LangPrefs.KEY_DE
+        )
         val labels = listOf(
             getString(R.string.lang_system), getString(R.string.lang_zh),
-            getString(R.string.lang_zh_tw), getString(R.string.lang_en)
+            getString(R.string.lang_zh_tw), getString(R.string.lang_en),
+            getString(R.string.lang_ja), getString(R.string.lang_ko),
+            getString(R.string.lang_es), getString(R.string.lang_fr), getString(R.string.lang_de)
         )
         AlertDialog.Builder(this)
             .setTitle(R.string.setting_language)

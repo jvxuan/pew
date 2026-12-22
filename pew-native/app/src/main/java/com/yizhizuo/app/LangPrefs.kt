@@ -11,6 +11,11 @@ object LangPrefs {
     const val KEY_ZH = "zh"
     const val KEY_ZH_TW = "zhTW"
     const val KEY_EN = "en"
+    const val KEY_JA = "ja"
+    const val KEY_KO = "ko"
+    const val KEY_ES = "es"
+    const val KEY_FR = "fr"
+    const val KEY_DE = "de"
 
     @Volatile
     var current: String = KEY_SYSTEM
@@ -19,6 +24,11 @@ object LangPrefs {
         KEY_ZH -> Locale("zh")
         KEY_ZH_TW -> Locale("zh", "TW")
         KEY_EN -> Locale("en")
+        KEY_JA -> Locale("ja")
+        KEY_KO -> Locale("ko")
+        KEY_ES -> Locale("es")
+        KEY_FR -> Locale("fr")
+        KEY_DE -> Locale("de")
         else -> Locale.getDefault()
     }
 
@@ -28,6 +38,11 @@ object LangPrefs {
         return when (loc.language) {
             "en" -> KEY_EN
             "zh" -> if (loc.country == "TW" || loc.country == "HK" || loc.country == "MO") KEY_ZH_TW else KEY_ZH
+            "ja" -> KEY_JA
+            "ko" -> KEY_KO
+            "es" -> KEY_ES
+            "fr" -> KEY_FR
+            "de" -> KEY_DE
             else -> KEY_ZH
         }
     }

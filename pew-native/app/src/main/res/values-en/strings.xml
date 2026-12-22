@@ -88,6 +88,11 @@
     <string name="lang_zh">Simplified Chinese</string>
     <string name="lang_zh_tw">Traditional Chinese</string>
     <string name="lang_en">English</string>
+    <string name="lang_ja">Japanese</string>
+    <string name="lang_ko">Korean</string>
+    <string name="lang_es">Spanish</string>
+    <string name="lang_fr">French</string>
+    <string name="lang_de">German</string>
     <string name="lang_zh_s">Simplified</string>
     <string name="lang_tw_s">Traditional</string>
     <string name="privacy_summary">PEW is a local todo and notes tool that does not require an account. What you enter stays on this device; after you agree, only anonymous device and version info (OS version, language, app version, etc.) is sent, with no item text, page visits, or item counts. Please review and agree to the privacy policy to continue.</string>

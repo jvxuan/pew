@@ -88,6 +88,11 @@
     <string name="lang_zh">简体中文</string>
     <string name="lang_zh_tw">繁體中文</string>
     <string name="lang_en">English</string>
+    <string name="lang_ja">日语</string>
+    <string name="lang_ko">韩语</string>
+    <string name="lang_es">西班牙语</string>
+    <string name="lang_fr">法语</string>
+    <string name="lang_de">德语</string>
     <string name="lang_zh_s">简体</string>
     <string name="lang_tw_s">繁體</string>
     <string name="privacy_summary">PEW 是一款本地待办与记录工具，不要求注册账号。你录入的内容仅保存在本机；在你同意后，仅会上传匿名设备与版本信息（系统版本、语言、应用版本等），不含条目文字、页面访问与条目数量。请阅读并同意隐私政策后继续使用。</string>
