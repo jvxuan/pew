@@ -2,7 +2,7 @@
 
 > 适用：APKPure 控制台只提供一套名称 / 描述 / 更新说明字段时，把英文段放前、中文段放后，一次粘贴即中英通用。
 > 若后台分别提供英文 / 中文语言位：英文用 `listing-en.md`，中文用 `../listing.md`，不要用本合并稿。
-> 应用内置八语（简中 `values` / 繁中 `values-zh-rTW` / 英文 `values-en` / 日文 `values-ja` / 韩文 `values-ko` / 西文 `values-es` / 法文 `values-fr` / 德文 `values-de`）由 APK 资源自动识别为 Languages，后台无需另填翻译。
+> 应用内置二十四语（简中 `values` / 繁中 `values-zh-rTW` / 英文 `values-en` / 日文 `values-ja` / 韩文 `values-ko` / 西文 `values-es` / 法文 `values-fr` / 德文 `values-de` / 巴西葡文 `values-pt-rBR` / 俄文 `values-ru` / 意文 `values-it` / 印尼文 `values-in` / 越文 `values-vi` / 泰文 `values-th` / 马来文 `values-ms` / 印地文 `values-hi` / 孟加拉文 `values-bn` / 乌尔都文 `values-ur` / 阿文 `values-ar` / 土文 `values-tr` / 荷文 `values-nl` / 波文 `values-pl` / 瑞典文 `values-sv` / 乌克兰文 `values-uk`）由 APK 资源自动识别为 Languages，后台无需另填翻译。
 
 ## 1. 应用名称 / App name
 
@@ -26,7 +26,7 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 - **Trash bin**: Deleted records are kept in the trash and can be restored or removed permanently.
 - **Local-first**: No account required. Your records stay on your device by default and are not uploaded to a server.
 - **Backup & restore**: Export everything to a JSON file, or import a backup to restore.
-- **Eight languages**: Switch between English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French and German inside the app.
+- **24 languages**: Switch between English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, Portuguese (Brazil), Russian, Italian, Indonesian, Vietnamese, Thai, Malay, Hindi, Bengali, Urdu, Arabic, Turkish, Dutch, Polish, Swedish and Ukrainian inside the app (Arabic and Urdu are RTL).
 - **Clean layout**: Simple card-based interface focused on browsing, checking off items and quick notes.
 
 ### 中文
@@ -38,26 +38,28 @@ PEW 是一款轻量的待办与记录工具，面向个人日常整理，内置�
 - **分类管理**：可按生活、个人、家庭、公司、财务、工作等类别归类，支持自定义分类名称与排序。
 - **回收站**：删除的记录可恢复或彻底清除。
 - **本地优先**：不注册账号、不上传云端；支持导出 / 导入 JSON 备份。
-- **八语切换**：内置简体中文、繁体中文、英文、日文、韩文、西班牙文、法文、德文。
+- **二十四语切换**：内置简体中文、繁体中文、英文、日文、韩文、西班牙文、法文、德文、巴西葡文、俄文、意大利文、印尼文、越南文、泰文、马来文、印地文、孟加拉文、乌尔都文、阿拉伯文、土耳其文、荷兰文、波兰文、瑞典文、乌克兰文（阿拉伯文、乌尔都文 RTL）。
 - **简洁卡片 UI**：列表浏览、勾选完成、快速记录为主。
 
-## 4. 更新说明 / What's new（v3.83）
+## 4. 更新说明 / What's new（v3.84）
 
 ### English
 
-- Added Japanese, Korean, Spanish, French and German alongside Chinese and English; switchable in settings.
-- Delete confirm dialogs in the editor and the trash now share one layout and style, with a centered top handle.
+- Added 16 more languages: Portuguese (Brazil), Russian, Italian, Indonesian, Vietnamese, Thai, Malay, Hindi, Bengali, Urdu, Arabic, Turkish, Dutch, Polish, Swedish and Ukrainian; Arabic and Urdu are RTL.
+- The language bar is now a dropdown that opens a single-choice list.
+- The unchecked checkbox border is slimmer (1.5dp).
 
 ### 中文
 
-- 新增日文、韩文、西班牙文、法文、德文，与中英文并列，可在设置中切换。
-- 编辑器与回收站的删除确认弹窗统一为同一套布局与样式，顶部居中拉手。
+- 新增 16 种语言：巴西葡文、俄文、意大利文、印尼文、越南文、泰文、马来文、印地文、孟加拉文、乌尔都文、阿拉伯文、土耳其文、荷兰文、波兰文、瑞典文、乌克兰文；阿拉伯文、乌尔都文按 RTL 镜像。
+- 语言栏由内联胶囊改为下拉选择，点击展开单选列表。
+- 未选中勾选框描边收细至 1.5dp。
 
 ## 5. 开发者 / Author
 
-**EN**: JV, an independent developer building native utility apps. Designs, builds and ships PEW, WCT and LTW on his own, in Kotlin with the View system, localized in eight languages.
+**EN**: JV, an independent developer building native utility apps. Designs, builds and ships PEW, WCT and LTW on his own, in Kotlin with the View system, localized in 24 languages.
 
-**中文**: JV，独立开发者。独立完成 PEW、WCT、LTW 三款工具应用的产品设计、界面与原生实现，统一采用 Kotlin 与 View 体系，支持八语。
+**中文**: JV，独立开发者。独立完成 PEW、WCT、LTW 三款工具应用的产品设计、界面与原生实现，统一采用 Kotlin 与 View 体系，支持二十四语。
 
 - Email: jvxuan@gmail.com
 - GitHub: https://github.com/jvxuan

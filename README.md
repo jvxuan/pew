@@ -1,8 +1,8 @@
 # **PEW —**<br>**Lightweight to-do & notes app / 輕量待辦與記事應用**
 
 PEW is a lightweight to-do and notes app: Pay, Execute and Work are kept in three separate sections.<br>
-Data stays on the device by default and works offline, with eight languages built in: Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish, French and German.<br>
-PEW 是一款輕量待辦與記事工具，支付／執行／工作三個板塊獨立管理，數據預設保留在本機、離線可用，支援簡體中文、繁體中文、英文、日文、韓文、西班牙文、法文、德文。
+Data stays on the device by default and works offline, with 24 languages built in: English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, Portuguese (Brazil), Russian, Italian, Indonesian, Vietnamese, Thai, Malay, Hindi, Bengali, Urdu, Arabic, Turkish, Dutch, Polish, Swedish and Ukrainian.<br>
+PEW 是一款輕量待辦與記事工具，支付／執行／工作三個板塊獨立管理，數據預設保留在本機、離線可用，支援簡體中文、繁體中文、英文、日文、韓文、西班牙文、法文、德文、巴西葡文、俄文、義大利文、印尼文、越南文、泰文、馬來文、印地文、孟加拉文、烏爾都文、阿拉伯文、土耳其文、荷蘭文、波蘭文、瑞典文、烏克蘭文。
 
 > Name: PEW = **P**ay / **E**xecute / **W**ork, the three bottom-nav sections.<br>
 > 名稱：PEW = **P**ay / **E**xecute / **W**ork，對應底部導航三個板塊。
@@ -21,8 +21,8 @@ PEW 是一款輕量待辦與記事工具，支付／執行／工作三個板塊�
 **Local-first** — no account required; records stay on the device. Export / import a JSON backup in settings.<br>
 **本地優先** — 免註冊，記錄保留在本機；可在設定頁匯出 / 匯入 JSON 備份。
 
-**Eight languages** — Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Spanish, French, German, switchable in-app.<br>
-**八語切換** — 內建簡體中文、繁體中文、英文、日文、韓文、西班牙文、法文、德文。
+**24 languages** — English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, Portuguese (Brazil), Russian, Italian, Indonesian, Vietnamese, Thai, Malay, Hindi, Bengali, Urdu, Arabic, Turkish, Dutch, Polish, Swedish and Ukrainian, switchable in-app.<br>
+**二十四語切換** — 內建簡體中文、繁體中文、英文、日文、韓文、西班牙文、法文、德文、巴西葡文、俄文、義大利文、印尼文、越南文、泰文、馬來文、印地文、孟加拉文、烏爾都文、阿拉伯文、土耳其文、荷蘭文、波蘭文、瑞典文、烏克蘭文。
 
 **Clean card UI** — neutral black / gray palette, card-based lists, simple check-and-browse flow.<br>
 **簡潔卡片介面** — 中性黑灰配色，卡片式列表，勾選與瀏覽流程簡單。

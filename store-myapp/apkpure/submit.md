@@ -1,7 +1,7 @@
-# APKPure 上架提交单 · PEW v3.83
+# APKPure 上架提交单 · PEW v3.84
 
 > 你负责在 APKPure 控制台点上传与提交，这份单子把每个字段该填什么、传哪个文件、审核注意点全部列好，照着抄即可。
-> 生成时间：2026-12-22 ｜ 版本：3.83（versionCode 383）
+> 生成时间：2026-12-24 ｜ 版本：3.84（versionCode 384）
 
 ## 0. 先确认两件事
 
@@ -12,17 +12,17 @@
 
 | 项 | 值 |
 | --- | --- |
-| 文件 | `PEW-release-v3.83.apk`（项目根目录） |
-| 大小 | 5,694,257 字节 |
-| SHA-256 | `61ac12352f071199f10fbeca7a5f7f6a12d1539cf6de7d87917d3fcab85a1470` |
-| versionCode | 383 |
-| versionName | 3.83 |
+| 文件 | `PEW-release-v3.84.apk`（项目根目录） |
+| 大小 | 5,755,585 字节 |
+| SHA-256 | `e09271912df7ebb6d4a7670f11c4acb2ab9376e5f89381618734b816cc44cf03` |
+| versionCode | 384 |
+| versionName | 3.84 |
 | 包名 | `com.yizhizuo.app` |
 | 签名 | release，CN=PEW，v1+v2 方案 |
 | 证书 SHA-256 | `cf36628edbb7dd7c22d21b24a7a07520aa7e63793fa0e9d78d081d3a7704e74e` |
 | minSdk / targetSdk | 21（Android 5.0）/ 34 |
 | 权限 | 仅 `android.permission.INTERNET` |
-| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.83 |
+| Release 链接 | https://github.com/jvxuan/pew/releases/tag/v3.84 |
 
 APKPure 拒绝 debug 签名包；这一版是 release 签名，证书与历史版本完全一致，后续升级不会出现签名冲突。
 
@@ -34,7 +34,7 @@ APKPure 拒绝 debug 签名包；这一版是 release 签名，证书与历史�
 | Package name | `com.yizhizuo.app` |
 | Category | Productivity（备选 Tools） |
 | Content rating | Everyone |
-| Supported languages | English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German |
+| Supported languages | English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, German, Portuguese (Brazil), Russian, Italian, Indonesian, Vietnamese, Thai, Malay, Hindi, Bengali, Urdu, Arabic, Turkish, Dutch, Polish, Swedish, Ukrainian |
 | Developer name | JV（独立开发者） |
 | Contact / support | jvxuan@gmail.com · https://github.com/jvxuan/pew/issues |
 | Privacy policy URL | https://jvxuan.github.io/pew/privacy-en.html |
@@ -48,7 +48,7 @@ APKPure 拒绝 debug 签名包；这一版是 release 签名，证书与历史�
 **先判断后台字段：**
 - 后台分别提供英文 / 中文语言位：英文填 `listing-en.md`，中文填 `../listing.md`。
 - 后台只有单一名称 / 描述 / 更新说明框：直接粘贴 `listing-bilingual.md` 合并稿（英文在上、中文在下）。
-- 应用内置八语由 APK 资源自动识别为 Languages，后台无需另填应用内翻译。
+- 应用内置二十四语由 APK 资源自动识别为 Languages，后台无需另填应用内翻译。
 
 **Short description**
 EN: Simple offline to-do and notes for payments, tasks and work follow-ups.
@@ -58,9 +58,10 @@ EN: Simple offline to-do and notes for payments, tasks and work follow-ups.
 
 PEW is a lightweight to-do and notes tool for personal organization. It keeps three separate sections so you can sort everyday items, work follow-ups and personal payments without mixing them up.
 
-**What's new（3.83）**
-- Added Japanese, Korean, Spanish, French and German alongside Chinese and English; switchable in settings.
-- Delete confirm dialogs in the editor and the trash share one layout and style, with a centered top handle.
+**What's new（3.84）**
+- Added 16 more languages: Portuguese (Brazil), Russian, Italian, Indonesian, Vietnamese, Thai, Malay, Hindi, Bengali, Urdu, Arabic, Turkish, Dutch, Polish, Swedish and Ukrainian; Arabic and Urdu are RTL.
+- The language bar is now a dropdown that opens a single-choice list.
+- The unchecked checkbox border is slimmer (1.5dp).
 
 ## 4. 图像素材
 
@@ -74,7 +75,7 @@ PEW is a lightweight to-do and notes tool for personal organization. It keeps th
 | 截图 4 | `.../04-categories.png` | 1080×1920 |
 | 截图 5 | `.../05-settings.png` | 1080×1920 |
 
-> ⚠️ 现有截图取自旧版界面（v2.75/2.76 渲染），与 v3.83 的卡片边框、分类位置、设置行图标、配色已有差异；提审前建议用 v3.83 真机/模拟器重拍中英各 5 张，再按下面顺序上传。
+> ⚠️ 现有截图取自旧版界面（v2.75/2.76 渲染），与 v3.84 的卡片边框、分类位置、设置行图标、配色已有差异；提审前建议用 v3.84 真机/模拟器重拍中英各 5 张，再按下面顺序上传。
 
 中文截图同结构在 `store-myapp/screenshots/`，若控制台支持按语言上传截图，中文条目用这套。
 
