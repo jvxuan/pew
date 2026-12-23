@@ -25,3 +25,8 @@ apk-shell/assets/
 
 # 签名密钥备份包（禁止入库）
 *-keystore-backup.zip
+
+# 本地 Gradle 缓存、TLS 临时物料与本地化生成脚本
+.gradle-home/
+.ssl/
+gen_locales.py

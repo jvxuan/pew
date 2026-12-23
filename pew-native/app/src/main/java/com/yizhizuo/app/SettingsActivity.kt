@@ -48,16 +48,8 @@ class SettingsActivity : BaseActivity() {
 
     private fun showLangPicker() {
         LangPrefs.current = loadLangSync(this@SettingsActivity)
-        val keys = listOf(
-            LangPrefs.KEY_SYSTEM, LangPrefs.KEY_ZH, LangPrefs.KEY_ZH_TW, LangPrefs.KEY_EN,
-            LangPrefs.KEY_JA, LangPrefs.KEY_KO, LangPrefs.KEY_ES, LangPrefs.KEY_FR, LangPrefs.KEY_DE
-        )
-        val labels = listOf(
-            getString(R.string.lang_system), getString(R.string.lang_zh),
-            getString(R.string.lang_zh_tw), getString(R.string.lang_en),
-            getString(R.string.lang_ja), getString(R.string.lang_ko),
-            getString(R.string.lang_es), getString(R.string.lang_fr), getString(R.string.lang_de)
-        )
+        val keys = LangPrefs.PICKER_KEYS
+        val labels = keys.map { getString(LangPrefs.labelRes(it)) }
         val checked = keys.indexOf(LangPrefs.current).coerceAtLeast(0)
         AlertDialog.Builder(this@SettingsActivity)
             .setTitle(R.string.setting_language)

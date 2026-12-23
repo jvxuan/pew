@@ -16,6 +16,29 @@ object LangPrefs {
     const val KEY_ES = "es"
     const val KEY_FR = "fr"
     const val KEY_DE = "de"
+    const val KEY_PT_BR = "ptBR"
+    const val KEY_RU = "ru"
+    const val KEY_IT = "it"
+    const val KEY_ID = "id"
+    const val KEY_VI = "vi"
+    const val KEY_TH = "th"
+    const val KEY_MS = "ms"
+    const val KEY_HI = "hi"
+    const val KEY_BN = "bn"
+    const val KEY_UR = "ur"
+    const val KEY_AR = "ar"
+    const val KEY_TR = "tr"
+    const val KEY_NL = "nl"
+    const val KEY_PL = "pl"
+    const val KEY_SV = "sv"
+    const val KEY_UK = "uk"
+
+    /** 选择器顺序：系统 + 各显式语言。 */
+    val PICKER_KEYS = listOf(
+        KEY_SYSTEM, KEY_ZH, KEY_ZH_TW, KEY_EN, KEY_JA, KEY_KO, KEY_ES, KEY_FR, KEY_DE,
+        KEY_PT_BR, KEY_RU, KEY_IT, KEY_ID, KEY_VI, KEY_TH, KEY_MS, KEY_HI, KEY_BN,
+        KEY_UR, KEY_AR, KEY_TR, KEY_NL, KEY_PL, KEY_SV, KEY_UK
+    )
 
     @Volatile
     var current: String = KEY_SYSTEM
@@ -29,6 +52,22 @@ object LangPrefs {
         KEY_ES -> Locale("es")
         KEY_FR -> Locale("fr")
         KEY_DE -> Locale("de")
+        KEY_PT_BR -> Locale("pt", "BR")
+        KEY_RU -> Locale("ru")
+        KEY_IT -> Locale("it")
+        KEY_ID -> Locale("in")
+        KEY_VI -> Locale("vi")
+        KEY_TH -> Locale("th")
+        KEY_MS -> Locale("ms")
+        KEY_HI -> Locale("hi")
+        KEY_BN -> Locale("bn")
+        KEY_UR -> Locale("ur")
+        KEY_AR -> Locale("ar")
+        KEY_TR -> Locale("tr")
+        KEY_NL -> Locale("nl")
+        KEY_PL -> Locale("pl")
+        KEY_SV -> Locale("sv")
+        KEY_UK -> Locale("uk")
         else -> Locale.getDefault()
     }
 
@@ -43,8 +82,54 @@ object LangPrefs {
             "es" -> KEY_ES
             "fr" -> KEY_FR
             "de" -> KEY_DE
+            "pt" -> KEY_PT_BR
+            "ru" -> KEY_RU
+            "it" -> KEY_IT
+            "id", "in" -> KEY_ID
+            "vi" -> KEY_VI
+            "th" -> KEY_TH
+            "ms" -> KEY_MS
+            "hi" -> KEY_HI
+            "bn" -> KEY_BN
+            "ur" -> KEY_UR
+            "ar" -> KEY_AR
+            "tr" -> KEY_TR
+            "nl" -> KEY_NL
+            "pl" -> KEY_PL
+            "sv" -> KEY_SV
+            "uk" -> KEY_UK
             else -> KEY_ZH
         }
+    }
+
+    /** 语言键对应的显示名资源（母语名在各语言资源内自身语言书写）。 */
+    fun labelRes(key: String): Int = when (key) {
+        KEY_SYSTEM -> R.string.lang_system
+        KEY_ZH -> R.string.lang_zh
+        KEY_ZH_TW -> R.string.lang_zh_tw
+        KEY_EN -> R.string.lang_en
+        KEY_JA -> R.string.lang_ja
+        KEY_KO -> R.string.lang_ko
+        KEY_ES -> R.string.lang_es
+        KEY_FR -> R.string.lang_fr
+        KEY_DE -> R.string.lang_de
+        KEY_PT_BR -> R.string.lang_pt
+        KEY_RU -> R.string.lang_ru
+        KEY_IT -> R.string.lang_it
+        KEY_ID -> R.string.lang_id
+        KEY_VI -> R.string.lang_vi
+        KEY_TH -> R.string.lang_th
+        KEY_MS -> R.string.lang_ms
+        KEY_HI -> R.string.lang_hi
+        KEY_BN -> R.string.lang_bn
+        KEY_UR -> R.string.lang_ur
+        KEY_AR -> R.string.lang_ar
+        KEY_TR -> R.string.lang_tr
+        KEY_NL -> R.string.lang_nl
+        KEY_PL -> R.string.lang_pl
+        KEY_SV -> R.string.lang_sv
+        KEY_UK -> R.string.lang_uk
+        else -> R.string.lang_system
     }
 
     /** 按当前偏好生成配置后的 Context 包装。 */

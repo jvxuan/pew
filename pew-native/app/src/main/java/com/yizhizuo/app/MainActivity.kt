@@ -8,7 +8,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
-import android.widget.HorizontalScrollView
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -280,7 +279,7 @@ class MainActivity : BaseActivity() {
         settingsList.addView(row)
     }
 
-    /** 语言行：标题与三语直选按钮同一行；按钮标签固定母语名，不随界面语言翻译。 */
+    /** 语言行：标题 + 当前语言值 + 下拉箭头，点击展开语言下拉选择。 */
     private fun addLangRow() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -294,6 +293,7 @@ class MainActivity : BaseActivity() {
             )
             lp.bottomMargin = dp(10)
             layoutParams = lp
+            setOnClickListener { showLangPicker() }
         }
         val icon = ImageView(this).apply {
             setImageResource(R.drawable.ic_set_language)
@@ -305,68 +305,36 @@ class MainActivity : BaseActivity() {
             setTextColor(getColor(R.color.text))
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         }
-
-        val group = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = android.view.Gravity.CENTER_VERTICAL
+        val value = TextView(this).apply {
+            text = getString(LangPrefs.labelRes(LangPrefs.current))
+            textSize = 13f
+            setTextColor(getColor(R.color.muted))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { marginEnd = dp(8) }
         }
-        // 母语名固定写死：简体 / 繁體 / English / 日本語 / 한국어 / Español / Français / Deutsch，任何界面语言下都显示自身语言
-        val opts = listOf(
-            LangPrefs.KEY_ZH to "简体",
-            LangPrefs.KEY_ZH_TW to "繁體",
-            LangPrefs.KEY_EN to "English",
-            LangPrefs.KEY_JA to "日本語",
-            LangPrefs.KEY_KO to "한국어",
-            LangPrefs.KEY_ES to "Español",
-            LangPrefs.KEY_FR to "Français",
-            LangPrefs.KEY_DE to "Deutsch"
-        )
-        opts.forEachIndexed { i, (key, langLabel) ->
-            val active = LangPrefs.current == key
-            val b = TextView(this).apply {
-                text = langLabel
-                textSize = 13f
-                gravity = android.view.Gravity.CENTER
-                setTextColor(if (active) getColor(R.color.panel) else getColor(R.color.muted))
-                background = getDrawable(if (active) R.drawable.lang_opt_active else R.drawable.lang_opt_inactive)
-                setPadding(dp(10), dp(5), dp(10), dp(5))
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { if (i > 0) marginStart = dp(6) }
-                setOnClickListener {
-                    saveLangSync(this@MainActivity, key)
-                    LangPrefs.current = key
-                    recreate()
-                }
-            }
-            group.addView(b)
+        val arrow = ImageView(this).apply {
+            setImageResource(R.drawable.ic_arrow_down)
+            rotation = -90f
+            imageTintList = android.content.res.ColorStateList.valueOf(0xffb8b8b8.toInt())
+            layoutParams = LinearLayout.LayoutParams(dp(18), dp(18))
         }
-        val scroll = HorizontalScrollView(this).apply {
-            isHorizontalScrollBarEnabled = false
-            overScrollMode = View.OVER_SCROLL_NEVER
-        }
-        scroll.addView(group)
         root.addView(icon)
         root.addView(label)
-        root.addView(scroll)
+        root.addView(value)
+        root.addView(arrow)
         settingsList.addView(root)
     }
 
     private fun showLangPicker() {
-        val keys = listOf(
-            LangPrefs.KEY_SYSTEM, LangPrefs.KEY_ZH, LangPrefs.KEY_ZH_TW, LangPrefs.KEY_EN,
-            LangPrefs.KEY_JA, LangPrefs.KEY_KO, LangPrefs.KEY_ES, LangPrefs.KEY_FR, LangPrefs.KEY_DE
-        )
-        val labels = listOf(
-            getString(R.string.lang_system), getString(R.string.lang_zh),
-            getString(R.string.lang_zh_tw), getString(R.string.lang_en),
-            getString(R.string.lang_ja), getString(R.string.lang_ko),
-            getString(R.string.lang_es), getString(R.string.lang_fr), getString(R.string.lang_de)
-        )
+        LangPrefs.current = loadLangSync(this@MainActivity)
+        val keys = LangPrefs.PICKER_KEYS
+        val labels = keys.map { getString(LangPrefs.labelRes(it)) }
+        val checked = keys.indexOf(LangPrefs.current).coerceAtLeast(0)
         AlertDialog.Builder(this)
             .setTitle(R.string.setting_language)
-            .setItems(labels.toTypedArray()) { _, which ->
+            .setSingleChoiceItems(labels.toTypedArray(), checked) { _, which ->
                 val chosen = keys[which]
                 saveLangSync(this@MainActivity, chosen)
                 LangPrefs.current = chosen
