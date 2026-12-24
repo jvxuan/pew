@@ -8,8 +8,8 @@
     </item>
     <item>
         <vector
-            android:width="20dp"
-            android:height="20dp"
+            android:width="19dp"
+            android:height="19dp"
             android:viewportWidth="24"
             android:viewportHeight="24">
             <path

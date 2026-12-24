@@ -124,8 +124,8 @@
 
         <ImageView
             android:id="@+id/chk_done"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="19dp"
+            android:layout_height="19dp"
             android:scaleType="centerInside"
             android:contentDescription="@string/sort_adjust" />
 
