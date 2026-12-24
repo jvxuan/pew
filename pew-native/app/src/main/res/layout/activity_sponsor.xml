@@ -102,7 +102,8 @@
                     android:stateListAnimator="@null"
                     android:paddingTop="9dp"
                     android:paddingBottom="9dp"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
+                    android:textStyle="normal"
                     android:background="@drawable/btn_normal"
                     android:textColor="@color/muted"
                     android:minHeight="0dp" />
@@ -116,7 +117,8 @@
                     android:stateListAnimator="@null"
                     android:paddingTop="9dp"
                     android:paddingBottom="9dp"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
+                    android:textStyle="normal"
                     android:background="@drawable/btn_normal"
                     android:textColor="@color/muted"
                     android:minHeight="0dp" />
@@ -129,7 +131,8 @@
                     android:stateListAnimator="@null"
                     android:paddingTop="9dp"
                     android:paddingBottom="9dp"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
+                    android:textStyle="normal"
                     android:background="@drawable/btn_normal"
                     android:textColor="@color/muted"
                     android:minHeight="0dp" />

@@ -113,9 +113,7 @@ class SponsorActivity : BaseActivity() {
     private fun setTab(btn: Button, active: Boolean) {
         btn.background = getDrawable(if (active) R.drawable.btn_primary else R.drawable.sp_tab_normal)
         btn.setTextColor(getColor(if (active) R.color.panel else R.color.muted))
-        btn.setTypeface(
-            if (active) android.graphics.Typeface.DEFAULT_BOLD else android.graphics.Typeface.DEFAULT
-        )
+        btn.setTypeface(android.graphics.Typeface.DEFAULT)
     }
 
     private fun addQr(res: Int) {
@@ -151,6 +149,7 @@ class SponsorActivity : BaseActivity() {
         text.setOnClickListener { openUrl(value) }
         val copyBtn = row.findViewById<Button>(R.id.addr_copy)
         copyBtn.isAllCaps = false
+        copyBtn.setTypeface(android.graphics.Typeface.DEFAULT)
         copyBtn.setOnClickListener { copyValue(value) }
         body.addView(row)
     }

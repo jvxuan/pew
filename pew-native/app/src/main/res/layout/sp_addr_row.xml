@@ -28,6 +28,7 @@
         android:stateListAnimator="@null"
         android:background="@drawable/btn_normal"
         android:textSize="12sp"
+        android:textStyle="normal"
         android:textColor="@color/text"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"
