@@ -10,7 +10,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import android.graphics.drawable.TransitionDrawable
@@ -47,19 +46,7 @@ class SettingsActivity : BaseActivity() {
     }
 
     private fun showLangPicker() {
-        LangPrefs.current = loadLangSync(this@SettingsActivity)
-        val keys = LangPrefs.PICKER_KEYS
-        val labels = keys.map { getString(LangPrefs.labelRes(it)) }
-        val checked = keys.indexOf(LangPrefs.current).coerceAtLeast(0)
-        AlertDialog.Builder(this@SettingsActivity)
-            .setTitle(R.string.setting_language)
-            .setSingleChoiceItems(labels.toTypedArray(), checked) { _, which ->
-                val chosen = keys[which]
-                saveLangSync(this@SettingsActivity, chosen)
-                LangPrefs.current = chosen
-                recreate()
-            }
-            .show()
+        LangSheet.show(this@SettingsActivity) { recreate() }
     }
 
     private fun navLabel(key: String): String = when (key) {

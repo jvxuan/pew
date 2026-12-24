@@ -328,19 +328,7 @@ class MainActivity : BaseActivity() {
     }
 
     private fun showLangPicker() {
-        LangPrefs.current = loadLangSync(this@MainActivity)
-        val keys = LangPrefs.PICKER_KEYS
-        val labels = keys.map { getString(LangPrefs.labelRes(it)) }
-        val checked = keys.indexOf(LangPrefs.current).coerceAtLeast(0)
-        AlertDialog.Builder(this)
-            .setTitle(R.string.setting_language)
-            .setSingleChoiceItems(labels.toTypedArray(), checked) { _, which ->
-                val chosen = keys[which]
-                saveLangSync(this@MainActivity, chosen)
-                LangPrefs.current = chosen
-                recreate()
-            }
-            .show()
+        LangSheet.show(this@MainActivity) { recreate() }
     }
 
     private fun navLabel(key: String): String = when (key) {
