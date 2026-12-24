@@ -306,7 +306,7 @@ class MainActivity : BaseActivity() {
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         }
         val value = TextView(this).apply {
-            text = getString(LangPrefs.labelRes(LangPrefs.current))
+            text = LangPrefs.label(this@MainActivity, LangPrefs.current)
             textSize = 13f
             setTextColor(getColor(R.color.muted))
             layoutParams = LinearLayout.LayoutParams(

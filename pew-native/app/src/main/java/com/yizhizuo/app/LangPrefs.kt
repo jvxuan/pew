@@ -33,11 +33,11 @@ object LangPrefs {
     const val KEY_SV = "sv"
     const val KEY_UK = "uk"
 
-    /** 选择器顺序：系统 + 各显式语言。 */
+    /** 选择器顺序：系统 + 各显式语言（阿拉伯语/乌尔都语为 RTL，暂不在选择列表提供）。 */
     val PICKER_KEYS = listOf(
         KEY_SYSTEM, KEY_ZH, KEY_ZH_TW, KEY_EN, KEY_JA, KEY_KO, KEY_ES, KEY_FR, KEY_DE,
         KEY_PT_BR, KEY_RU, KEY_IT, KEY_ID, KEY_VI, KEY_TH, KEY_MS, KEY_HI, KEY_BN,
-        KEY_UR, KEY_AR, KEY_TR, KEY_NL, KEY_PL, KEY_SV, KEY_UK
+        KEY_TR, KEY_NL, KEY_PL, KEY_SV, KEY_UK
     )
 
     @Volatile
@@ -91,8 +91,6 @@ object LangPrefs {
             "ms" -> KEY_MS
             "hi" -> KEY_HI
             "bn" -> KEY_BN
-            "ur" -> KEY_UR
-            "ar" -> KEY_AR
             "tr" -> KEY_TR
             "nl" -> KEY_NL
             "pl" -> KEY_PL
@@ -131,6 +129,39 @@ object LangPrefs {
         KEY_UK -> R.string.lang_uk
         else -> R.string.lang_system
     }
+
+    /** 各语言的母语名（固定书写，不随界面语言翻译）。 */
+    private val NATIVE = mapOf(
+        KEY_ZH to "简体中文",
+        KEY_ZH_TW to "繁體中文",
+        KEY_EN to "English",
+        KEY_JA to "日本語",
+        KEY_KO to "한국어",
+        KEY_ES to "Español",
+        KEY_FR to "Français",
+        KEY_DE to "Deutsch",
+        KEY_PT_BR to "Português (Brasil)",
+        KEY_RU to "Русский",
+        KEY_IT to "Italiano",
+        KEY_ID to "Bahasa Indonesia",
+        KEY_VI to "Tiếng Việt",
+        KEY_TH to "ไทย",
+        KEY_MS to "Bahasa Melayu",
+        KEY_HI to "हिन्दी",
+        KEY_BN to "বাংলা",
+        KEY_UR to "اردو",
+        KEY_AR to "العربية",
+        KEY_TR to "Türkçe",
+        KEY_NL to "Nederlands",
+        KEY_PL to "Polski",
+        KEY_SV to "Svenska",
+        KEY_UK to "Українська"
+    )
+
+    /** 选择器显示名：语言项固定用母语名，仅“跟随系统”随界面语言显示。 */
+    fun label(context: Context, key: String): String =
+        if (key == KEY_SYSTEM) context.getString(labelRes(key))
+        else NATIVE[key] ?: context.getString(labelRes(key))
 
     /** 按当前偏好生成配置后的 Context 包装。 */
     fun wrap(base: Context): Context {

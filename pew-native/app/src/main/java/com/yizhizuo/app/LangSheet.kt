@@ -45,7 +45,7 @@ object LangSheet {
             val row = LayoutInflater.from(activity)
                 .inflate(R.layout.lang_item, list, false)
             row.findViewById<TextView>(R.id.lang_name).text =
-                activity.getString(LangPrefs.labelRes(key))
+                LangPrefs.label(activity, key)
             val active = key == LangPrefs.current
             row.background = activity.getDrawable(
                 if (active) R.drawable.cp_item_bg_active else R.drawable.cm_item_bg
