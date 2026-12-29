@@ -140,12 +140,12 @@ class SettingsActivity : BaseActivity() {
             gravity = android.view.Gravity.CENTER_VERTICAL
             background = getDrawable(R.drawable.input_box)
             val hPad = dp(16)
-            setPadding(hPad, dp(14), hPad, dp(14))
+            setPadding(hPad, dp(13), hPad, dp(13))
             val lp = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
-            lp.bottomMargin = dp(10)
+            lp.bottomMargin = dp(8)
             layoutParams = lp
             setOnClickListener { action() }
         }

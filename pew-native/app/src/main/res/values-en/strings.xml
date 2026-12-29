@@ -41,7 +41,7 @@
     <string name="action_manage">Manage categories</string>
     <string name="cat_manage">Categories</string>
     <string name="ph_new_cat">New category name</string>
-    <string name="common_coming_soon">Coming soon..</string>
+    <string name="common_coming_soon">This feature is coming soon</string>
     <string name="sort_adjust">Reorder</string>
     <string name="sort_cancel">Cancel</string>
     <string name="sort_done">Done</string>

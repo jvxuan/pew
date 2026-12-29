@@ -41,7 +41,7 @@
     <string name="action_manage">管理分類</string>
     <string name="cat_manage">分類管理</string>
     <string name="ph_new_cat">輸入新分類名稱</string>
-    <string name="common_coming_soon">開發中..</string>
+    <string name="common_coming_soon">功能即將上線</string>
     <string name="sort_adjust">調整排序</string>
     <string name="sort_cancel">取消</string>
     <string name="sort_done">完成</string>

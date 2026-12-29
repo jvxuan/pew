@@ -63,8 +63,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingTop="10dp"
-                android:paddingBottom="10dp" />
+                android:paddingTop="9dp"
+                android:paddingBottom="9dp" />
         </ScrollView>
 
         <LinearLayout
